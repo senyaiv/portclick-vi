@@ -994,6 +994,55 @@ body.console .modal-overlay{background:rgba(230,230,230,.92)}
 .vrm-ph .f{position:absolute;left:0;right:0;bottom:0;height:0%;background:linear-gradient(0deg,#34d399,#fbbf24,#f87171);transition:height .08s linear}
 .vrm-ph.hot{border-color:rgba(248,113,113,.8);background:rgba(60,16,16,.5)}
 .vrm-ph .n{font-size:.6rem;color:var(--dim)}
+:root{--fxi:1;--fxd:1}
+.particle{font-size:calc(2.2rem*var(--fxi));animation-duration:calc(1.8s*var(--fxd))}
+.particle img{width:calc(48px*var(--fxi));height:calc(48px*var(--fxi))}
+.particle.small{font-size:calc(1.2rem*var(--fxi));animation-duration:calc(1.1s*var(--fxd))}
+.particle.small img{width:calc(26px*var(--fxi));height:calc(26px*var(--fxi))}
+.fnum{font-size:calc(1.05rem*var(--fxi));animation-duration:calc(.9s*var(--fxd))}
+.fnum.gold{font-size:calc(1.2rem*var(--fxi))}
+.cring{width:calc(16px*var(--fxi));height:calc(16px*var(--fxi));animation-duration:calc(.5s*var(--fxd))}
+.cs-bullet{position:absolute;left:0;width:16px;height:3px;border-radius:2px;background:linear-gradient(90deg,rgba(251,191,36,0),#fbbf24 45%,#fff8e1);box-shadow:0 0 10px rgba(251,191,36,.95),0 0 22px rgba(251,191,36,.4);pointer-events:none;will-change:transform}
+.cs-bullet::after{content:'';position:absolute;right:100%;top:0;width:34px;height:3px;background:linear-gradient(90deg,transparent,rgba(251,191,36,.5));border-radius:2px}
+#fx-btn{background:rgba(96,165,250,.08);border:1px solid rgba(96,165,250,.4);border-radius:9px;color:var(--blue);font-size:.82rem;font-weight:700;padding:5px 10px;cursor:pointer;transition:.18s;position:relative;overflow:hidden}
+#fx-btn:hover{border-color:rgba(96,165,250,.8);transform:translateY(-1px);box-shadow:0 6px 18px rgba(96,165,250,.22)}
+#fx-modal{z-index:465}
+.fx-presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.fx-p{flex:1;min-width:90px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--muted);border-radius:9px;padding:8px 6px;font-size:.72rem;font-weight:800;cursor:pointer;transition:.16s}
+.fx-p.active{background:linear-gradient(120deg,var(--green),var(--cyan));color:#04110b;border-color:transparent;box-shadow:0 4px 16px rgba(52,211,153,.3)}
+.fx-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.fx-row .sl{flex:1;font-size:.78rem;color:#d4d4d8}
+.fx-row .sv{font-size:.72rem;color:var(--cyan);font-variant-numeric:tabular-nums;min-width:52px;text-align:right}
+.fx-row input[type=range]{width:150px;accent-color:var(--cyan);cursor:pointer}
+.fx-toggles{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.fx-t{border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--dim);border-radius:999px;padding:6px 12px;font-size:.7rem;font-weight:700;cursor:pointer;transition:.16s}
+.fx-t.on{border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.12);color:var(--green)}
+.fx-stat{font-size:.68rem;color:var(--muted);background:rgba(34,211,238,.07);border:1px dashed rgba(34,211,238,.3);border-radius:9px;padding:8px 10px;margin-bottom:12px;font-variant-numeric:tabular-nums;line-height:1.6}
+.fx-stat b{color:var(--cyan)}
+.fx-actions{display:flex;gap:8px;flex-wrap:wrap}
+.fx-actions .mini-start{flex:1;margin-top:0}
+.fx-actions .cf-no,.fx-actions .cf-yes{flex:none}
+@media(max-width:1000px){
+body{padding-bottom:86px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:80;display:flex;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(8,9,14,.78),rgba(5,5,10,.96));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--border);box-shadow:0 -12px 40px rgba(0,0,0,.55);overflow:visible}
+.tabbtn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px 7px;border-radius:14px;background:transparent;border:1px solid transparent;color:var(--dim);font-size:.58rem;font-weight:800;letter-spacing:.02em;position:relative}
+.tabbtn .ti{font-size:1.18rem;line-height:1;filter:grayscale(.5);transition:transform .2s cubic-bezier(.2,.8,.3,1),filter .2s,text-shadow .2s}
+.tabbtn .tl{line-height:1}
+.tabbtn:active{transform:scale(.92)}
+.tabbtn.active{background:linear-gradient(140deg,rgba(52,211,153,.2),rgba(34,211,238,.12));border-color:rgba(52,211,153,.45);color:var(--text);box-shadow:0 0 18px rgba(52,211,153,.25),inset 0 0 12px rgba(52,211,153,.08)}
+.tabbtn.active .ti{filter:none;transform:translateY(-2px) scale(1.14);text-shadow:0 0 12px rgba(52,211,153,.8)}
+.tabbtn.active::before{content:'';position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:22px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--green),var(--cyan));box-shadow:0 0 10px rgba(52,211,153,.8)}
+body.zx .tabbar{background:#000;border-top:2px solid #00d7d7;backdrop-filter:none}
+body.zx .tabbtn{border-radius:0;border:2px solid #003f3f;color:#008787}
+body.zx .tabbtn.active{background:#002a2a;border-color:#00ffff;color:#00ffff;box-shadow:none}
+body.zx .tabbtn.active::before{background:#ffff00;box-shadow:none;border-radius:0}
+body.zx .tabbtn .ti{filter:none}
+body.console .tabbar{background:linear-gradient(180deg,#ffffff,#f0f0f0);border-top:1px solid #d6d6d6;box-shadow:0 -8px 30px rgba(0,0,0,.12);backdrop-filter:none}
+body.console .tabbtn{color:#8a8a8a}
+body.console .tabbtn.active{background:linear-gradient(140deg,rgba(16,124,16,.14),rgba(155,240,11,.16));border-color:#bcd8bc;color:#1b1b1b;box-shadow:0 0 14px rgba(16,124,16,.18)}
+body.console .tabbtn.active::before{background:linear-gradient(90deg,#107C10,#9BF00B);box-shadow:0 0 8px rgba(16,124,16,.5)}
+.fx-row input[type=range]{width:110px}
+}
 </style>
 </head>
 <body>
@@ -1099,14 +1148,15 @@ if(t){t.innerHTML='💀 JS ERROR: '+(e.message||'parse error')+' (строка '
 <div class="hstat dmca" id="hstat-dmca"><span class="l">⚖ DMCA</span><span class="v" id="h-dmca">5:00</span></div>
 </div>
 <button id="snd-btn" onclick="toggleSound()" title="Выключить весь звук">🔊 Звук вкл</button>
+<button id="fx-btn" onclick="openFx()" title="Настройки эффектов">⚙</button>
 </div>
 </div>
 <div class="tabbar">
-<button class="tabbtn active" data-tab="click" onclick="setTab('click')">⌘ Клик</button>
-<button class="tabbtn" data-tab="upg" onclick="setTab('upg')">⚙ Прокачка</button>
-<button class="tabbtn" data-tab="tracks" onclick="setTab('tracks')">🎯 Треки</button>
-<button class="tabbtn" data-tab="ach" onclick="setTab('ach')">🏆 Ачивки</button>
-<button class="tabbtn" data-tab="log" onclick="setTab('log')">📜 Лог</button>
+<button class="tabbtn active" data-tab="click" onclick="setTab('click')"><span class="ti">⌘</span><span class="tl">Клик</span></button>
+<button class="tabbtn" data-tab="upg" onclick="setTab('upg')"><span class="ti">⚙</span><span class="tl">Прокачка</span></button>
+<button class="tabbtn" data-tab="tracks" onclick="setTab('tracks')"><span class="ti">🎯</span><span class="tl">Треки</span></button>
+<button class="tabbtn" data-tab="ach" onclick="setTab('ach')"><span class="ti">🏆</span><span class="tl">Ачивки</span></button>
+<button class="tabbtn" data-tab="log" onclick="setTab('log')"><span class="ti">📜</span><span class="tl">Лог</span></button>
 </div>
 </div>
 <div class="main-grid" id="game">
@@ -1327,6 +1377,33 @@ if(t){t.innerHTML='💀 JS ERROR: '+(e.message||'parse error')+' (строка '
 <div id="set-body"></div>
 <div class="set-note">Ни один ползунок не влияет ни на что. Как и в реальной GTA VI на PC.</div>
 <button class="set-apply" onclick="applySettings()">Применить</button>
+</div>
+</div>
+<div class="modal-overlay" id="fx-modal">
+<div class="modal">
+<h2>⚙ Эффекты и производительность <button class="close" onclick="closeFx()">✕</button></h2>
+<div class="fx-presets">
+<button class="fx-p" data-fxp="auto">🤖 Авто</button>
+<button class="fx-p" data-fxp="low">🪫 Эконом</button>
+<button class="fx-p" data-fxp="medium">⚖ Стандарт</button>
+<button class="fx-p" data-fxp="high">✨ Макс</button>
+</div>
+<div class="fx-row"><span class="sl">Лимит одновременных эффектов</span><input type="range" id="fx-cap" min="4" max="60" step="1" oninput="fxSet('cap',this.value)"><span class="sv" id="fx-cap-v">16</span></div>
+<div class="fx-row"><span class="sl">Интенсивность (размер / разлёт)</span><input type="range" id="fx-int" min="20" max="150" step="5" oninput="fxSet('intensity',this.value/100)"><span class="sv" id="fx-int-v">100%</span></div>
+<div class="fx-row"><span class="sl">Длительность эффектов</span><input type="range" id="fx-dur" min="60" max="140" step="5" oninput="fxSet('duration',this.value/100)"><span class="sv" id="fx-dur-v">100%</span></div>
+<div class="fx-toggles">
+<button class="fx-t" data-fxt="particles">💻 Частицы</button>
+<button class="fx-t" data-fxt="rings">⭕ Кольца</button>
+<button class="fx-t" data-fxt="nums">🔢 Цифры</button>
+<button class="fx-t" data-fxt="adaptive">🧠 Авто-троттлинг</button>
+</div>
+<div class="fx-stat" id="fx-stat"></div>
+<div class="fx-actions">
+<button class="mini-start" onclick="fxTest()">🎆 Тест-залп</button>
+<button class="cf-no" onclick="fxReset()">Сброс</button>
+<button class="cf-yes" onclick="closeFx()">Готово</button>
+</div>
+<div class="set-note">Авто-троттлинг сам режет количество эффектов, если кадр проседает. Настройки сохраняются отдельно от сейва.</div>
 </div>
 </div>
 <div class="modal-overlay" id="confirm-modal">
@@ -1823,13 +1900,14 @@ settings:{f:'game_start.ogg',v:.45},
 start:{f:'game_start.ogg',v:.6},
 win:{f:'win.ogg',v:.8},
 android:{f:'android.ogg',v:.7},
-shot:{f:'bug_squish.ogg',v:.4},
+shot:{f:'deagle.ogg',v:.5},
+miss:{f:'bullet_miss.ogg',v:.35},
 lock:{f:'upgrade.ogg',v:.45},
 build:{f:'port_step.ogg',v:.55},
 ambience:{f:'ambience.ogg',v:.12,loop:true}
 };
-var VMAX={gitcommit:3,click:2,bug:3,shot:3,lock:2,build:2,coin:2,upgrade:2,mult:2,auto:2,meta:2,port:2,fix_fps:2,fix_gfx:2,fix_mem:2,fake:2,event:2,ach:2};
-var VGAP={move:100,hover:110,click:35,gitcommit:26,bug:35,shot:70,lock:60,build:60,upgrade:40,fix_fps:40,fix_gfx:40,fix_mem:40};
+var VMAX={gitcommit:3,click:2,bug:3,shot:3,miss:2,lock:2,build:2,coin:2,upgrade:2,mult:2,auto:2,meta:2,port:2,fix_fps:2,fix_gfx:2,fix_mem:2,fake:2,event:2,ach:2};
+var VGAP={move:100,hover:110,click:35,gitcommit:26,bug:35,shot:70,miss:60,lock:60,build:60,upgrade:40,fix_fps:40,fix_gfx:40,fix_mem:40};
 var _audioInit=false,AC=null,MASTER=null,COMP=null,_commitBuf=null,_commitTried=false,_spinVoice=null,_cvs=[],_comboArmed=true;
 function ensureAC(){
 try{
@@ -2282,15 +2360,53 @@ setTimeout(function(){_transition=false;},900);
 return true;
 }
 /* ================= FX ================= */
-var FXQ=[],FXMAX=IS_MOBILE?18:44;
+var FXCFG={preset:'auto',cap:IS_MOBILE?16:44,intensity:1,duration:1,particles:true,rings:true,nums:true,adaptive:true};
+try{var _fxc=JSON.parse(localStorage.getItem('rumine_fx_v1')||'{}');
+if(_fxc){if(['auto','low','medium','high'].indexOf(_fxc.preset)>=0)FXCFG.preset=_fxc.preset;
+if(typeof _fxc.cap==='number')FXCFG.cap=clampN(_fxc.cap,4,60);
+if(typeof _fxc.intensity==='number')FXCFG.intensity=clampN(_fxc.intensity,.2,1.5);
+if(typeof _fxc.duration==='number')FXCFG.duration=clampN(_fxc.duration,.6,1.4);
+['particles','rings','nums','adaptive'].forEach(function(k){if(typeof _fxc[k]==='boolean')FXCFG[k]=_fxc[k];});}
+}catch(e){}
+function clampN(v,a,b){return Math.max(a,Math.min(b,v));}
+function fxSave(){try{localStorage.setItem('rumine_fx_v1',JSON.stringify(FXCFG));}catch(e){}}
+var perfScale=1,_pfEma=16.7,_pfLast=0,_pfCool=0;
+var FXQ=[],FXMAX=18;
+var FXPOOL={particle:[],fnum:[],cring:[]};
+function fxCap(){
+var base=FXCFG.preset==='low'?8:FXCFG.preset==='medium'?20:FXCFG.preset==='high'?48:FXCFG.cap;
+if(IS_MOBILE&&FXCFG.preset==='auto')base=Math.min(base,18);
+return Math.max(4,Math.round(base*(FXCFG.adaptive?perfScale:1)));
+}
+function fxApply(){
+FXMAX=fxCap();
+document.documentElement.style.setProperty('--fxi',FXCFG.intensity.toFixed(2));
+document.documentElement.style.setProperty('--fxd',FXCFG.duration.toFixed(2));
+}
+function perfSample(now){
+if(_pfLast){var dt=now-_pfLast;if(dt>0&&dt<250)_pfEma+=(dt-_pfEma)*0.06;}
+_pfLast=now;
+if(!FXCFG.adaptive){if(perfScale!==1){perfScale=1;fxApply();}return;}
+if(now<_pfCool)return;
+if(_pfEma>34&&perfScale>0.25){perfScale=Math.max(0.25,perfScale-0.15);_pfCool=now+1200;fxApply();}
+else if(_pfEma<21&&perfScale<1){perfScale=Math.min(1,perfScale+0.08);_pfCool=now+900;fxApply();}
+}
+function fxGet(kind,cls){
+var n=FXPOOL[kind].pop();
+if(!n)n=document.createElement('div');
+n.className=cls;n.__pool=kind;n.style.cssText='';n.innerHTML='';
+return n;
+}
 function fxRemove(node){
 if(node.__fxT){clearTimeout(node.__fxT);node.__fxT=0;}
 var i=FXQ.indexOf(node);if(i>=0)FXQ.splice(i,1);
 if(node.parentNode)node.parentNode.removeChild(node);
+var k=node.__pool;
+if(k&&FXPOOL[k]&&FXPOOL[k].length<24){node.style.cssText='';node.innerHTML='';FXPOOL[k].push(node);}
 }
 function fxAdd(node,life){
 FXQ.push(node);
-while(FXQ.length>FXMAX){var o=FXQ.shift();if(o){if(o.__fxT){clearTimeout(o.__fxT);o.__fxT=0;}if(o.parentNode)o.parentNode.removeChild(o);}}
+while(FXQ.length>FXMAX){var o=FXQ.shift();if(o){if(o.__fxT){clearTimeout(o.__fxT);o.__fxT=0;}if(o.parentNode)o.parentNode.removeChild(o);var k=o.__pool;if(k&&FXPOOL[k]&&FXPOOL[k].length<24){o.style.cssText='';o.innerHTML='';FXPOOL[k].push(o);}}}
 node.__fxT=setTimeout(function(){fxRemove(node);},life);
 }
 function fxFlush(){while(FXQ.length){var n=FXQ.pop();if(n.__fxT)clearTimeout(n.__fxT);if(n.parentNode)n.parentNode.removeChild(n);}}
@@ -2332,27 +2448,27 @@ el.parentNode.replaceChild(img,el);EL['pp-ava']=img;
 }
 var lastImgFx=0;
 function spawnParticle(x,y,small){
-if(FXQ.length>=FXMAX)return;
-var p=document.createElement('div');
-p.className='particle'+(small?' small':'');
+if(!FXCFG.particles||FXQ.length>=FXMAX)return;
+if(FXCFG.adaptive&&perfScale<0.5&&Math.random()<0.45)return;
+var p=fxGet('particle','particle'+(small?' small':''));
 var ngKey=isConsole()?'console':(isZX()?'spectrum':(S.android?'android':null));
 if(ngKey&&NG_HTML[ngKey]){p.innerHTML=NG_HTML[ngKey];}
 else if(!unlimited()&&CLICK_READY){p.innerHTML=CLICK_HTML[(Math.random()*CLICK_HTML.length)|0];}
 else{var pool=isConsole()?CO_EMOJI:(isZX()?ZX_EMOJI:PARTICLE_EMOJI);p.textContent=pool[(Math.random()*pool.length)|0];}
-var a=(Math.random()-0.5)*1.0,d=80+Math.random()*100;
+var a=(Math.random()-0.5)*1.0,d=(80+Math.random()*100)*FXCFG.intensity;
 p.style.left=x+'px';p.style.top=y+'px';
 p.style.setProperty('--dx',(Math.sin(a)*d)+'px');
 p.style.setProperty('--dy',(-d-Math.random()*60)+'px');
 p.style.setProperty('--rot',((Math.random()-0.5)*540)+'deg');
 document.body.appendChild(p);
-fxAdd(p,small?1100:(IS_MOBILE?1150:1800));
+fxAdd(p,Math.round((small?1100:(IS_MOBILE?1150:1800))*FXCFG.duration));
 }
 function floatNum(x,y,txt,cls){
-if(FXQ.length>=FXMAX)return;
-var n=document.createElement('div');n.className='fnum'+(cls?' '+cls:'');
+if(!FXCFG.nums||FXQ.length>=FXMAX)return;
+var n=fxGet('fnum','fnum'+(cls?' '+cls:''));
 n.textContent=txt;n.style.left=x+'px';n.style.top=y+'px';
 document.body.appendChild(n);
-fxAdd(n,900);
+fxAdd(n,Math.round(900*FXCFG.duration));
 }
 function coinFx(amount){
 var box=EL['coin-box'];
@@ -2362,13 +2478,14 @@ playSnd('coin');
 var shineEl=null;
 function flashShine(){
 if(!shineEl||REDUCED||!shineEl.animate)return;
+if(FXCFG.adaptive&&perfScale<0.45)return;
 if(shineEl.__busy)return;
 shineEl.__busy=true;
 var an=shineEl.animate([
 {transform:'translate3d(-120%,0,0)',opacity:0},
 {transform:'translate3d(0%,0,0)',opacity:1,offset:.5},
 {transform:'translate3d(120%,0,0)',opacity:0}
-],{duration:340,easing:'linear'});
+],{duration:Math.round(340*FXCFG.duration),easing:'linear'});
 an.onfinish=function(){shineEl.__busy=false;};
 an.oncancel=function(){shineEl.__busy=false;};
 }
@@ -2379,21 +2496,22 @@ el.animate([{transform:'scale(1)'},{transform:'scale(1.3)',offset:.4},{transform
 function clickFx(x,y,gain){
 floatNum(x,y-14,'+'+(gain>=10?Math.floor(gain):gain.toFixed(1)));
 var now=pnow();
-if(FXQ.length<FXMAX-2){
-var r=document.createElement('div');r.className='cring';
+if(FXCFG.rings&&FXQ.length<FXMAX-2&&!(FXCFG.adaptive&&perfScale<0.4)){
+var r=fxGet('cring','cring');
 r.style.left=x+'px';r.style.top=y+'px';
-document.body.appendChild(r);fxAdd(r,500);
+document.body.appendChild(r);fxAdd(r,Math.round(500*FXCFG.duration));
 }
 if(now-lastImgFx>(IS_MOBILE?85:55)){
 lastImgFx=now;
 spawnParticle(x,y,false);
-if(S.combo>60&&FXQ.length<FXMAX-3&&!IS_MOBILE)spawnParticle(x+(Math.random()-0.5)*60,y+(Math.random()-0.5)*30,true);
+if(S.combo>60&&FXQ.length<FXMAX-3&&!IS_MOBILE&&perfScale>0.6)spawnParticle(x+(Math.random()-0.5)*60,y+(Math.random()-0.5)*30,true);
 }
 flashShine();
 setCls(EL['commit-btn'],'hot',S.combo>=99);
 }
 function ripple(el,x,y){
 if(!el||REDUCED)return;
+if(FXCFG.adaptive&&perfScale<0.5)return;
 if(el.__rips&&el.__rips>=2)return;
 var r=el.getBoundingClientRect();
 if(!r.width)return;
@@ -2578,7 +2696,7 @@ log('😇 Angel: <b>'+m.n+'</b> ур.'+S.meta[k]+'. '+m.d+'.','ach');
 buildUpgGrid();render(false);saveGame();
 }
 function setTab(k){
-if(S.tab!==k)playSnd('tab');
+if(S.tab!==k){playSnd('tab');if(IS_COARSE&&navigator.vibrate){try{navigator.vibrate(6);}catch(e){}}}
 S.tab=k;
 var btns=document.querySelectorAll('.tabbtn');
 for(var i=0;i<btns.length;i++){btns[i].classList.toggle('active',btns[i].getAttribute('data-tab')===k);}
@@ -3083,11 +3201,27 @@ var btn=document.getElementById('ram-lock-btn');if(btn)btn.disabled=true;
 log('🧠 RAM Overclock: <b>'+RAM.done+'/'+RAM.need+'</b> планок, DDR5-'+RAM.freq+'.','good');
 render(false);
 }
-var CS={on:false,ents:[],lanes:3,W:300,H:200,need:7,kills:0,leak:0,time:0,dur:13,spawnT:0,gap:1.2,last:0,fireT:0,field:null,perSec:2.5,timers:[]};
+var CS={on:false,ents:[],bullets:[],lanes:3,W:300,H:200,need:7,kills:0,leak:0,time:0,dur:13,spawnT:0,gap:1.2,last:0,fireT:0,field:null,perSec:2.5,timers:[],fpoolImg:[],fpoolDiv:[],bpool:[]};
+function csReleaseFoe(e){
+var idx=CS.ents.indexOf(e);if(idx>=0)CS.ents.splice(idx,1);
+if(e.el&&e.el.parentNode)e.el.parentNode.removeChild(e.el);
+if(e.el){e.el.style.transform='translate3d(0,0,0)';
+if(e.el.tagName==='IMG'){if(CS.fpoolImg.length<14)CS.fpoolImg.push(e.el);}
+else if(CS.fpoolDiv.length<14)CS.fpoolDiv.push(e.el);}
+}
+function csReleaseBullet(i){
+if(i<0||i>=CS.bullets.length)return;
+var b=CS.bullets[i];
+CS.bullets.splice(i,1);
+if(b&&b.el){
+if(b.el.parentNode)b.el.parentNode.removeChild(b.el);
+if(CS.bpool.length<8)CS.bpool.push(b.el);
+}
+}
 function csCleanup(){
 CS.on=false;
-for(var i=0;i<CS.ents.length;i++){var e=CS.ents[i];if(e.el&&e.el.parentNode)e.el.parentNode.removeChild(e.el);}
-CS.ents=[];
+while(CS.ents.length)csReleaseFoe(CS.ents[0]);
+while(CS.bullets.length)csReleaseBullet(0);
 for(var j=0;j<CS.timers.length;j++)clearTimeout(CS.timers[j]);
 CS.timers=[];
 CS.field=null;
@@ -3098,6 +3232,7 @@ CS.need=16+3*mu('count');
 CS.dur=16*mTime();
 CS.perSec=20*(1+0.15*mu('count'))/CS.need;
 CS.on=true;CS.ents=[];CS.kills=0;CS.leak=0;CS.time=CS.dur;CS.spawnT=0;CS.fireT=0;CS.last=pnow();
+CS.bullets=[];
 CS.gap=Math.max(0.22,CS.dur/(CS.need+6));
 EL['mini-area'].innerHTML=
 '<div class="mini-head"><span>Уложено: <b id="cs-kills">0</b>/'+CS.need+'</span><span>Прорвались: <b class="bad" id="cs-leak">0</b>/3</span><span>Время: <b id="cs-time">'+CS.dur.toFixed(1)+'</b>с</span></div>'+
@@ -3119,12 +3254,13 @@ var lane=(Math.random()*CS.lanes)|0;
 var pick=(Math.random()*BUG_IMGS.length)|0;
 var el;
 if(BUG_HTML[pick]){
-el=document.createElement('img');
-el.className='cs-foe';el.src=BUG_IMGS[pick];el.alt='';el.decoding='async';
-el.onerror=function(){if(this.parentNode)this.parentNode.removeChild(this);};
+el=CS.fpoolImg.pop();
+if(!el){el=document.createElement('img');el.className='cs-foe';el.alt='';el.decoding='async';el.onerror=function(){if(this.parentNode)this.parentNode.removeChild(this);};}
+el.src=BUG_IMGS[pick];
 }else{
-el=document.createElement('div');
-el.className='cs-foe-fb';el.textContent=CS_FALLBACK[pick];
+el=CS.fpoolDiv.pop();
+if(!el){el=document.createElement('div');el.className='cs-foe-fb';}
+el.textContent=CS_FALLBACK[pick];
 }
 var size=IS_MOBILE?40:46;
 el.style.top=(csLaneY(lane)-size/2)+'px';
@@ -3139,7 +3275,8 @@ var now=pnow(),dt=Math.min(0.05,(now-CS.last)/1000);
 CS.last=now;
 CS.time-=dt;
 CS.spawnT+=dt;
-if(CS.spawnT>=CS.gap&&CS.ents.length<12){CS.spawnT=0;csSpawn();}
+var maxEnts=(FXCFG.adaptive&&perfScale<0.5)?7:12;
+if(CS.spawnT>=CS.gap&&CS.ents.length<maxEnts){CS.spawnT=0;csSpawn();}
 var maxX=CS.W-30;
 for(var i=CS.ents.length-1;i>=0;i--){
 var e=CS.ents[i];
@@ -3147,8 +3284,7 @@ e.x+=e.sp*dt;
 var px=e.x*(maxX-e.size);
 e.el.style.transform='translate3d('+px.toFixed(1)+'px,0,0)';
 if(e.x>=1){
-if(e.el.parentNode)e.el.parentNode.removeChild(e.el);
-CS.ents.splice(i,1);
+csReleaseFoe(e);
 CS.leak++;
 var le=document.getElementById('cs-leak');if(le)le.textContent=CS.leak;
 var g=document.getElementById('cs-goal');
@@ -3157,6 +3293,26 @@ playSnd('fail',.45);
 if(CS.leak>=3){endCs('leak');return;}
 }
 }
+for(var bi=CS.bullets.length-1;bi>=0;bi--){
+var b=CS.bullets[bi];
+if(!b)continue;
+b.x-=b.sp*dt;
+b.el.style.transform='translate3d('+b.x.toFixed(1)+'px,0,0)';
+var hit=null,hx=0;
+for(var ei=0;ei<CS.ents.length;ei++){
+var en=CS.ents[ei];
+if(en.lane!==b.lane)continue;
+var ex=en.x*(maxX-en.size);
+if(b.x<=ex+en.size&&b.x>=ex-6){hit=en;hx=ex;break;}
+}
+if(hit){
+csReleaseBullet(bi);
+csKill(hit,hx);
+if(!CS.on)return;
+continue;
+}
+if(b.x<-14){csReleaseBullet(bi);playSnd('miss');}
+}
 var te=document.getElementById('cs-time');
 if(te)te.textContent=Math.max(0,CS.time).toFixed(1);
 if(CS.time<=0)endCs('time');
@@ -3164,32 +3320,27 @@ if(CS.time<=0)endCs('time');
 function csFire(ev){
 if(!CS.on||!S.miniActive||!CS.field)return;
 var now=pnow();
-if(now-CS.fireT<110)return;
+if(now-CS.fireT<130)return;
 CS.fireT=now;
 var rc=CS.field.getBoundingClientRect();
 CS.W=rc.width;CS.H=rc.height;
 var y=ev.clientY-rc.top;
 var lane=0,best=1e9;
 for(var l=0;l<CS.lanes;l++){var d=Math.abs(y-csLaneY(l));if(d<best){best=d;lane=l;}}
-var maxX=CS.W-30;
-var target=null,tx=0;
-for(var i=0;i<CS.ents.length;i++){
-var e=CS.ents[i];
-if(e.lane!==lane)continue;
-var px=e.x*(maxX-e.size);
-if(px>tx){tx=px;target=e;}
-}
-var startX=target?tx+target.size*0.5:0;
-var tr=document.createElement('div');
-tr.className='cs-tracer';
-tr.style.top=(csLaneY(lane)-1)+'px';
-tr.style.left=startX+'px';
-tr.style.width=Math.max(6,(CS.W-26-startX))+'px';
-CS.field.appendChild(tr);
-CS.timers.push(setTimeout(function(){if(tr.parentNode)tr.parentNode.removeChild(tr);},220));
+var maxB=(FXCFG.adaptive&&perfScale<0.5)?4:6;
+if(CS.bullets.length>=maxB)return;
+var el=CS.bpool.pop();
+if(!el){el=document.createElement('div');el.className='cs-bullet';}
+var startX=CS.W-24;
+el.style.top=(csLaneY(lane)-1.5)+'px';
+el.style.transform='translate3d('+startX+'px,0,0)';
+CS.field.appendChild(el);
+CS.bullets.push({el:el,lane:lane,x:startX,sp:900});
 playSnd('shot');
-if(target){
-var cx=tx+target.size*0.5,cy=csLaneY(lane);
+}
+function csKill(e,ex){
+if(!CS.on||!CS.field||!e)return;
+var cx=ex+e.size*0.5,cy=csLaneY(e.lane);
 var bl;
 if(window.__bloodOK!==false){
 bl=document.createElement('img');
@@ -3201,16 +3352,16 @@ bl=document.createElement('div');bl.className='cs-blood-fb';bl.textContent='💥
 bl.style.left=cx+'px';bl.style.top=cy+'px';
 CS.field.appendChild(bl);
 CS.timers.push(setTimeout(function(){if(bl.parentNode)bl.parentNode.removeChild(bl);},700));
-if(target.el.parentNode)target.el.parentNode.removeChild(target.el);
-var idx=CS.ents.indexOf(target);if(idx>=0)CS.ents.splice(idx,1);
+csReleaseFoe(e);
 CS.kills++;S.csKills=(S.csKills||0)+1;
 var c=Math.floor(prizeCommits(CS.perSec,55));
 var d=Math.max(1,Math.floor(prizeData(1.1,3)));
 grantCommits(c);S.data+=d;
 var ke=document.getElementById('cs-kills');if(ke)ke.textContent=CS.kills;
+var rc=CS.field.getBoundingClientRect();
 floatNum(rc.left+cx,rc.top+cy-14,'+'+fmtBig(c),'blood');
+playSnd('bug');
 if(CS.kills>=CS.need)endCs('win');
-}
 }
 function endCs(reason){
 if(!CS.on)return;
@@ -3233,8 +3384,7 @@ playSnd('roundend',.7);
 }
 var r=document.getElementById('cs-result');
 if(r)r.innerHTML='<div class="mini-reward'+cls+'">'+msg+prizeNote(20)+'</div><button class="mini-start" onclick="renderMiniStart()">Ещё раз</button>';
-for(var i=0;i<CS.ents.length;i++){if(CS.ents[i].el.parentNode)CS.ents[i].el.parentNode.removeChild(CS.ents[i].el);}
-CS.ents=[];
+csCleanup();
 log('🔫 CS:GO Shooter: <b>'+CS.kills+'/'+CS.need+'</b> уложено, прорывов '+CS.leak+'.','good');
 render(false);
 }
@@ -3567,6 +3717,16 @@ var EVENTS=[
 {msg:'🌈 Attribute clash рассосался. +2 FPS',fx:function(){S.fps=Math.min(CAP().fps,S.fps+2);}},
 {msg:'🐈 Кот прошёл по клавиатуре. +60 коммитов',fx:function(){S.commits+=60;}}
 ];
+function preloadCombat(){
+var d=new Image();d.src='de_dust2.jpg';
+for(var i=0;i<BUG_IMGS.length;i++){
+var im=new Image();im.src=BUG_IMGS[i];
+if(im.decode)im.decode().catch(function(){});
+}
+['shot','miss','bug'].forEach(function(k){
+var s=SND[k];if(s&&s.pool&&s.pool[0]){try{s.pool[0].load();}catch(e){}}
+});
+}
 /* ================= LOOP ================= */
 var _prevRank=13;
 function tick(){
@@ -4106,7 +4266,9 @@ var _tx=0,_ty=0,_cx=0,_cy=0,_lastMoveSnd=0,_lastPX=0,_lastPY=0,_lastPT=0,_hoverC
 var _ptrX=0,_ptrY=0,_ptrDirty=false,_hoverEl=null,_hoverRect=null,_hoverT=0;
 function parallaxLoop(){
 requestAnimationFrame(parallaxLoop);
-if(document.hidden||REDUCED||isZX()||isConsole())return;
+if(document.hidden){_pfLast=0;return;}
+perfSample(pnow());
+if(REDUCED||isZX()||isConsole())return;
 var dx=_tx-_cx,dy=_ty-_cy;
 if(Math.abs(dx)>0.0015||Math.abs(dy)>0.0015){
 _cx+=dx*0.08;_cy+=dy*0.08;
@@ -4252,6 +4414,7 @@ stopAllVoices();clearMiniTimers();fxFlush();
 EL['mini-modal'].classList.remove('show');
 EL['howto-modal'].classList.remove('show');
 EL['settings-modal'].classList.remove('show');
+closeFx();
 EL['confirm-modal'].classList.remove('show');
 S=freshState();
 UPGS.forEach(function(x){S.upg[x.k]=0;});
@@ -4349,7 +4512,7 @@ if(S.miniActive&&S.mini==='cs')return;
 if(EL['confirm-modal'].classList.contains('show'))return;
 commit();
 }
-if(e.code==='Escape'){closeHow();closeSettings();closeMini();closeConfirm();closeAdmin();}
+if(e.code==='Escape'){closeHow();closeSettings();closeMini();closeConfirm();closeAdmin();closeFx();}
 });
 window.addEventListener('beforeunload',function(){if(_started)saveGame();});
 document.addEventListener('visibilitychange',function(){
@@ -4570,6 +4733,67 @@ document.getElementById('ts-q').addEventListener('click',openAdmin);
 }
 admBadge();
 }
+/* ================= FX SETTINGS ================= */
+var fxTimer=0;
+function fxRefresh(){
+var c=document.getElementById('fx-cap'),i=document.getElementById('fx-int'),d=document.getElementById('fx-dur');
+if(c){c.value=FXCFG.cap;setText(document.getElementById('fx-cap-v'),String(FXCFG.cap));}
+if(i){i.value=Math.round(FXCFG.intensity*100);setText(document.getElementById('fx-int-v'),Math.round(FXCFG.intensity*100)+'%');}
+if(d){d.value=Math.round(FXCFG.duration*100);setText(document.getElementById('fx-dur-v'),Math.round(FXCFG.duration*100)+'%');}
+var ps=document.querySelectorAll('.fx-p');
+for(var q=0;q<ps.length;q++)ps[q].classList.toggle('active',ps[q].getAttribute('data-fxp')===FXCFG.preset);
+var ts=document.querySelectorAll('.fx-t');
+for(var t=0;t<ts.length;t++)ts[t].classList.toggle('on',!!FXCFG[ts[t].getAttribute('data-fxt')]);
+var st=document.getElementById('fx-stat');
+if(st)st.innerHTML='кадр ≈ <b>'+Math.round(1000/Math.max(1,_pfEma))+' fps</b> · нагрузка ×<b>'+perfScale.toFixed(2)+'</b> · живой лимит <b>'+FXMAX+'</b> · в полёте <b>'+FXQ.length+'</b>'+(IS_MOBILE?' · 📱 mobile':'');
+}
+function fxSet(k,v){
+if(k==='cap')FXCFG.cap=clampN(Math.round(+v),4,60);
+else if(k==='intensity')FXCFG.intensity=clampN(+v,.2,1.5);
+else if(k==='duration')FXCFG.duration=clampN(+v,.6,1.4);
+FXCFG.preset='auto';
+fxApply();fxSave();fxRefresh();
+}
+function fxPreset(p){
+FXCFG.preset=p;
+if(p==='low'){FXCFG.cap=8;FXCFG.intensity=.7;FXCFG.duration=.8;FXCFG.adaptive=true;}
+else if(p==='medium'){FXCFG.cap=20;FXCFG.intensity=1;FXCFG.duration=1;}
+else if(p==='high'){FXCFG.cap=48;FXCFG.intensity=1.25;FXCFG.duration=1.1;}
+else{FXCFG.cap=IS_MOBILE?16:44;FXCFG.intensity=1;FXCFG.duration=1;FXCFG.adaptive=true;}
+fxApply();fxSave();fxRefresh();playSnd('subtab');
+}
+function fxToggle(k){FXCFG[k]=!FXCFG[k];fxApply();fxSave();fxRefresh();playSnd('click',.6);}
+function fxTest(){
+var x=window.innerWidth/2,y=window.innerHeight/2;
+for(var i=0;i<6;i++)spawnParticle(x+(Math.random()-0.5)*120,y+(Math.random()-0.5)*60,i%2===0);
+floatNum(x,y-30,'+'+fmtBig(1234),'gold');
+if(FXCFG.rings){var r=fxGet('cring','cring');r.style.left=x+'px';r.style.top=y+'px';document.body.appendChild(r);fxAdd(r,Math.round(500*FXCFG.duration));}
+playSnd('coin');
+}
+function fxReset(){
+FXCFG={preset:'auto',cap:IS_MOBILE?16:44,intensity:1,duration:1,particles:true,rings:true,nums:true,adaptive:true};
+perfScale=1;fxApply();fxSave();fxRefresh();playSnd('settings');
+}
+function openFx(){
+document.getElementById('fx-modal').classList.add('show');
+fxRefresh();
+if(fxTimer)clearInterval(fxTimer);
+fxTimer=setInterval(fxRefresh,400);
+playSnd('settings');
+}
+function closeFx(){
+document.getElementById('fx-modal').classList.remove('show');
+if(fxTimer){clearInterval(fxTimer);fxTimer=0;}
+}
+function initFx(){
+fxApply();
+var ps=document.querySelectorAll('.fx-p');
+for(var q=0;q<ps.length;q++)(function(b){b.addEventListener('click',function(){fxPreset(b.getAttribute('data-fxp'));});})(ps[q]);
+var ts=document.querySelectorAll('.fx-t');
+for(var t=0;t<ts.length;t++)(function(b){b.addEventListener('click',function(){fxToggle(b.getAttribute('data-fxt'));});})(ts[t]);
+document.getElementById('fx-modal').addEventListener('pointerdown',function(e){if(e.target===this)closeFx();});
+fxRefresh();
+}
 /* ================= BOOT ================= */
 cacheEls();
 ['mb-cpu','mc-cpu','mb-gpu','mc-gpu','mb-vrm','mc-vrm','mw-cpu','mw-gpu','mw-vrm'].forEach(function(id){EL[id]=document.getElementById(id);});
@@ -4590,6 +4814,8 @@ setUpgCat(S.upgCat||'commits');
 setMultTab(S.multTab||'fps');
 buildAch();buildUpgGrid();buildMultGrid();
 preloadArt();preloadBugs();
+preloadCombat();
+initFx();
 initSpoilers();
 initAdmin();
 if(isConsole()){renderTweets();renderPlan();}
