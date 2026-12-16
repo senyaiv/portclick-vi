@@ -10,7 +10,7 @@
 ::-webkit-scrollbar-track{background:rgba(255,255,255,.04);border-radius:5px}
 ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#34d399,#3b82f6);border-radius:5px;border:2px solid rgba(5,5,10,.6)}
 ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#6ee7b7,#60a5fa)}
-button,.upg,.ach,.soc,.tag,.act,.subtab,.tabbtn,.mini-btn,.bcell,.sab-row,.hl-item{touch-action:manipulation}
+button,.upg,.ach,.soc,.tag,.act,.subtab,.tabbtn,.mini-btn,.bcell,.sab-row,.hl-item,.cs-field,.ram-track{touch-action:manipulation}
 input[type=range]{-webkit-user-select:auto;user-select:auto}
 :root{
 --bg:#05050a;--card:rgba(18,20,26,.55);--border:rgba(255,255,255,.08);--text:#fafafa;--muted:#a1a1aa;--dim:#71717a;
@@ -179,14 +179,16 @@ h1 .mostly{background:linear-gradient(90deg,#fb923c,#f97316,#fbbf24);background-
 .milestones-row span::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:#3f3f46;transition:.3s}
 .milestones-row span.on{color:var(--muted)}
 .milestones-row span.on::before{background:var(--blue);box-shadow:0 0 8px var(--blue);transform:translateX(-50%) scale(1.25)}
-.mini-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
-.mini-btn{border:1px solid var(--border);background:rgba(10,10,15,.5);border-radius:9px;padding:7px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .18s cubic-bezier(.2,.8,.3,1),border-color .2s,background .2s,box-shadow .2s;color:var(--text);position:relative;overflow:hidden}
+.mini-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mini-btn{border:1px solid var(--border);background:rgba(10,10,15,.5);border-radius:9px;padding:7px 3px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .18s cubic-bezier(.2,.8,.3,1),border-color .2s,background .2s,box-shadow .2s;color:var(--text);position:relative;overflow:hidden;min-width:0}
 .mini-btn:active:not(:disabled){transform:scale(.95)}
 .mini-btn:disabled{opacity:.55;cursor:not-allowed}
-.mini-btn .mi{font-size:1.15rem;line-height:1;transition:transform .25s}
-.mini-btn .mn{font-size:.62rem;font-weight:700}
-.mini-btn .mc{font-size:.56rem;color:var(--cyan);font-variant-numeric:tabular-nums}
+.mini-btn .mi{font-size:1.1rem;line-height:1;transition:transform .25s}
+.mini-btn .mn{font-size:.58rem;font-weight:700;text-align:center;line-height:1.15}
+.mini-btn .mc{font-size:.54rem;color:var(--cyan);font-variant-numeric:tabular-nums}
 .mini-btn:disabled .mc{color:var(--muted)}
+.mini-btn.shop-btn-mini{border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.06)}
+.mini-btn.shop-btn-mini .mc{color:var(--yellow)}
 .mini-worth{margin-top:8px;font-size:.62rem;color:var(--dim);line-height:1.35;border-top:1px dashed rgba(255,255,255,.07);padding-top:7px}
 .mini-worth b{color:var(--cyan);font-variant-numeric:tabular-nums}
 .mini-worth .lb{color:var(--yellow);font-variant-numeric:tabular-nums}
@@ -350,9 +352,11 @@ footer{margin:30px 0 20px;text-align:center;color:var(--dim);font-size:.68rem}
 .cf-body .loss{color:var(--red)}
 .cf-btns{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 .cf-no{border:1px solid var(--border);background:rgba(255,255,255,.05);color:var(--muted);border-radius:10px;padding:10px 18px;font-size:.85rem;font-weight:700;cursor:pointer;transition:.18s;position:relative;overflow:hidden}
-.cf-yes{border:none;border-radius:10px;padding:10px 18px;font-size:.85rem;font-weight:800;cursor:pointer;background:linear-gradient(120deg,var(--yellow),var(--orange));color:#000;transition:.18s;position:relative;overflow:hidden}
+.cf-yes{border:none;border-radius:10px;padding:10px 18px;font-size:.85rem;font-weight:800;cursor:pointer;background:linear-gradient(120deg,var(--yellow),var(--orange));color:#000;transition:.18s;position:relative;overflow:hidden;min-width:190px;text-align:center}
+.cf-yes:disabled{opacity:.55;cursor:wait;filter:grayscale(.5)}
 .cf-yes.danger{background:linear-gradient(120deg,#f87171,#dc2626);color:#fff}
 .cf-yes.android{background:linear-gradient(120deg,#3ddc84,#0f9d58);color:#04140b}
+.cf-lock{font-size:.68rem;color:var(--dim);margin-bottom:10px;text-align:right}
 .how-body{font-size:.85rem;color:var(--muted);line-height:1.6}
 .how-body h4{color:var(--text);font-size:.9rem;margin:14px 0 5px}
 .how-body b{color:var(--green)}
@@ -385,6 +389,9 @@ footer{margin:30px 0 20px;text-align:center;color:var(--dim);font-size:.68rem}
 .prize-note b{color:var(--cyan);font-size:.66rem}
 .mini-start{width:100%;border:none;border-radius:10px;padding:13px;font-size:.92rem;font-weight:800;cursor:pointer;background:linear-gradient(120deg,var(--cyan),var(--blue));color:#000;margin-top:10px;transition:.18s;position:relative;overflow:hidden}
 .mini-start:disabled{opacity:.5;cursor:not-allowed}
+.mini-head{display:flex;justify-content:space-between;gap:8px;font-size:.76rem;color:var(--muted);margin-bottom:6px;flex-wrap:wrap}
+.mini-head b{color:var(--green);font-variant-numeric:tabular-nums}
+.mini-head .bad{color:var(--red)}
 .bug-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
 .bcell{aspect-ratio:1.25;border:1px solid var(--border);border-radius:12px;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.05),rgba(10,10,15,.6));display:grid;place-items:center;cursor:pointer;transition:border-color .12s,background .12s;position:relative;overflow:hidden}
 .bcell.has{border-color:rgba(248,113,113,.55);background:radial-gradient(circle at 50% 40%,rgba(248,113,113,.14),rgba(20,10,12,.7))}
@@ -395,14 +402,42 @@ footer{margin:30px 0 20px;text-align:center;color:var(--dim);font-size:.68rem}
 .blood-img{position:absolute;width:128%;height:128%;object-fit:contain;transform:translate(-50%,-50%) scale(.35);pointer-events:none;animation:splat .72s cubic-bezier(.2,.8,.3,1) forwards}
 .blood-fallback{position:absolute;transform:translate(-50%,-50%);font-size:2.4rem;pointer-events:none;animation:splat .72s cubic-bezier(.2,.8,.3,1) forwards}
 @keyframes splat{0%{transform:translate(-50%,-50%) scale(.35);opacity:1}22%{transform:translate(-50%,-50%) scale(1.06);opacity:1}70%{opacity:.95}100%{transform:translate(-50%,-50%) scale(1.16);opacity:0}}
-.bug-score{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-bottom:6px}
-.bug-score b{color:var(--green)}
 .slots{display:flex;gap:10px;justify-content:center;margin:16px 0}
 .reel{width:76px;height:76px;border:1px solid var(--border);border-radius:12px;background:rgba(10,10,15,.6);display:grid;place-items:center;font-size:2.4rem}
 .reel.spin{animation:reelShake .12s linear infinite}
 @keyframes reelShake{0%{transform:translateY(-2px)}50%{transform:translateY(2px)}100%{transform:translateY(-2px)}}
 .reel.win{border-color:rgba(251,191,36,.7);box-shadow:0 0 24px rgba(251,191,36,.45);animation:reelWin .6s ease-out}
 @keyframes reelWin{40%{transform:scale(1.15)}}
+/* ===== RAM OVERCLOCK ===== */
+.ram-chips{display:flex;gap:5px;justify-content:center;margin:10px 0 12px;flex-wrap:wrap}
+.ram-chip{width:34px;height:22px;border-radius:4px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(180deg,rgba(40,44,54,.9),rgba(18,20,26,.9));position:relative;transition:.2s}
+.ram-chip::after{content:'';position:absolute;left:4px;right:4px;bottom:3px;height:3px;border-radius:2px;background:rgba(255,255,255,.12)}
+.ram-chip.on{border-color:rgba(52,211,153,.75);background:linear-gradient(180deg,rgba(20,70,52,.95),rgba(10,34,26,.95));box-shadow:0 0 12px rgba(52,211,153,.4)}
+.ram-chip.on::after{background:var(--green)}
+.ram-track{position:relative;height:38px;border-radius:9px;border:1px solid var(--border);background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,transparent 2px 9px),linear-gradient(180deg,rgba(16,18,24,.9),rgba(9,10,14,.9));overflow:hidden;cursor:pointer}
+.ram-zone{position:absolute;top:0;bottom:0;background:linear-gradient(180deg,rgba(52,211,153,.34),rgba(16,185,129,.18));border-left:2px solid rgba(52,211,153,.85);border-right:2px solid rgba(52,211,153,.85);box-shadow:0 0 18px rgba(52,211,153,.25) inset}
+.ram-mark{position:absolute;top:-2px;bottom:-2px;width:4px;margin-left:-2px;border-radius:2px;background:linear-gradient(180deg,#fbbf24,#f97316);box-shadow:0 0 14px rgba(251,191,36,.85);will-change:transform}
+.ram-track.hit{border-color:rgba(52,211,153,.8)}
+.ram-track.miss{border-color:rgba(248,113,113,.85);background:linear-gradient(180deg,rgba(60,16,16,.9),rgba(24,8,8,.9))}
+.ram-freq{text-align:center;font-family:'JetBrains Mono','Fira Code',monospace;font-size:.9rem;color:var(--cyan);margin:10px 0 2px;letter-spacing:.04em}
+.ram-freq b{color:var(--yellow);font-size:1.15rem}
+.ram-hint{text-align:center;font-size:.66rem;color:var(--dim);margin-top:4px}
+/* ===== CS:GO SHOOTER ===== */
+.cs-field{position:relative;height:216px;border-radius:12px;border:1px solid var(--border);background:linear-gradient(90deg,rgba(30,26,18,.55),rgba(14,16,22,.85) 60%,rgba(40,16,16,.6));overflow:hidden;cursor:crosshair;margin:10px 0}
+.cs-lane{position:absolute;left:0;right:0;height:1px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 8px,transparent 8px 16px)}
+.cs-goal{position:absolute;top:0;bottom:0;right:26px;width:2px;background:repeating-linear-gradient(180deg,rgba(248,113,113,.85) 0 6px,transparent 6px 12px)}
+.cs-goal.hot{background:var(--red);box-shadow:0 0 18px rgba(248,113,113,.8)}
+.cs-you{position:absolute;right:2px;top:50%;transform:translateY(-50%);font-size:1.1rem;writing-mode:vertical-rl;color:var(--red);font-weight:800;font-size:.6rem;letter-spacing:.14em}
+.cs-foe{position:absolute;left:0;height:46px;width:46px;object-fit:contain;pointer-events:none;will-change:transform;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
+.cs-foe-fb{position:absolute;left:0;height:46px;width:46px;display:grid;place-items:center;font-size:1.7rem;pointer-events:none;will-change:transform}
+.cs-tracer{position:absolute;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(251,191,36,0),#fbbf24 30%,#fff8e1);box-shadow:0 0 10px rgba(251,191,36,.9);pointer-events:none;transform-origin:100% 50%;animation:tracer .19s linear forwards;will-change:transform,opacity}
+@keyframes tracer{0%{transform:scaleX(.05);opacity:1}45%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+.cs-blood{position:absolute;width:74px;height:74px;object-fit:contain;transform:translate(-50%,-50%) scale(.4);pointer-events:none;animation:splat .66s cubic-bezier(.2,.8,.3,1) forwards}
+.cs-blood-fb{position:absolute;transform:translate(-50%,-50%);font-size:1.7rem;pointer-events:none;animation:splat .66s cubic-bezier(.2,.8,.3,1) forwards}
+.cs-hint{text-align:center;font-size:.66rem;color:var(--dim);margin-top:2px}
+.mshop-sum{font-size:.68rem;color:var(--muted);background:rgba(34,211,238,.07);border:1px solid rgba(34,211,238,.25);border-radius:9px;padding:9px 11px;margin-bottom:10px;line-height:1.5}
+.mshop-sum b{color:var(--cyan)}
+.mshop-list{display:flex;flex-direction:column;gap:7px}
 #title-screen{position:fixed;inset:0;z-index:400;background:#07070a url('mainmenu.jpg') center/cover no-repeat;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,5vw,60px);font-family:'Trebuchet MS','Arial Narrow',Arial,sans-serif}
 #title-screen::before{content:'';position:absolute;inset:0;z-index:0;background:linear-gradient(100deg,rgba(4,4,7,.92) 0%,rgba(4,4,7,.6) 45%,rgba(4,4,7,.35) 100%)}
 #title-screen::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px);opacity:.45}
@@ -446,6 +481,7 @@ nav .links a:hover::after{width:100%}
 #rebase-btn:not(:disabled):hover{background:rgba(251,191,36,.18);transform:translateY(-2px);box-shadow:0 8px 22px rgba(251,191,36,.25)}
 #btn-port:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(99,102,241,.35);filter:brightness(1.1)}
 .mini-btn:hover:not(:disabled){border-color:rgba(34,211,238,.55);background:rgba(34,211,238,.1);transform:translateY(-3px);box-shadow:0 8px 22px rgba(34,211,238,.2)}
+.mini-btn.shop-btn-mini:hover:not(:disabled){border-color:rgba(251,191,36,.7);background:rgba(251,191,36,.14);box-shadow:0 8px 22px rgba(251,191,36,.2)}
 .mini-btn:hover:not(:disabled) .mi{transform:scale(1.22) rotate(-8deg)}
 .subtab:hover{color:var(--text);border-color:rgba(255,255,255,.28);transform:translateY(-2px)}
 .upg:hover:not(.locked)::after{transform:translate3d(330%,0,0)}
@@ -471,9 +507,9 @@ nav .links a:hover::after{width:100%}
 .act.sab:hover{box-shadow:0 6px 18px rgba(236,72,153,.45)}
 .modal .close:hover{color:var(--red);transform:rotate(90deg)}
 .cf-no:hover{color:var(--text);border-color:rgba(255,255,255,.25);transform:translateY(-2px)}
-.cf-yes:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(251,191,36,.35)}
-.cf-yes.danger:hover{box-shadow:0 8px 24px rgba(220,38,38,.4)}
-.cf-yes.android:hover{box-shadow:0 8px 24px rgba(61,220,132,.4)}
+.cf-yes:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(251,191,36,.35)}
+.cf-yes.danger:not(:disabled):hover{box-shadow:0 8px 24px rgba(220,38,38,.4)}
+.cf-yes.android:not(:disabled):hover{box-shadow:0 8px 24px rgba(61,220,132,.4)}
 .set-tab:hover{transform:translateY(-2px);color:var(--text)}
 .set-apply:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,157,0,.35)}
 .code-line:hover{background:rgba(255,255,255,.06)}
@@ -521,6 +557,9 @@ nav,.hud{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(5,5,1
 .particle{animation-duration:1.15s}
 .logo .ring{animation:none}
 .port-plate::after{display:none}
+.cs-field{height:190px}
+.cs-foe,.cs-foe-fb{height:40px;width:40px}
+.modal{padding:16px}
 }
 @media(prefers-reduced-motion:reduce){
 #aurora i,.logo .ring,h1 .mostly,.port-plate::after,#commit-btn.hot::before,.combo-fill.max::after,.reel.spin{animation:none!important}
@@ -658,8 +697,11 @@ if(t){t.innerHTML='💀 JS ERROR: '+(e.message||'parse error')+' (строка '
 <button class="mini-btn" id="mb-code" onclick="openMini('code')"><span class="mi">⌨</span><span class="mn">Code Review</span><span class="mc" id="mc-code">готово</span></button>
 <button class="mini-btn" id="mb-bugs" onclick="openMini('bugs')"><span class="mi">🩸</span><span class="mn">Bug Squisher</span><span class="mc" id="mc-bugs">готово</span></button>
 <button class="mini-btn" id="mb-slots" onclick="openMini('slots')"><span class="mi">🎰</span><span class="mn">Force Push</span><span class="mc" id="mc-slots">готово</span></button>
+<button class="mini-btn" id="mb-ram" onclick="openMini('ram')"><span class="mi">🧠</span><span class="mn">RAM OC</span><span class="mc" id="mc-ram">готово</span></button>
+<button class="mini-btn" id="mb-cs" onclick="openMini('cs')"><span class="mi">🔫</span><span class="mn">CS:GO</span><span class="mc" id="mc-cs">готово</span></button>
+<button class="mini-btn shop-btn-mini" id="mb-shop" onclick="openMini('shop')"><span class="mi">🛒</span><span class="mn">Магазин</span><span class="mc" id="mc-shop">улучшения</span></button>
 </div>
-<div class="mini-worth">Приз считается в секундах твоей добычи. Сейчас: ревью ≈ <b id="mw-code">0</b> комм., труп ≈ <b id="mw-bug">0</b>, джекпот ≈ <b id="mw-jack">0</b>. Бонус за заработанное: <span class="lb" id="mw-boost">×1.00</span>.</div>
+<div class="mini-worth">Приз = секунды твоей добычи. Ревью ≈ <b id="mw-code">0</b>, труп ≈ <b id="mw-bug">0</b>, джекпот ≈ <b id="mw-jack">0</b>, RAM ≈ <b id="mw-ram">0</b> 📊, террорист ≈ <b id="mw-cs">0</b>. Бонус: <span class="lb" id="mw-boost">×1.00</span> · магазин <span class="lb" id="mw-shop">×1.00</span>.</div>
 </div>
 </div>
 <div class="col" id="col-upg">
@@ -728,7 +770,7 @@ if(t){t.innerHTML='💀 JS ERROR: '+(e.message||'parse error')+' (строка '
 </div>
 <div class="col" id="col-ach">
 <div class="card glass">
-<h3>🏆 АЧИВКИ <span class="ach-count" id="ach-count">0/42</span></h3>
+<h3>🏆 АЧИВКИ <span class="ach-count" id="ach-count">0/45</span></h3>
 <div class="ach-grid" id="ach-grid"></div>
 </div>
 </div>
@@ -789,13 +831,16 @@ if(t){t.innerHTML='💀 JS ERROR: '+(e.message||'parse error')+' (строка '
 <h4>Престиж и финал</h4>
 <ul>
 <li><b>Rebase</b> доступен с развитым портированием: сброс ради <span class="k">$ GitHub Coins</span> и постоянных множителей. Мета-апгрейды в Angel Shop переживают сброс.</li>
-<li>Набери <span class="k">100%</span> — тебя будет ждать <b>сюрприз</b>.</li>
+<li>Набери <span class="k">100%</span> — тебя будет ждать <b>сюрприз</b>. Кнопки финала держат паузу, чтобы случайный тап не прокликивал игру.</li>
 </ul>
 <h4>Мини-игры</h4>
 <ul>
 <li><b>⌨ Code Review</b> — найди баг в коде, пока не вышло время.</li>
 <li><b>🩸 Bug Squisher</b> — дави чубзиков, пока они лезут изо всех щелей.</li>
 <li><b>🎰 Force Push</b> — три одинаковых = джекпот, три 💀 = ты запушил в прод.</li>
+<li><b>🧠 RAM Overclock</b> — лови маркер в зелёной зоне и стабилизируй планки памяти. Каждый successful LOCK поднимает частоту и сужает зону.</li>
+<li><b>🔫 CS:GO Shooter</b> — террористы прут слева направо. Тапай по полосе: трассер летит справа налево и валит первого, кого встретит. Трое прорвались — раунд окончен.</li>
+<li><b>🛒 Магазин мини-игр</b> — за аналитику: жирнее призы, больше времени, больше целей. Работает сразу во всех мини-играх.</li>
 </ul>
 <p style="margin-top:12px;color:var(--dim)">Автосейв каждые 5 секунд. 💀 Полный сброс — в навбаре. Кнопка звука сверху глушит всё сразу. Настройки в главном меню декоративные, как и оптимизация GTA VI.</p>
 </div>
@@ -819,6 +864,7 @@ if(t){t.innerHTML='💀 JS ERROR: '+(e.message||'parse error')+' (строка '
 <div class="modal">
 <h2 id="cf-title"></h2>
 <div class="cf-body" id="cf-body"></div>
+<div class="cf-lock" id="cf-lock" style="display:none"></div>
 <div class="cf-btns">
 <button class="cf-no" id="cf-no" onclick="closeConfirm()">Отмена</button>
 <button class="cf-yes" id="cf-yes"></button>
@@ -851,13 +897,12 @@ var IS_MOBILE=IS_COARSE||(window.innerWidth||1200)<1000;
 var REDUCED=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches);
 var HOVERABLE=!!(window.matchMedia&&window.matchMedia('(hover:hover)').matches);
 var EL={};
-var EL_IDS=['pp-rank','pp-ava','pp-name','pp-repo','pp-score','pp-lbl','pp-fill','pp-testers','pp-rate','pp-fps','pp-bar-fps','pp-gfx','pp-bar-gfx','pp-mem','pp-bar-mem','ppm-6','ppm-12','ppm-18','ppm-24','ppm-30','h-commits','h-cps','h-data','h-dps','h-testers','h-coins','mult','click-pow','combo-fill','combo-text','t-d','t-h','t-m','t-s','h-dmca','watchers','h-verdict','h-plat','plat-price','save-ind','btn-android','rebase-btn','porting-pct','porting-fill','cost-port','btn-port','porting-milestone','ms-6','ms-12','ms-18','ms-24','ms-30','track-fps','bar-fps','track-gfx','bar-gfx','track-mem','bar-mem','gain-fps','gain-gfx','gain-mem','tm-fps','tm-gfx','tm-mem','cost-fps','cost-gfx','cost-mem','btn-fps','btn-gfx','btn-mem','cost-fps-a','cost-gfx-a','cost-mem-a','btn-fps-a','btn-gfx-a','btn-mem-a','per-fps','per-gfx','per-mem','mb-code','mb-bugs','mb-slots','mc-code','mc-bugs','mc-slots','mw-code','mw-bug','mw-jack','mw-boost','upg-count','mult-count','ach-count','mini-modal','board','upg-grid','mult-grid','sab-list','sab-all','sab-all-cost','sab-count','sab-heat','log','event-banner','snd-btn','coin-box','commit-btn','mini-title','mini-desc','mini-area','cf-title','cf-body','cf-yes','cf-no','confirm-modal','title-screen','ts-continue','upd','pin-ava','pin-name','pin-badge','pin-quote','howto-modal','settings-modal','set-body'];
+var EL_IDS=['pp-rank','pp-ava','pp-name','pp-repo','pp-score','pp-lbl','pp-fill','pp-testers','pp-rate','pp-fps','pp-bar-fps','pp-gfx','pp-bar-gfx','pp-mem','pp-bar-mem','ppm-6','ppm-12','ppm-18','ppm-24','ppm-30','h-commits','h-cps','h-data','h-dps','h-testers','h-coins','mult','click-pow','combo-fill','combo-text','t-d','t-h','t-m','t-s','h-dmca','watchers','h-verdict','h-plat','plat-price','save-ind','btn-android','rebase-btn','porting-pct','porting-fill','cost-port','btn-port','porting-milestone','ms-6','ms-12','ms-18','ms-24','ms-30','track-fps','bar-fps','track-gfx','bar-gfx','track-mem','bar-mem','gain-fps','gain-gfx','gain-mem','tm-fps','tm-gfx','tm-mem','cost-fps','cost-gfx','cost-mem','btn-fps','btn-gfx','btn-mem','cost-fps-a','cost-gfx-a','cost-mem-a','btn-fps-a','btn-gfx-a','btn-mem-a','per-fps','per-gfx','per-mem','mb-code','mb-bugs','mb-slots','mb-ram','mb-cs','mb-shop','mc-code','mc-bugs','mc-slots','mc-ram','mc-cs','mc-shop','mw-code','mw-bug','mw-jack','mw-ram','mw-cs','mw-boost','mw-shop','upg-count','mult-count','ach-count','mini-modal','board','upg-grid','mult-grid','sab-list','sab-all','sab-all-cost','sab-count','sab-heat','log','event-banner','snd-btn','coin-box','commit-btn','mini-title','mini-desc','mini-area','cf-title','cf-body','cf-yes','cf-no','cf-lock','confirm-modal','title-screen','ts-continue','upd','pin-ava','pin-name','pin-badge','pin-quote','howto-modal','settings-modal','set-body','ach-grid'];
 function cacheEls(){for(var i=0;i<EL_IDS.length;i++){EL[EL_IDS[i]]=document.getElementById(EL_IDS[i]);}}
 function setText(el,v){if(!el)return;if(el.__t!==v){el.__t=v;el.textContent=v;}}
 function setW(el,v){if(!el)return;if(el.__w!==v){el.__w=v;el.style.width=v;}}
 function setCls(el,c,on){if(!el)return;var k='__c_'+c;if(el[k]!==on){el[k]=on;el.classList.toggle(c,on);}}
 function setDis(el,on){if(!el)return;if(el.__d!==on){el.__d=on;el.disabled=on;}}
-function setHTML(el,v){if(!el)return;if(el.__h!==v){el.__h=v;el.innerHTML=v;}}
 
 var SAVE_KEY='rumine_portwatch_v5';
 function freshState(){
@@ -870,8 +915,9 @@ dmca:300,android:false,won:false,pcCleared:false,
 totalClicks:0,totalCommits:0,rebases:0,
 upg:{},mult:{},ach:{},cooldowns:{},milestones:{},dmcaSurvived:0,
 meta:{boost:0,startFps:0,startData:0,dmcaShield:0,autoCommit:0,comboDecay:0,rebirthBonus:0},
-cd:{code:0,bugs:0,slots:0},mini:null,miniActive:false,
-codeWins:0,bugsTotal:0,jackpots:0,miniEarned:0,
+miniUp:{prize:0,time:0,count:0},
+cd:{code:0,bugs:0,slots:0,ram:0,cs:0},mini:null,miniActive:false,
+codeWins:0,bugsTotal:0,jackpots:0,miniEarned:0,ramLocks:0,csKills:0,
 sab:0,sabCd:{},heat:0,
 _tc:0,tab:'click',upgCat:'commits',multTab:'fps',sound:true
 };
@@ -879,6 +925,7 @@ _tc:0,tab:'click',upgCat:'commits',multTab:'fps',sound:true
 var S=freshState();
 function u(k){return S.upg[k]||0;}
 function mv(k){return S.mult[k]||0;}
+function mu(k){return (S.miniUp&&S.miniUp[k])||0;}
 function modeMult(){return S.android?0.1:1;}
 function MEM0(){return S.android?{v:100,r:200}:{v:48,r:80};}
 function MEMF(){return S.android?{v:4,r:7.4}:{v:2,r:3.7};}
@@ -921,6 +968,11 @@ var MULTS=[
 {k:'deadline',cat:'act',i:'🔥',n:'Дедлайн-режим',d:'+10% ко всему в игре',base:5000,k1:1.6,max:10}
 ];
 MULTS.forEach(function(x){S.mult[x.k]=0;});
+var MINI_UPGS=[
+{k:'prize',i:'💰',n:'Жирные призы',d:'+12% ко всем наградам мини-игр',base:900,k1:1.5,max:8},
+{k:'time',i:'⏱',n:'Запас времени',d:'+10% к длительности раундов',base:1400,k1:1.55,max:6},
+{k:'count',i:'🎯',n:'Больше целей',d:'+1 задача / персонаж в раунде',base:1800,k1:1.6,max:6}
+];
 var META_UPGS=[
 {k:'boost',i:'⚡',n:'Permanent Boost',d:'+5% ко всему',base:5,max:10},
 {k:'startFps',i:'🏃',n:'Starting FPS +1',d:'+1 FPS после ребейза',base:3,max:5},
@@ -964,6 +1016,9 @@ var ACHS=[
 {k:'code_master',i:'⌨',n:'Code Reviewer',d:'10 успешных ревью',cond:function(){return S.codeWins>=10;}},
 {k:'bug_slayer',i:'🩸',n:'Мясник чубзиков',d:'Раздавить 50 багов',cond:function(){return S.bugsTotal>=50;}},
 {k:'jackpot',i:'🎰',n:'ДЖЕКПОТ',d:'Три одинаковых в Force Push',cond:function(){return S.jackpots>=1;}},
+{k:'ram_oc',i:'🧠',n:'Разгонщик памяти',d:'30 успешных LOCK',cond:function(){return (S.ramLocks||0)>=30;}},
+{k:'cs_ace',i:'🔫',n:'ACE',d:'100 террористов уложено',cond:function(){return (S.csKills||0)>=100;}},
+{k:'mini_shop',i:'🛒',n:'Спонсор мини-игр',d:'Купить улучшение в магазине мини-игр',cond:function(){return mu('prize')+mu('time')+mu('count')>0;}},
 {k:'mini_mogul',i:'🎪',n:'Арт-директор халявы',d:'Вынести из мини-игр 1 млн коммитов',cond:function(){return S.miniEarned>=1e6;}},
 {k:'sab_first',i:'🕳',n:'Первая подлянка',d:'Одна диверсия',cond:function(){return S.sab>=1;}},
 {k:'sab_25',i:'☠',n:'Террорист топа',d:'25 диверсий',cond:function(){return S.sab>=25;}},
@@ -1007,6 +1062,7 @@ var GFX_TIERS=[[1,'Пиздец'],[5,'Каша'],[12,'Мыло'],[22,'Пиксе
 var PARTICLE_EMOJI=['💻','🔧','⚡','🎮','🐛','🚀','💾','🖥','🔥','✨','⌨','🧠'];
 var BUG_IMGS=['bug1.png','bug2.png','bug3.png'];
 var BUG_FALLBACK=['🐛','🪲','🕷'];
+var CS_FALLBACK=['🥷','💂','🧟'];
 var CODE_SNIPPETS=[
 {lines:['void fixMemory() {','  ptr = malloc(size);','  use(ptr);','  // forgot free','  return;','}'],bug:3,reason:'memory leak — нет free()'},
 {lines:['if (x = 5) {','  doSomething();','} else {','  doOther();','}'],bug:0,reason:'= вместо == в условии'},
@@ -1019,7 +1075,7 @@ var CODE_SNIPPETS=[
 ];
 var SLOT_SYM=['🍒','💾','🐛','⚡','💵','💀'];
 
-/* ================= AUDIO (voice-limited) ================= */
+/* ================= AUDIO (voice-limited, files only) ================= */
 var SND={
 click:{f:'click.ogg',v:.5},
 move:{f:'move.ogg',v:.32},
@@ -1059,10 +1115,12 @@ settings:{f:'game_start.ogg',v:.45},
 start:{f:'game_start.ogg',v:.6},
 win:{f:'win.ogg',v:.8},
 android:{f:'android.ogg',v:.7},
+shot:{f:'bug_squish.ogg',v:.4},
+lock:{f:'upgrade.ogg',v:.45},
 ambience:{f:'ambience.ogg',v:.12,loop:true}
 };
-var VMAX={gitcommit:3,click:2,bug:3,coin:2,upgrade:2,mult:2,auto:2,meta:2,port:2,fix_fps:2,fix_gfx:2,fix_mem:2,sab:2,fake:2,event:2,ach:2};
-var VGAP={move:100,hover:110,click:35,gitcommit:26,bug:35,upgrade:40,fix_fps:40,fix_gfx:40,fix_mem:40};
+var VMAX={gitcommit:3,click:2,bug:3,shot:3,lock:2,coin:2,upgrade:2,mult:2,auto:2,meta:2,port:2,fix_fps:2,fix_gfx:2,fix_mem:2,sab:2,fake:2,event:2,ach:2};
+var VGAP={move:100,hover:110,click:35,gitcommit:26,bug:35,shot:70,lock:60,upgrade:40,fix_fps:40,fix_gfx:40,fix_mem:40};
 var _audioInit=false,AC=null,MASTER=null,COMP=null,_commitBuf=null,_commitTried=false,_spinVoice=null,_cvs=[],_comboArmed=true;
 function ensureAC(){
 try{
@@ -1099,11 +1157,7 @@ xhr.onerror=function(){};
 xhr.send();
 }catch(e){}
 }
-function makeVoice(d){
-var a=new Audio();
-a.preload='auto';a.src=d.f;a.volume=d.v||.4;a.__t=0;
-return a;
-}
+function makeVoice(d){var a=new Audio();a.preload='auto';a.src=d.f;a.volume=d.v||.4;a.__t=0;return a;}
 function initAudio(){
 if(_audioInit)return;_audioInit=true;
 loadCommitBuffer();
@@ -1114,8 +1168,7 @@ try{
 var a=makeVoice(d);
 a.addEventListener('canplaythrough',function(){d.ok=true;});
 a.addEventListener('error',function(){d.ok=false;});
-d.pool.push(a);d.el=a;
-a.load();
+d.pool.push(a);d.el=a;a.load();
 }catch(e){d.ok=false;}
 })(k,SND[k]);}
 }
@@ -1160,8 +1213,7 @@ src.connect(g);g.connect(MASTER);
 var rec={stop:function(){try{src.stop();}catch(e){}}};
 _cvs.push(rec);
 src.onended=function(){var i=_cvs.indexOf(rec);if(i>=0)_cvs.splice(i,1);};
-src.start();
-return;
+src.start();return;
 }catch(e){}
 }
 if(d.ok!==true||!d.pool.length)return;
@@ -1185,9 +1237,7 @@ a.loop=true;a.volume=d.v||.34;a.__t=pnow();
 var pr=a.play();if(pr&&pr.catch)pr.catch(function(){});
 _spinVoice=a;
 }
-function stopSpinSound(){
-if(_spinVoice){try{_spinVoice.pause();_spinVoice.currentTime=0;_spinVoice.loop=false;}catch(e){}_spinVoice=null;}
-}
+function stopSpinSound(){if(_spinVoice){try{_spinVoice.pause();_spinVoice.currentTime=0;_spinVoice.loop=false;}catch(e){}_spinVoice=null;}}
 function stopAllVoices(){
 for(var k in SND){var p=SND[k].pool;for(var i=0;i<p.length;i++){try{p[i].pause();}catch(e){}}}
 while(_cvs.length){var r=_cvs.shift();try{r.stop();}catch(e){}}
@@ -1208,8 +1258,7 @@ setCls(b,'off',!S.sound);
 b.title=S.sound?'Выключить весь звук':'Включить звук';
 }
 function toggleSound(){
-S.sound=!S.sound;
-syncSoundBtn();
+S.sound=!S.sound;syncSoundBtn();
 if(!S.sound)stopAllVoices();
 ambienceOn();
 if(S.sound)playSnd('click');
@@ -1237,6 +1286,7 @@ function trackAutoMult(t){return Math.pow(1.3,mv(t+'Auto'))*Math.pow(1.2,mv('all
 function trackCostMult(t){return Math.max(0.4,1-mv(t+'Cost')*0.04);}
 function upgCost(x){return Math.floor(x.base*Math.pow(x.k1,u(x.k)));}
 function multCost(x){return Math.floor(x.base*Math.pow(x.k1,mv(x.k)));}
+function miniUpCost(x){return Math.floor(x.base*Math.pow(x.k1,mu(x.k)));}
 function fixCost(t){var k=t==='fps'?1.045:t==='gfx'?1.012:1.06;return Math.max(5,Math.floor(50*Math.pow(k,S.fixLevel[t])*trackCostMult(t)));}
 function autoCost(t){return Math.floor(500*Math.pow(2.5,S.auto[t]));}
 function portingCost(){return Math.floor(100*Math.pow(1.09,S.porting)*Math.max(0.5,1-u('compiler')*0.03));}
@@ -1284,7 +1334,10 @@ if(S.vram-mf.v<0.05)S.vram=mf.v;
 if(S.ram-mf.r<0.05)S.ram=mf.r;
 if(S.porting>=99.95)S.porting=100;
 }
-/* ===== МАСШТАБ ПРИЗОВ МИНИ-ИГР ===== */
+/* ===== ПРИЗЫ МИНИ-ИГР ===== */
+function mPrize(){return 1+0.12*mu('prize');}
+function mTime(){return 1+0.10*mu('time');}
+function mCount(){return 1+mu('count');}
 function rateCommits(){return cpsNow()*baseMult()*modeMult();}
 function rateData(){return S.testers*0.04*dataMult()*baseMult()*modeMult();}
 function clickWorth(){return clickPowNow()*baseMult()*modeMult();}
@@ -1293,9 +1346,9 @@ function prizeCommits(sec,floor){
 var byRate=rateCommits()*sec;
 var byClick=clickWorth()*sec*0.6;
 var guaranteed=floor*modeMult();
-return Math.max(guaranteed,byRate,byClick)*lifetimeBoost();
+return Math.max(guaranteed,byRate,byClick)*lifetimeBoost()*mPrize();
 }
-function prizeData(sec,floor){return Math.max(floor*modeMult(),rateData()*sec)*lifetimeBoost();}
+function prizeData(sec,floor){return Math.max(floor*modeMult(),rateData()*sec)*lifetimeBoost()*mPrize();}
 function grantCommits(n){S.commits+=n;S.totalCommits+=n;S.miniEarned+=n;return n;}
 function fmtBig(n){
 n=Math.floor(n);
@@ -1306,7 +1359,7 @@ if(n>=1e4)return (n/1e3).toFixed(1)+' тыс';
 return n.toLocaleString('ru');
 }
 function prizeNote(sec){
-return '<div class="prize-note">≈ <b>'+sec+' сек</b> твоей добычи · масштаб наград <b>×'+lifetimeBoost().toFixed(2)+'</b><br>всего вынесено из мини-игр: <b>'+fmtBig(S.miniEarned)+'</b> коммитов</div>';
+return '<div class="prize-note">≈ <b>'+sec+' сек</b> добычи · заработанное <b>×'+lifetimeBoost().toFixed(2)+'</b> · магазин <b>×'+mPrize().toFixed(2)+'</b><br>всего вынесено из мини-игр: <b>'+fmtBig(S.miniEarned)+'</b> коммитов</div>';
 }
 /* ================= SAVE ================= */
 var lastSave=Date.now();
@@ -1329,7 +1382,7 @@ MULTS.forEach(function(x){f.mult[x.k]=0;});
 ACHS.forEach(function(a){f.ach[a.k]=false;});
 for(var k in f){
 if(typeof d.S[k]==='undefined'||d.S[k]===null)continue;
-if(typeof f[k]==='object'&&!Array.isArray(f[k])){for(var kk in d.S[k]){f[k][kk]=d.S[k][kk];}}
+if(typeof f[k]==='object'&&!Array.isArray(f[k])){for(var kk in d.S[k]){if(kk in f[k])f[k][kk]=d.S[k][kk];}}
 else{f[k]=d.S[k];}
 }
 f.mini=null;f.miniActive=false;
@@ -1344,22 +1397,58 @@ if(sv){RIVALS[i].s=clamp(sv.s,40,RIVALS[i].cap);RIVALS[i].t=sv.t;RIVALS[i].stole
 return true;
 }catch(e){return false;}
 }
-/* ================= CONFIRM ================= */
-var _cfYes=null;
+/* ================= CONFIRM (с кулдауном) ================= */
+var _cfYes=null,_cfTimer=null,_cfLeft=0,_cfLabel='';
 function askConfirm(o){
-setText(EL['cf-title'],'');EL['cf-title'].innerHTML=o.title;EL['cf-title'].__t=null;
+if(_cfTimer){clearInterval(_cfTimer);_cfTimer=null;}
+EL['cf-title'].innerHTML=o.title;EL['cf-title'].__t=null;
 EL['cf-body'].innerHTML=o.body;EL['cf-body'].__t=null;
 var yes=EL['cf-yes'];
-yes.textContent=o.yes||'Подтвердить';yes.__t=null;
+_cfLabel=o.yes||'Подтвердить';
+yes.textContent=_cfLabel;yes.__t=null;
 yes.className='cf-yes'+(o.danger?' danger':'')+(o.android?' android':'');
 EL['cf-no'].textContent=o.no||'Отмена';EL['cf-no'].__t=null;
 _cfYes=o.onYes||null;
+var lock=o.lock||0;
+if(lock>0){
+_cfLeft=lock;
+setDis(yes,true);
+yes.textContent='⏳ '+_cfLeft.toFixed(1)+'с';yes.__t=null;
+EL['cf-lock'].style.display='';
+setText(EL['cf-lock'],'Кнопка разблокируется через '+_cfLeft.toFixed(1)+'с — чтобы случайный тап не прокликал финал.');
+_cfTimer=setInterval(function(){
+_cfLeft-=0.1;
+if(_cfLeft<=0){
+clearInterval(_cfTimer);_cfTimer=null;
+setDis(yes,false);
+yes.textContent=_cfLabel;yes.__t=null;
+EL['cf-lock'].style.display='none';
+}else{
+yes.textContent='⏳ '+Math.max(0,_cfLeft).toFixed(1)+'с';yes.__t=null;
+setText(EL['cf-lock'],'Кнопка разблокируется через '+Math.max(0,_cfLeft).toFixed(1)+'с — чтобы случайный тап не прокликал финал.');
+}
+},100);
+}else{
+setDis(yes,false);
+EL['cf-lock'].style.display='none';
+}
 EL['confirm-modal'].classList.add('show');
 }
-function closeConfirm(){EL['confirm-modal'].classList.remove('show');_cfYes=null;}
-/* ================= FX (capped, FIFO eviction) ================= */
+function closeConfirm(){
+if(_cfTimer){clearInterval(_cfTimer);_cfTimer=null;}
+EL['confirm-modal'].classList.remove('show');
+EL['cf-lock'].style.display='none';
+_cfYes=null;
+}
+var _transition=false;
+function transitionGuard(){
+if(_transition)return false;
+_transition=true;
+setTimeout(function(){_transition=false;},900);
+return true;
+}
+/* ================= FX ================= */
 var FXQ=[],FXMAX=IS_MOBILE?18:44;
-function fxCount(){return FXQ.length;}
 function fxRemove(node){
 if(node.__fxT){clearTimeout(node.__fxT);node.__fxT=0;}
 var i=FXQ.indexOf(node);if(i>=0)FXQ.splice(i,1);
@@ -1387,7 +1476,6 @@ im.onload=function(){AVA_OK[src]=true;refreshAva();};
 im.onerror=function(){AVA_OK[src]=false;};
 im.src=src;
 })(list[j]);}
-var bugIm=new Image();bugIm.onload=function(){AVA_OK['blood.png']=true;};bugIm.src='blood.png';
 }
 function refreshAva(){
 var el=EL['pp-ava'];
@@ -1422,10 +1510,7 @@ fxAdd(n,900);
 }
 function coinFx(amount){
 var box=EL['coin-box'];
-if(box){
-var r=box.getBoundingClientRect();
-if(r.width>0)floatNum(r.left+r.width/2,r.top+4,'+'+coinStr(amount),'gold');
-}
+if(box){var r=box.getBoundingClientRect();if(r.width>0)floatNum(r.left+r.width/2,r.top+4,'+'+coinStr(amount),'gold');}
 playSnd('coin');
 }
 var shineEl=null;
@@ -1451,15 +1536,12 @@ var now=pnow();
 if(FXQ.length<FXMAX-2){
 var r=document.createElement('div');r.className='cring';
 r.style.left=x+'px';r.style.top=y+'px';
-document.body.appendChild(r);
-fxAdd(r,500);
+document.body.appendChild(r);fxAdd(r,500);
 }
 if(now-lastImgFx>(IS_MOBILE?85:55)){
 lastImgFx=now;
 spawnParticle(x,y,false);
-if(S.combo>60&&FXQ.length<FXMAX-3&&!IS_MOBILE){
-spawnParticle(x+(Math.random()-0.5)*60,y+(Math.random()-0.5)*30,true);
-}
+if(S.combo>60&&FXQ.length<FXMAX-3&&!IS_MOBILE)spawnParticle(x+(Math.random()-0.5)*60,y+(Math.random()-0.5)*30,true);
 }
 flashShine();
 setCls(EL['commit-btn'],'hot',S.combo>=99);
@@ -1495,7 +1577,7 @@ requestAnimationFrame(function(){
 _rq=false;
 var f=_rqFast;_rqFast=true;
 var now=pnow();
-if(f&&now-_lastFast<32){return;}
+if(f&&now-_lastFast<32)return;
 _lastFast=now;
 render(f);
 });
@@ -1705,52 +1787,66 @@ for(var i=0;i<ACHS.length;i++){
 var a=ACHS[i];
 h+='<div class="ach'+(S.ach[a.k]?' unlocked':'')+'" data-ak="'+a.k+'">'+(S.ach[a.k]?a.i:'🔒')+'<div class="ach-tip"><b>'+a.n+'</b>'+a.d+'</div></div>';
 }
-EL['ach-grid']=document.getElementById('ach-grid');
 EL['ach-grid'].innerHTML=h;
 ACHNODE={};
 var kids=EL['ach-grid'].children;
 for(var q=0;q<kids.length;q++)ACHNODE[kids[q].getAttribute('data-ak')]=kids[q];
 }
 /* ================= MINI GAMES ================= */
-var _miniTimers=[];
+var _miniTimers=[],_miniRaf=0;
 function clearMiniTimers(){
 for(var i=0;i<_miniTimers.length;i++){clearInterval(_miniTimers[i]);clearTimeout(_miniTimers[i]);}
-_miniTimers=[];stopSpinSound();
+_miniTimers=[];
+if(_miniRaf){cancelAnimationFrame(_miniRaf);_miniRaf=0;}
+stopSpinSound();
+csCleanup();
 }
 var MINI_META={
-code:{icon:'⌨',name:'Code Review',desc:'Найди баг в коде за 5 секунд. Приз — <b style="color:var(--green)">18 секунд твоей добычи коммитов</b> (но не меньше гарантированного минимума) и шанс на <b style="color:var(--yellow)">+$1 GitHub Coin</b>.',cd:30,sec:18},
-bugs:{icon:'🩸',name:'Bug Squisher',desc:'Чубзики лезут из щелей 8 секунд. Каждый труп — <b style="color:var(--green)">2.2 сек добычи</b> коммитов и аналитики. 10+ трупов = шанс на монету.',cd:60,sec:2.2},
-slots:{icon:'🎰',name:'Force Push',desc:'git push --force в прод. Три одинаковых = <b style="color:var(--green)">70 сек добычи</b> и монеты. Два — 25 сек. Мимо — 8 сек. Три 💀 = ты запушил в прод.',cd:90,sec:70}
+code:{icon:'⌨',name:'Code Review',desc:'Найди баг в коде. Каждый решённый сниппет — <b style="color:var(--green)">приз из секунд твоей добычи</b> и шанс на <b style="color:var(--yellow)">+$1 GitHub Coin</b>.',cd:30,sec:18},
+bugs:{icon:'🩸',name:'Bug Squisher',desc:'Чубзики лезут из щелей. Дави их — на месте смерти остаётся кровь. Каждый труп = коммиты + аналитика. 10+ трупов = шанс на монету.',cd:60,sec:2.2},
+slots:{icon:'🎰',name:'Force Push',desc:'git push --force в прод. Три одинаковых = <b style="color:var(--green)">70 сек добычи</b> и монеты. Два — 25 сек. Мимо — 8 сек. Три 💀 = ты запушил в прод.',cd:90,sec:70},
+ram:{icon:'🧠',name:'RAM Overclock',desc:'Маркер бегает по частотной шкале. Жми <b>LOCK</b>, когда он в зелёной зоне. Каждыйsuccessful лок поднимает частоту и сужает зону. Три промаха — контроллер сдался.',cd:45,sec:14},
+cs:{icon:'🔫',name:'CS:GO Shooter',desc:'Террористы прут слева направо к точке закладки. Тапай по полосе — трассер летит справа налево и валит первого, кого встретит. Трое прорвались — раунд окончен.',cd:60,sec:20},
+shop:{icon:'🛒',name:'Магазин мини-игр',desc:'За 📊 аналитику. Улучшения работают сразу во всех мини-играх и переживают ребейз.',cd:0,sec:0}
 };
 function openMini(id){
-if(S.cd[id]>0){showToast('⏳ '+MINI_META[id].name+': кулдаун '+Math.ceil(S.cd[id])+'с');playSnd('fail',.4);return;}
+if(id!=='shop'&&S.cd[id]>0){showToast('⏳ '+MINI_META[id].name+': кулдаун '+Math.ceil(S.cd[id])+'с');playSnd('fail',.4);return;}
 S.mini=id;
 EL['mini-modal'].classList.add('show');
 renderMiniStart();
 }
 function closeMini(){
-if(S.miniActive&&S.mini){S.cd[S.mini]=MINI_META[S.mini].cd;}
+if(S.miniActive&&S.mini&&MINI_META[S.mini]&&MINI_META[S.mini].cd)S.cd[S.mini]=MINI_META[S.mini].cd;
 clearMiniTimers();
 S.miniActive=false;S.mini=null;
 EL['mini-modal'].classList.remove('show');
 }
 function miniPreview(id){
-var m=MINI_META[id];
-if(id==='code')return fmtBig(prizeCommits(m.sec,600))+' комм.';
-if(id==='bugs')return fmtBig(prizeCommits(m.sec,65))+' за труп';
-return fmtBig(prizeCommits(m.sec,1500))+' за джекпот';
+if(id==='code')return fmtBig(prizeCommits(18,600))+' комм.';
+if(id==='bugs')return fmtBig(prizeCommits(2.2,65))+' за труп';
+if(id==='ram')return fmtBig(prizeData(14,120))+' 📊 за раунд';
+if(id==='cs')return fmtBig(prizeCommits(20,900))+' за зачистку';
+return fmtBig(prizeCommits(70,1500))+' за джекпот';
 }
 function renderMiniStart(){
 if(S.miniActive||!S.mini)return;
+if(S.mini==='shop'){renderMiniShop();return;}
 var m=MINI_META[S.mini];
 EL['mini-title'].innerHTML=m.icon+' '+m.name+' <button class="close" onclick="closeMini()">✕</button>';EL['mini-title'].__t=null;
 EL['mini-desc'].innerHTML=m.desc;EL['mini-desc'].__t=null;
 var cd=Math.ceil(S.cd[S.mini]);
+var extra='';
+if(S.mini==='code')extra='Сниппетов в раунде: <b>'+mCount()+'</b> · время на каждый: <b>'+(5*mTime()).toFixed(1)+'с</b>';
+else if(S.mini==='bugs')extra='Длительность: <b>'+(8*mTime()).toFixed(1)+'с</b> · плотность целей: <b>×'+mCount()+'</b>';
+else if(S.mini==='ram')extra='Планок стабилизировать: <b>'+(2+mCount())+'</b> · время: <b>'+(11*mTime()).toFixed(1)+'с</b>';
+else if(S.mini==='cs')extra='Целей: <b>'+(7+2*mu('count'))+'</b> · время: <b>'+(13*mTime()).toFixed(1)+'с</b>';
+else extra='Барабанов: 3 · риск: твой';
 EL['mini-area'].innerHTML=
-'<div class="mini-reward" style="background:rgba(34,211,238,.07);border-color:rgba(34,211,238,.28)">Сейчас приз ≈ <b style="color:var(--cyan)">'+miniPreview(S.mini)+'</b>'+prizeNote(m.sec)+'</div>'+
+'<div class="mini-reward" style="background:rgba(34,211,238,.07);border-color:rgba(34,211,238,.28)">Сейчас приз ≈ <b style="color:var(--cyan)">'+miniPreview(S.mini)+'</b><div class="prize-note">'+extra+'</div>'+prizeNote(m.sec)+'</div>'+
 '<button class="mini-start" id="mini-start" onclick="startMini()"'+(cd>0?' disabled':'')+'>'+(cd>0?'⏳ Кулдаун '+cd+'с':'▶ Играть')+'</button>';
 }
 function updateMiniCd(){
+if(S.mini==='shop'){updateMiniShop();return;}
 var b=document.getElementById('mini-start');
 if(!b||S.miniActive||!S.mini)return;
 var cd=Math.ceil(S.cd[S.mini]);
@@ -1758,42 +1854,58 @@ setDis(b,cd>0);
 setText(b,cd>0?'⏳ Кулдаун '+cd+'с':'▶ Играть');
 }
 function startMini(){
-if(!S.mini||S.cd[S.mini]>0||S.miniActive)return;
+if(!S.mini||S.mini==='shop'||S.cd[S.mini]>0||S.miniActive)return;
 if(S.mini==='code')startCode();
 else if(S.mini==='bugs')startBugs();
 else if(S.mini==='slots')startSlots();
+else if(S.mini==='ram')startRam();
+else if(S.mini==='cs')startCs();
 }
 function escapeHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+/* ---- CODE REVIEW ---- */
+var _codeRound=0,_codeTotal=0,_codeCoins=0,_codeSum=0;
 function startCode(){
 S.miniActive=true;
-var sn=CODE_SNIPPETS[Math.floor(Math.random()*CODE_SNIPPETS.length)];
+_codeRound=0;_codeTotal=mCount();_codeCoins=0;_codeSum=0;
+nextCodeSnippet();
+}
+function nextCodeSnippet(){
+_codeRound++;
+var sn=CODE_SNIPPETS[(Math.random()*CODE_SNIPPETS.length)|0];
 window._codeSnippet=sn;
-var h='<div class="code-display">';
+var perSec=18*(1+0.15*mu('count'))/_codeTotal;
+window._codePerSec=perSec;
+var h='<div class="mini-head"><span>Сниппет <b>'+_codeRound+'</b>/'+_codeTotal+'</span><span>Накоплено: <b id="code-sum">'+fmtBig(_codeSum)+'</b></span></div><div class="code-display">';
 for(var i=0;i<sn.lines.length;i++){h+='<div class="code-line" onclick="codeClick(this,'+i+','+sn.bug+')"><span class="ln">'+(i+1)+'</span><span class="txt">'+escapeHtml(sn.lines[i])+'</span></div>';}
 h+='</div><div class="mini-timer"><div class="fill" id="code-timer-fill" style="width:100%"></div></div><div id="code-result"></div>';
 EL['mini-area'].innerHTML=h;
-var tl=5.0,fill=document.getElementById('code-timer-fill');
+var tl=5*mTime(),fill=document.getElementById('code-timer-fill');
 _miniTimers.push(setInterval(function(){
 tl-=0.1;
-if(fill)fill.style.width=Math.max(0,tl/5*100)+'%';
+if(fill)fill.style.width=Math.max(0,tl/(5*mTime())*100)+'%';
 if(tl<=0){clearMiniTimers();codeFail('Время вышло! Баг на строке '+(sn.bug+1)+': '+sn.reason);}
 },100));
 }
 function codeClick(el,idx,bugIdx){
 if(!S.miniActive)return;
 clearMiniTimers();
-S.miniActive=false;
 var lines=EL['mini-area'].querySelectorAll('.code-line');
 for(var i=0;i<lines.length;i++){lines[i].style.pointerEvents='none';}
 if(idx===bugIdx){
 el.classList.add('correct');
-var reward=Math.floor(prizeCommits(MINI_META.code.sec,200+Math.random()*800));
-grantCommits(reward);S.codeWins++;
+var reward=Math.floor(prizeCommits(window._codePerSec,200+Math.random()*800));
+grantCommits(reward);S.codeWins++;_codeSum+=reward;
 var cm='';
-if(Math.random()<0.1+S.meta.boost*0.02){S.coins++;coinFx(1);cm=' + <b style="color:var(--yellow)">+$1</b>';}
-document.getElementById('code-result').innerHTML='<div class="mini-reward">✅ '+window._codeSnippet.reason+'<br><b>+'+fmtBig(reward)+' коммитов</b>'+cm+prizeNote(MINI_META.code.sec)+'</div><button class="mini-start" onclick="renderMiniStart()">Ещё раз</button>';
-S.cd.code=30;playSnd('codewin');
+if(Math.random()<0.1+S.meta.boost*0.02){S.coins++;_codeCoins++;coinFx(1);cm=' + <b style="color:var(--yellow)">+$1</b>';}
+playSnd('codewin');
 log('⌨ Code Review: <b>+'+fmtBig(reward)+' коммитов</b>.'+cm,'good');
+var res=document.getElementById('code-result');
+if(_codeRound<_codeTotal){
+res.innerHTML='<div class="mini-reward">✅ '+window._codeSnippet.reason+'<br><b>+'+fmtBig(reward)+' коммитов</b>'+cm+'</div><button class="mini-start" onclick="nextCodeSnippet()">Следующий сниппет →</button>';
+}else{
+S.miniActive=false;S.cd.code=30;
+res.innerHTML='<div class="mini-reward">✅ Все '+_codeTotal+' сниппетов закрыты<br><b>+'+fmtBig(_codeSum)+' коммитов</b>'+(_codeCoins?' · <b style="color:var(--yellow)">+$'+_codeCoins+'</b>':'')+prizeNote(18)+'</div><button class="mini-start" onclick="renderMiniStart()">Ещё раз</button>';
+}
 }else{
 el.classList.add('wrong');
 if(lines[bugIdx])lines[bugIdx].classList.add('correct');
@@ -1804,9 +1916,11 @@ render(false);
 function codeFail(reason){
 S.miniActive=false;
 var r=document.getElementById('code-result');
-if(r)r.innerHTML='<div class="mini-reward bad">❌ '+reason+'<div class="prize-note">Халявы не будет. Кулдаун 30 сек.</div></div><button class="mini-start" onclick="renderMiniStart()">Ещё раз</button>';
+var kept=_codeSum>0?'<div class="prize-note">Успел унести: <b>'+fmtBig(_codeSum)+'</b> коммитов.</div>':'<div class="prize-note">Халявы не будет. Кулдаун 30 сек.</div>';
+if(r)r.innerHTML='<div class="mini-reward bad">❌ '+reason+kept+'</div><button class="mini-start" onclick="renderMiniStart()">Ещё раз</button>';
 S.cd.code=30;playSnd('fail');
 }
+/* ---- BUG SQUISHER ---- */
 var BUG_HTML=[];
 function bugMarkup(pick){
 if(BUG_HTML[pick])return BUG_HTML[pick];
@@ -1827,19 +1941,20 @@ b.src='blood.png';
 function startBugs(){
 S.miniActive=true;
 window._bugsKilled=0;window._bugsCommits=0;window._bugsData=0;
-var h='<div class="bug-score"><span>Раздавлено: <b id="bug-killed">0</b></span><span>Время: <b id="bug-time">8.0</b>с</span></div><div class="bug-grid" id="bug-grid">';
+var h='<div class="mini-head"><span>Раздавлено: <b id="bug-killed">0</b></span><span>Время: <b id="bug-time">0.0</b>с</span></div><div class="bug-grid" id="bug-grid">';
 for(var i=0;i<9;i++){h+='<div class="bcell" data-i="'+i+'" data-noclick="1" onclick="bugTap(this,event)"></div>';}
 h+='</div><div class="mini-timer"><div class="fill" id="bug-timer-fill" style="width:100%"></div></div><div id="bug-result"></div>';
 EL['mini-area'].innerHTML=h;
 var cells=EL['mini-area'].querySelectorAll('.bcell');
 var fill=document.getElementById('bug-timer-fill'),timeEl=document.getElementById('bug-time');
-var tl=8.0;
+var dur=8*mTime(),tl=dur;
 _miniTimers.push(setInterval(function(){
 tl-=0.1;
-if(fill)fill.style.width=Math.max(0,tl/8*100)+'%';
+if(fill)fill.style.width=Math.max(0,tl/dur*100)+'%';
 if(timeEl)timeEl.textContent=Math.max(0,tl).toFixed(1);
 if(tl<=0){clearMiniTimers();endBugs();}
 },100));
+var gap=Math.max(150,430/mCount());
 _miniTimers.push(setInterval(function(){
 var empty=[];
 for(var i=0;i<cells.length;i++){if(!cells[i].classList.contains('has')&&!cells[i].classList.contains('dead'))empty.push(cells[i]);}
@@ -1851,7 +1966,7 @@ c.innerHTML=bugMarkup(pick);
 _miniTimers.push(setTimeout(function(){
 if(c.classList.contains('has')){c.classList.remove('has');c.innerHTML='';}
 },1100));
-},430));
+},gap));
 }
 function bugTap(el,ev){
 if(!S.miniActive||!el.classList.contains('has'))return;
@@ -1867,7 +1982,8 @@ _miniTimers.push(setTimeout(function(){
 el.classList.remove('dead');
 if(!el.classList.contains('has'))el.innerHTML='';
 },720));
-var c=Math.floor(prizeCommits(MINI_META.bugs.sec,40+Math.random()*50));
+var perSec=2.2*(1+0.15*mu('count'))/mCount();
+var c=Math.floor(prizeCommits(perSec,40+Math.random()*50));
 var d=Math.max(1,Math.floor(prizeData(1.0,2)));
 window._bugsKilled++;window._bugsCommits+=c;window._bugsData+=d;
 grantCommits(c);S.data+=d;S.bugsTotal++;
@@ -1880,11 +1996,12 @@ S.miniActive=false;
 var n=window._bugsKilled||0,bonus='';
 if(n>=10&&Math.random()<0.25){S.coins++;coinFx(1);bonus=' + <b style="color:var(--yellow)">+$1</b>';}
 var r=document.getElementById('bug-result');
-if(r)r.innerHTML='<div class="mini-reward">🩸 Раздавлено <b>'+n+'</b> чубзиков<br><b>+'+fmtBig(window._bugsCommits)+' коммитов, +'+fmtBig(window._bugsData)+' аналитики</b>'+bonus+prizeNote(MINI_META.bugs.sec)+'</div><button class="mini-start" onclick="renderMiniStart()">Ещё раз</button>';
+if(r)r.innerHTML='<div class="mini-reward">🩸 Раздавлено <b>'+n+'</b> чубзиков<br><b>+'+fmtBig(window._bugsCommits)+' коммитов, +'+fmtBig(window._bugsData)+' аналитики</b>'+bonus+prizeNote(2.2)+'</div><button class="mini-start" onclick="renderMiniStart()">Ещё раз</button>';
 S.cd.bugs=60;playSnd('roundend');
 log('🩸 Bug Squisher: <b>'+n+'</b> трупов. +'+fmtBig(window._bugsCommits)+' коммитов.','good');
 render(false);
 }
+/* ---- FORCE PUSH SLOTS ---- */
 function startSlots(){
 S.miniActive=true;
 EL['mini-area'].innerHTML='<div class="slots"><div class="reel spin" id="sr-0">🍒</div><div class="reel spin" id="sr-1">💾</div><div class="reel spin" id="sr-2">🐛</div></div><div id="slot-result"></div>';
@@ -1940,6 +2057,317 @@ S.cd.slots=90;
 log('🎰 Force Push: '+msg.replace(/<[^>]+>/g,''),'good');
 render(false);
 }
+/* ---- RAM OVERCLOCK ---- */
+var RAM={on:false,pos:0,dir:1,speed:.85,z0:.4,zw:.22,done:0,need:3,err:0,time:0,dur:11,freq:4800,last:0,chips:null,mark:null,zone:null,track:null,perSec:4};
+function startRam(){
+S.miniActive=true;
+RAM.need=2+mCount();
+RAM.dur=11*mTime();
+RAM.perSec=14*(1+0.15*mu('count'))/RAM.need;
+RAM.on=true;RAM.pos=0;RAM.dir=1;RAM.speed=.85;RAM.zw=.24;RAM.done=0;RAM.err=0;RAM.time=RAM.dur;RAM.freq=4800;RAM.last=pnow();
+var chips='';
+for(var i=0;i<RAM.need;i++)chips+='<div class="ram-chip" data-c="'+i+'"></div>';
+EL['mini-area'].innerHTML=
+'<div class="mini-head"><span>Планок: <b id="ram-done">0</b>/'+RAM.need+'</span><span>Ошибки: <b class="bad" id="ram-err">0</b>/3</span><span>Время: <b id="ram-time">'+RAM.dur.toFixed(1)+'</b>с</span></div>'+
+'<div class="ram-chips" id="ram-chips">'+chips+'</div>'+
+'<div class="ram-track" id="ram-track" onclick="ramLock()"><div class="ram-zone" id="ram-zone"></div><div class="ram-mark" id="ram-mark"></div></div>'+
+'<div class="ram-freq">DDR5-<b id="ram-freq">4800</b> MT/s · <span id="ram-volt">1.35</span>V</div>'+
+'<button class="mini-start" id="ram-lock-btn" onclick="ramLock()">🔒 LOCK</button>'+
+'<div class="ram-hint">Тап по шкале или по кнопке. Промах = ошибка контроллера.</div>'+
+'<div id="ram-result"></div>';
+RAM.chips=document.getElementById('ram-chips').children;
+RAM.mark=document.getElementById('ram-mark');
+RAM.zone=document.getElementById('ram-zone');
+RAM.track=document.getElementById('ram-track');
+ramNewZone();
+ramDraw();
+_miniRaf=requestAnimationFrame(ramLoop);
+}
+function ramNewZone(){
+RAM.zw=Math.max(0.055,0.24*Math.pow(0.88,RAM.done));
+RAM.z0=0.04+Math.random()*(0.92-RAM.zw);
+if(RAM.zone){RAM.zone.style.left=(RAM.z0*100)+'%';RAM.zone.style.width=(RAM.zw*100)+'%';}
+}
+function ramDraw(){
+if(RAM.mark)RAM.mark.style.transform='translate3d('+(RAM.pos*100)+'%,0,0)';
+if(RAM.mark&&RAM.track){
+var w=RAM.track.clientWidth||300;
+RAM.mark.style.left='0px';
+RAM.mark.style.transform='translate3d('+(RAM.pos*w).toFixed(1)+'px,0,0)';
+}
+}
+function ramLoop(t){
+if(!RAM.on){_miniRaf=0;return;}
+_miniRaf=requestAnimationFrame(ramLoop);
+var now=pnow(),dt=Math.min(0.05,(now-RAM.last)/1000);
+RAM.last=now;
+RAM.pos+=RAM.dir*RAM.speed*dt;
+if(RAM.pos>=1){RAM.pos=1;RAM.dir=-1;}
+if(RAM.pos<=0){RAM.pos=0;RAM.dir=1;}
+ramDraw();
+RAM.time-=dt;
+var te=document.getElementById('ram-time');
+if(te)te.textContent=Math.max(0,RAM.time).toFixed(1);
+if(RAM.time<=0)endRam('time');
+}
+function ramLock(){
+if(!RAM.on||!S.miniActive)return;
+var hit=(RAM.pos>=RAM.z0&&RAM.pos<=RAM.z0+RAM.zw);
+if(hit){
+RAM.done++;S.ramLocks=(S.ramLocks||0)+1;
+if(RAM.chips&&RAM.chips[RAM.done-1])RAM.chips[RAM.done-1].classList.add('on');
+RAM.speed*=1.13;RAM.freq+=400;
+var d=Math.floor(prizeData(RAM.perSec,14));
+var c=Math.floor(prizeCommits(RAM.perSec*0.35,45));
+S.data+=d;grantCommits(c);
+var de=document.getElementById('ram-done');if(de)de.textContent=RAM.done;
+var fe=document.getElementById('ram-freq');if(fe)fe.textContent=RAM.freq;
+var ve=document.getElementById('ram-volt');if(ve)ve.textContent=(1.35+RAM.done*0.03).toFixed(2);
+if(RAM.track){RAM.track.classList.remove('miss');RAM.track.classList.add('hit');setTimeout(function(){if(RAM.track)RAM.track.classList.remove('hit');},160);}
+playSnd('lock');
+var rc=RAM.track?RAM.track.getBoundingClientRect():null;
+if(rc)floatNum(rc.left+rc.width*RAM.pos,rc.top-6,'+'+fmtBig(d)+' 📊','gold');
+if(RAM.done>=RAM.need){endRam('win');return;}
+ramNewZone();
+}else{
+RAM.err++;
+var ee=document.getElementById('ram-err');if(ee)ee.textContent=RAM.err;
+if(RAM.track){RAM.track.classList.add('miss');setTimeout(function(){if(RAM.track)RAM.track.classList.remove('miss');},180);}
+playSnd('fail',.5);
+if(RAM.err>=3){endRam('err');return;}
+}
+}
+function endRam(reason){
+if(!RAM.on)return;
+RAM.on=false;S.miniActive=false;
+if(_miniRaf){cancelAnimationFrame(_miniRaf);_miniRaf=0;}
+S.cd.ram=45;
+var bonus='',msg,cls='';
+if(reason==='win'){
+var extraD=Math.floor(prizeData(RAM.perSec*0.6,20));
+S.data+=extraD;
+if(Math.random()<0.22){S.coins++;coinFx(1);bonus=' + <b style="color:var(--yellow)">+$1</b>';}
+msg='🧠 Контроллер стабилен на DDR5-'+RAM.freq+'<br><b>'+RAM.done+' планок зафиксировано</b>'+bonus;
+playSnd('roundend');
+}else if(reason==='err'){
+cls=' bad';msg='💥 Три ошибки подряд — контроллер сдался.<br>Успел зафиксировать <b>'+RAM.done+'</b> из '+RAM.need;
+playSnd('fail');
+}else{
+cls=' bad';msg='⏱ Время вышло. Тайминги не сошлись.<br>Зафиксировано <b>'+RAM.done+'</b> из '+RAM.need;
+playSnd('fail',.7);
+}
+var r=document.getElementById('ram-result');
+if(r)r.innerHTML='<div class="mini-reward'+cls+'">'+msg+prizeNote(14)+'</div><button class="mini-start" onclick="renderMiniStart()">Ещё раз</button>';
+var btn=document.getElementById('ram-lock-btn');if(btn)btn.disabled=true;
+log('🧠 RAM Overclock: <b>'+RAM.done+'/'+RAM.need+'</b> планок, DDR5-'+RAM.freq+'.','good');
+render(false);
+}
+/* ---- CS:GO SHOOTER ---- */
+var CS={on:false,ents:[],lanes:3,W:300,H:200,need:7,kills:0,leak:0,time:0,dur:13,spawnT:0,gap:1.2,last:0,fireT:0,field:null,perSec:2.5,timers:[]};
+function csCleanup(){
+CS.on=false;
+for(var i=0;i<CS.ents.length;i++){var e=CS.ents[i];if(e.el&&e.el.parentNode)e.el.parentNode.removeChild(e.el);}
+CS.ents=[];
+for(var j=0;j<CS.timers.length;j++)clearTimeout(CS.timers[j]);
+CS.timers=[];
+CS.field=null;
+}
+function startCs(){
+S.miniActive=true;
+CS.need=7+2*mu('count');
+CS.dur=13*mTime();
+CS.perSec=20*(1+0.15*mu('count'))/CS.need;
+CS.on=true;CS.ents=[];CS.kills=0;CS.leak=0;CS.time=CS.dur;CS.spawnT=0;CS.fireT=0;CS.last=pnow();
+CS.gap=Math.max(0.42,CS.dur/(CS.need+3));
+EL['mini-area'].innerHTML=
+'<div class="mini-head"><span>Уложено: <b id="cs-kills">0</b>/'+CS.need+'</span><span>Прорвались: <b class="bad" id="cs-leak">0</b>/3</span><span>Время: <b id="cs-time">'+CS.dur.toFixed(1)+'</b>с</span></div>'+
+'<div class="cs-field" id="cs-field" data-noclick="1">'+
+'<div class="cs-lane" style="top:18%"></div><div class="cs-lane" style="top:50%"></div><div class="cs-lane" style="top:82%"></div>'+
+'<div class="cs-goal" id="cs-goal"></div><div class="cs-you">SITE&nbsp;B</div>'+
+'</div>'+
+'<div class="cs-hint">Тап по полосе = трассер справа налево. Не дай трём дойти до точки.</div>'+
+'<div id="cs-result"></div>';
+CS.field=document.getElementById('cs-field');
+var rc=CS.field.getBoundingClientRect();
+CS.W=rc.width||300;CS.H=rc.height||200;
+CS.field.addEventListener('pointerdown',csFire,false);
+_miniRaf=requestAnimationFrame(csLoop);
+}
+function csLaneY(l){return CS.H*(0.18+0.32*l);}
+function csSpawn(){
+var lane=(Math.random()*CS.lanes)|0;
+var pick=(Math.random()*BUG_IMGS.length)|0;
+var el;
+if(BUG_HTML[pick]){
+el=document.createElement('img');
+el.className='cs-foe';el.src=BUG_IMGS[pick];el.alt='';el.decoding='async';
+el.onerror=function(){this.outerHTML='';};
+}else{
+el=document.createElement('div');
+el.className='cs-foe-fb';el.textContent=CS_FALLBACK[pick];
+}
+var size=IS_MOBILE?40:46;
+el.style.top=(csLaneY(lane)-size/2)+'px';
+el.style.transform='translate3d(0,0,0)';
+CS.field.appendChild(el);
+CS.ents.push({el:el,lane:lane,x:0,sp:0.085+Math.random()*0.055,size:size});
+}
+function csLoop(){
+if(!CS.on){_miniRaf=0;return;}
+_miniRaf=requestAnimationFrame(csLoop);
+var now=pnow(),dt=Math.min(0.05,(now-CS.last)/1000);
+CS.last=now;
+CS.time-=dt;
+CS.spawnT+=dt;
+if(CS.spawnT>=CS.gap&&CS.ents.length<7){CS.spawnT=0;csSpawn();}
+var maxX=CS.W-30;
+for(var i=CS.ents.length-1;i>=0;i--){
+var e=CS.ents[i];
+e.x+=e.sp*dt;
+var px=e.x*(maxX-e.size);
+e.el.style.transform='translate3d('+px.toFixed(1)+'px,0,0)';
+if(e.x>=1){
+if(e.el.parentNode)e.el.parentNode.removeChild(e.el);
+CS.ents.splice(i,1);
+CS.leak++;
+var le=document.getElementById('cs-leak');if(le)le.textContent=CS.leak;
+var g=document.getElementById('cs-goal');
+if(g){g.classList.add('hot');CS.timers.push(setTimeout(function(){if(g)g.classList.remove('hot');},220));}
+playSnd('fail',.45);
+if(CS.leak>=3){endCs('leak');return;}
+}
+}
+var te=document.getElementById('cs-time');
+if(te)te.textContent=Math.max(0,CS.time).toFixed(1);
+if(CS.time<=0)endCs('time');
+}
+function csFire(ev){
+if(!CS.on||!S.miniActive||!CS.field)return;
+var now=pnow();
+if(now-CS.fireT<110)return;
+CS.fireT=now;
+var rc=CS.field.getBoundingClientRect();
+CS.W=rc.width;CS.H=rc.height;
+var y=ev.clientY-rc.top;
+var lane=0,best=1e9;
+for(var l=0;l<CS.lanes;l++){var d=Math.abs(y-csLaneY(l));if(d<best){best=d;lane=l;}}
+var maxX=CS.W-30;
+var target=null,tx=0;
+for(var i=0;i<CS.ents.length;i++){
+var e=CS.ents[i];
+if(e.lane!==lane)continue;
+var px=e.x*(maxX-e.size);
+if(px>tx){tx=px;target=e;}
+}
+var startX=target?tx+target.size*0.5:0;
+var tr=document.createElement('div');
+tr.className='cs-tracer';
+tr.style.top=(csLaneY(lane)-1)+'px';
+tr.style.left=startX+'px';
+tr.style.width=Math.max(6,(CS.W-26-startX))+'px';
+CS.field.appendChild(tr);
+CS.timers.push(setTimeout(function(){if(tr.parentNode)tr.parentNode.removeChild(tr);},220));
+playSnd('shot');
+if(target){
+var cx=tx+target.size*0.5,cy=csLaneY(lane);
+var bl;
+if(window.__bloodOK!==false){
+bl=document.createElement('img');
+bl.className='cs-blood';bl.src='blood.png';bl.alt='';bl.decoding='async';
+bl.onerror=function(){if(this.parentNode)this.parentNode.removeChild(this);};
+}else{
+bl=document.createElement('div');bl.className='cs-blood-fb';bl.textContent='💥';
+}
+bl.style.left=cx+'px';bl.style.top=cy+'px';
+CS.field.appendChild(bl);
+CS.timers.push(setTimeout(function(){if(bl.parentNode)bl.parentNode.removeChild(bl);},700));
+if(target.el.parentNode)target.el.parentNode.removeChild(target.el);
+var idx=CS.ents.indexOf(target);if(idx>=0)CS.ents.splice(idx,1);
+CS.kills++;S.csKills=(S.csKills||0)+1;
+var c=Math.floor(prizeCommits(CS.perSec,55));
+var d=Math.max(1,Math.floor(prizeData(1.1,3)));
+grantCommits(c);S.data+=d;
+var ke=document.getElementById('cs-kills');if(ke)ke.textContent=CS.kills;
+floatNum(rc.left+cx,rc.top+cy-14,'+'+fmtBig(c),'blood');
+if(CS.kills>=CS.need)endCs('win');
+}
+}
+function endCs(reason){
+if(!CS.on)return;
+CS.on=false;S.miniActive=false;
+if(_miniRaf){cancelAnimationFrame(_miniRaf);_miniRaf=0;}
+S.cd.cs=60;
+var msg,cls='',bonus='';
+if(reason==='win'){
+var extra=Math.floor(prizeCommits(CS.perSec*0.8,120));
+grantCommits(extra);
+if(Math.random()<0.3){S.coins++;coinFx(1);bonus=' + <b style="color:var(--yellow)">+$1</b>';}
+msg='🔫 ACE! Точка удержана<br><b>'+CS.kills+' террористов уложено</b>'+bonus;
+playSnd('roundend');
+}else if(reason==='leak'){
+cls=' bad';msg='💣 Трое прорвались к точке. Раунд слит.<br>Уложено <b>'+CS.kills+'</b> из '+CS.need;
+playSnd('skull');
+}else{
+msg='⏱ Время раунда вышло<br>Уложено <b>'+CS.kills+'</b> из '+CS.need;
+playSnd('roundend',.7);
+}
+var r=document.getElementById('cs-result');
+if(r)r.innerHTML='<div class="mini-reward'+cls+'">'+msg+prizeNote(20)+'</div><button class="mini-start" onclick="renderMiniStart()">Ещё раз</button>';
+for(var i=0;i<CS.ents.length;i++){if(CS.ents[i].el.parentNode)CS.ents[i].el.parentNode.removeChild(CS.ents[i].el);}
+CS.ents=[];
+log('🔫 CS:GO Shooter: <b>'+CS.kills+'/'+CS.need+'</b> уложено, прорывов '+CS.leak+'.','good');
+render(false);
+}
+/* ---- MINI SHOP ---- */
+var MSHOPREF=[];
+function renderMiniShop(){
+EL['mini-title'].innerHTML='🛒 Магазин мини-игр <button class="close" onclick="closeMini()">✕</button>';EL['mini-title'].__t=null;
+EL['mini-desc'].innerHTML=MINI_META.shop.desc;EL['mini-desc'].__t=null;
+var h='<div class="mshop-sum">Сейчас: призы <b id="ms-prize">×1.00</b> · время раундов <b id="ms-time">×1.00</b> · целей/задач <b id="ms-count">1</b>.<br>Баланс: <b id="ms-data">0</b> 📊 аналитики.</div><div class="mshop-list">';
+for(var i=0;i<MINI_UPGS.length;i++){
+var x=MINI_UPGS[i],lvl=mu(x.k),mx=lvl>=x.max,cost=miniUpCost(x);
+h+='<div class="shop-item" data-ms="'+x.k+'"><span class="ico">'+x.i+'</span><div class="info"><div class="n">'+x.n+'</div><div class="d">'+x.d+'</div><div class="lvl">Ур. '+lvl+'/'+x.max+'</div></div>'+
+(mx?'<button class="shop-btn maxed">MAX</button>':'<button class="shop-btn" onclick="buyMiniUpg(\''+x.k+'\')">−'+fmtBig(cost)+' 📊</button>')+'</div>';
+}
+h+='</div><div class="prize-note">Улучшения переживают ребейз, стираются только полным сбросом.</div>';
+EL['mini-area'].innerHTML=h;
+MSHOPREF=[];
+var nodes=EL['mini-area'].querySelectorAll('[data-ms]');
+for(var q=0;q<nodes.length;q++){
+MSHOPREF.push({k:nodes[q].getAttribute('data-ms'),btn:nodes[q].querySelector('.shop-btn'),lvl:nodes[q].querySelector('.lvl')});
+}
+updateMiniShop();
+}
+function updateMiniShop(){
+var p=document.getElementById('ms-prize'),t=document.getElementById('ms-time'),c=document.getElementById('ms-count'),d=document.getElementById('ms-data');
+if(p)p.textContent='×'+mPrize().toFixed(2);
+if(t)t.textContent='×'+mTime().toFixed(2);
+if(c)c.textContent=String(mCount());
+if(d)d.textContent=fmtBig(S.data);
+for(var i=0;i<MSHOPREF.length;i++){
+var r=MSHOPREF[i],x=null;
+for(var j=0;j<MINI_UPGS.length;j++){if(MINI_UPGS[j].k===r.k)x=MINI_UPGS[j];}
+if(!x)continue;
+var lvl=mu(r.k),mx=lvl>=x.max;
+if(r.btn&&!r.btn.classList.contains('maxed')){
+r.btn.disabled=S.data<miniUpCost(x);
+r.btn.textContent='−'+fmtBig(miniUpCost(x))+' 📊';
+}
+if(r.lvl)r.lvl.textContent='Ур. '+lvl+'/'+x.max;
+}
+}
+function buyMiniUpg(k){
+var x=null;for(var i=0;i<MINI_UPGS.length;i++){if(MINI_UPGS[i].k===k)x=MINI_UPGS[i];}
+if(!x||mu(k)>=x.max)return;
+var c=miniUpCost(x);
+if(S.data<c)return;
+S.data-=c;S.miniUp[k]=mu(k)+1;
+playSnd('mult');
+log('🛒 Магазин мини-игр: <b>'+x.n+'</b> ур.'+S.miniUp[k]+'. '+x.d+'.','good');
+showToast('🛒 <b>'+x.n+'</b> ур.'+S.miniUp[k],2200);
+renderMiniShop();render(false);saveGame();
+}
+/* ---- FAKE BUTTONS ---- */
 function fakeBtn(type){
 var now=Date.now(),cd=S.cooldowns[type]||0;
 if(now-cd<4000){showToast('⏳ Кулдаун: '+Math.ceil((4000-(now-cd))/1000)+'с');return;}
@@ -2116,19 +2544,23 @@ var am=trackAutoMult(tk);
 var rate=tk==='fps'?S.auto.fps*0.004*fpsCurve(S.fps)*am*gm*mm:tk==='gfx'?S.auto.gfx*0.006*curveMult(S.gfx)*gfxBoost()*am*gm*mm:S.auto.mem*0.003*am*gm*mm;
 setText(EL['per-'+tk],'авто: '+rate.toFixed(4)+(tk==='mem'?'%/тик':'/сек'));
 }
-var mids=['code','bugs','slots'];
+var mids=['code','bugs','slots','ram','cs'];
 for(var mi=0;mi<mids.length;mi++){
-var id=mids[mi],cd=Math.ceil(S.cd[id]);
+var id=mids[mi],cd=Math.ceil(S.cd[id]||0);
 setDis(EL['mb-'+id],cd>0);
 setText(EL['mc-'+id],cd>0?cd+'с':'готово');
 }
+setText(EL['mc-shop'],'ур. '+(mu('prize')+mu('time')+mu('count')));
 if(!fast||now-_panelT>=220){
 _panelT=now;
 updateUpgGrid();updateMultGrid();updateSab();
 setText(EL['mw-code'],fmtBig(prizeCommits(18,600)));
 setText(EL['mw-bug'],fmtBig(prizeCommits(2.2,65)));
 setText(EL['mw-jack'],fmtBig(prizeCommits(70,1500)));
+setText(EL['mw-ram'],fmtBig(prizeData(14,120)));
+setText(EL['mw-cs'],fmtBig(prizeCommits(20*(1+0.15*mu('count'))/(7+2*mu('count')),55)));
 setText(EL['mw-boost'],'×'+lifetimeBoost().toFixed(2));
+setText(EL['mw-shop'],'×'+mPrize().toFixed(2));
 }
 if(!fast){
 setText(EL['upg-count'],UPGS.filter(function(x){return u(x.k)>0;}).length+'/'+UPGS.length);
@@ -2136,8 +2568,8 @@ setText(EL['mult-count'],MULTS.filter(function(x){return mv(x.k)>0;}).length+'/'
 setText(EL['ach-count'],ACHS.filter(function(x){return S.ach[x.k];}).length+'/'+ACHS.length);
 if(S._tc%10===0)renderBoard(sc);
 }
-if(_youRate){setText(_youRate,'⚡ '+rateNow+'/s');}
-if(_youTesters){setText(_youTesters,'👤 '+Math.floor(S.testers));}
+if(_youRate)setText(_youRate,'⚡ '+rateNow+'/s');
+if(_youTesters)setText(_youTesters,'👤 '+Math.floor(S.testers));
 if(EL['mini-modal'].classList.contains('show'))updateMiniCd();
 }
 function avaHTML(img,letter){
@@ -2218,15 +2650,15 @@ showToast('🏆 ПОРТ ЗАВЕРШЁН: 100% 🏆',5000);
 askConfirm({
 title:'🏆 ПОРТ ЗАВЕРШЁН: 100%',
 body:'Ты обошёл vodka, LarpCity и всю шайку. Console looks at 30 fps on a mid-range PC — это про тебя.<br><br><b class="gain">Начать Android-порт (NG+)?</b> Приросты режутся, память стартует со 100/200 ГБ.<br><br>Или останься на Windows и набивай валюту — кнопка Android будет сверху.',
-yes:'🤖 Начать Android-порт',no:'💰 Остаться на Windows',android:true,
+yes:'🤖 Начать Android-порт',no:'💰 Остаться на Windows',android:true,lock:2.2,
 onYes:startNG
 });
 }else{
 showToast('📱 GTA VI НА ANDROID. ТЫ БОГ. 📱',5000);
 askConfirm({
 title:'📱 GTA VI НА ANDROID. ТЫ БОГ.',
-body:'GTA VI на телефоне, графика «как на Xbox, если Xbox уронить в стиралку». Но оно работает. Все порты ниже тебя.<br><br>Можешь начать новый цикл с чистого листа.',
-yes:'💀 Новый цикл (я ёбнутый)',no:'Отдыхать',danger:true,
+body:'GTA VI на телефоне, графика «как на Xbox, если Xbox уронить в стиралку». Но оно работает. Все порты ниже тебя.<br><br>Можешь начать новый цикл с чистого листа. <b class="loss">Это стерает вообще всё.</b>',
+yes:'💀 Новый цикл (я ёбнутый)',no:'Отдыхать',danger:true,lock:2.8,
 onYes:doHardReset
 });
 }
@@ -2234,12 +2666,13 @@ onYes:doHardReset
 function askAndroid(){
 askConfirm({
 title:'🤖 Android-порт (NG+)',
-body:'<b class="loss">Жёсткий нёрф:</b> все приросты (коммиты, FPS, графика, память, портирование, аналитика) режутся в разы. Призы мини-игр тоже считаются от урезанной добычи.<br><br>Память стартует со <b>100 ГБ VRAM / 200 ГБ RAM</b>. Прогресс, апгрейды, множители и тестеры сбрасываются. $ GitHub Coins, мета и ачивки остаются.',
-yes:'🤖 Погнали на Android',no:'Ещё посижу на Windows',android:true,
+body:'<b class="loss">Жёсткий нёрф:</b> все приросты (коммиты, FPS, графика, память, портирование, аналитика) режутся в разы. Призы мини-игр тоже считаются от урезанной добычи.<br><br>Память стартует со <b>100 ГБ VRAM / 200 ГБ RAM</b>. Прогресс, апгрейды, множители и тестеры сбрасываются. $ GitHub Coins, мета, магазин мини-игр и ачивки остаются.',
+yes:'🤖 Погнали на Android',no:'Ещё посижу на Windows',android:true,lock:1.4,
 onYes:startNG
 });
 }
 function startNG(){
+if(!transitionGuard())return;
 S.android=true;S.won=false;S.pcCleared=true;
 S.porting=0;S.fps=0.5+S.meta.startFps;S.gfx=1;S.vram=100;S.ram=200;
 S.data=S.meta.startData*50;S.testers=0;S.fixLevel={fps:0,gfx:0,mem:0};S.auto={fps:0,gfx:0,mem:0};
@@ -2321,11 +2754,10 @@ playSnd('settings');
 }
 /* ================= POINTER / POLISH ================= */
 var _tx=0,_ty=0,_cx=0,_cy=0,_lastMoveSnd=0,_lastPX=0,_lastPY=0,_lastPT=0,_hoverCd=0;
-var _ptrX=0,_ptrY=0,_ptrDirty=false,_hoverEl=null,_hoverRect=null,_hoverT=0,_rafId=0;
+var _ptrX=0,_ptrY=0,_ptrDirty=false,_hoverEl=null,_hoverRect=null,_hoverT=0;
 function parallaxLoop(){
-_rafId=requestAnimationFrame(parallaxLoop);
-if(document.hidden)return;
-if(REDUCED)return;
+requestAnimationFrame(parallaxLoop);
+if(document.hidden||REDUCED)return;
 var dx=_tx-_cx,dy=_ty-_cy;
 if(Math.abs(dx)>0.0015||Math.abs(dy)>0.0015){
 _cx+=dx*0.08;_cy+=dy*0.08;
@@ -2366,7 +2798,7 @@ _ptrDirty=true;
 },{passive:true});
 document.addEventListener('pointerdown',function(e){
 initAudio();
-var el=e.target&&e.target.closest?e.target.closest('button,.upg,.subtab,.tabbtn,.mini-btn,.act,.hl-item,.sab-btn,.soc,.bcell,.shop-item,.price,.set-tab'):null;
+var el=e.target&&e.target.closest?e.target.closest('button,.upg,.subtab,.tabbtn,.mini-btn,.act,.hl-item,.sab-btn,.soc,.bcell,.shop-item,.price,.set-tab,.cs-field,.ram-track'):null;
 if(el){
 ripple(el,e.clientX,e.clientY);
 if(!el.getAttribute('data-noclick'))playSnd('click');
@@ -2381,7 +2813,10 @@ if(now-_hoverCd<130)return;
 _hoverCd=now;playSnd('hover');
 },{passive:true});
 window.addEventListener('scroll',function(){_hoverRect=null;},{passive:true});
-window.addEventListener('resize',function(){_hoverRect=null;},{passive:true});
+window.addEventListener('resize',function(){
+_hoverRect=null;
+if(CS.on&&CS.field){var rc=CS.field.getBoundingClientRect();CS.W=rc.width;CS.H=rc.height;}
+},{passive:true});
 function revealAll(){
 var revs=document.querySelectorAll('.reveal');
 for(var i=0;i<revs.length;i++)revs[i].classList.add('in');
@@ -2424,8 +2859,8 @@ initAudio();
 if(hasSave()){
 askConfirm({
 title:'⚠ Есть сохранение',
-body:'У тебя уже есть порт с прогрессом. <b class="loss">Новая игра сотрёт его полностью</b>: коммиты, апгрейды, множители, мета, $ GitHub Coins, ачивки.<br><br>Может, лучше «Продолжить»?',
-yes:'💀 Стереть и начать заново',no:'Отмена',danger:true,
+body:'У тебя уже есть порт с прогрессом. <b class="loss">Новая игра сотрёт его полностью</b>: коммиты, апгрейды, множители, мета, магазин мини-игр, $ GitHub Coins, ачивки.<br><br>Может, лучше «Продолжить»?',
+yes:'💀 Стереть и начать заново',no:'Отмена',danger:true,lock:1.2,
 onYes:function(){doHardReset();beginGame();}
 });
 }else{
@@ -2438,7 +2873,12 @@ if(!hasSave()){showToast('Сейва нет. Начни новую игру.',25
 loadGame();
 UPGS.forEach(function(x){if(typeof S.upg[x.k]!=='number')S.upg[x.k]=0;});
 MULTS.forEach(function(x){if(typeof S.mult[x.k]!=='number')S.mult[x.k]=0;});
+if(!S.miniUp)S.miniUp={prize:0,time:0,count:0};
 if(typeof S.miniEarned!=='number')S.miniEarned=0;
+if(typeof S.ramLocks!=='number')S.ramLocks=0;
+if(typeof S.csKills!=='number')S.csKills=0;
+if(typeof S.cd.ram!=='number')S.cd.ram=0;
+if(typeof S.cd.cs!=='number')S.cd.cs=0;
 syncSoundBtn();
 buildAch();buildUpgGrid();buildMultGrid();buildSab();setTab(S.tab||'click');setUpgCat(S.upgCat||'commits');setMultTab(S.multTab||'fps');
 log('💾 Сейв загружен. Порт продолжен с того же дна.');
@@ -2446,6 +2886,7 @@ beginGame();
 }
 function titleExit(){showToast('Выход? Ты уже вышел из зоны комфорта. Останься.',3000);playSnd('fake');}
 function doHardReset(){
+if(!transitionGuard())return;
 try{localStorage.removeItem(SAVE_KEY);}catch(e){}
 stopAllVoices();clearMiniTimers();fxFlush();
 S=freshState();
@@ -2465,10 +2906,10 @@ showToast('💀 Прогресс стёрт полностью. Начинаем
 function hardReset(){
 askConfirm({
 title:'💀 ПОЛНЫЙ СБРОС',
-body:'Это <b class="loss">не ребейз</b>. Стирается вообще всё: коммиты, апгрейды, множители, мета, $ GitHub Coins, ачивки, тестеры, ранг, сейв.<br><br>Останется только чистый лист и <b>1 FPS</b>.',
+body:'Это <b class="loss">не ребейз</b>. Стирается вообще всё: коммиты, апгрейды, множители, мета, магазин мини-игр, $ GitHub Coins, ачивки, тестеры, ранг, сейв.<br><br>Останется только чистый лист и <b>1 FPS</b>.',
 yes:'Стереть всё',danger:true,
 onYes:function(){
-askConfirm({title:'💀 Последний шанс',body:'Точно? Только <b>1 FPS</b> и графика «Пиздец».',yes:'💀 Да, в ноль',no:'Нет, я передумал',danger:true,onYes:doHardReset});
+askConfirm({title:'💀 Последний шанс',body:'Точно? Только <b>1 FPS</b> и графика «Пиздец».',yes:'💀 Да, в ноль',no:'Нет, я передумал',danger:true,lock:1.5,onYes:doHardReset});
 }
 });
 }
@@ -2478,8 +2919,8 @@ var earned=Math.floor(score()/10);
 var newMult=(1+(S.coins+earned)*0.25+S.meta.rebirthBonus*0.1).toFixed(2);
 askConfirm({
 title:'⚡ REBASE — точка невозврата',
-body:'<b class="loss">Сбросится:</b> портирование ('+S.porting.toFixed(1)+'%), FPS, графика, память, апгрейды, множители треков, тестеры, аналитика.<br><br><b class="gain">Останется:</b> $ GitHub Coins, мета-апгрейды, ачивки, диверсии.<br><br><b class="gain">Получишь:</b> +'+coinStr(earned)+' GitHub Coins и множитель ×'+newMult+'.',
-yes:'⚡ ЖМИ REBASE',onYes:doRebase
+body:'<b class="loss">Сбросится:</b> портирование ('+S.porting.toFixed(1)+'%), FPS, графика, память, апгрейды, множители треков, тестеры, аналитика.<br><br><b class="gain">Останется:</b> $ GitHub Coins, мета-апгрейды, магазин мини-игр, ачивки, диверсии.<br><br><b class="gain">Получишь:</b> +'+coinStr(earned)+' GitHub Coins и множитель ×'+newMult+'.',
+yes:'⚡ ЖМИ REBASE',lock:1.2,onYes:doRebase
 });
 }
 function doRebase(){
@@ -2582,7 +3023,11 @@ render(false);renderBoard(score(),true);saveGame();
 }
 function gotoSab(){setTab('sab');scrollToEl('game');}
 document.addEventListener('keydown',function(e){
-if(e.code==='Space'&&_started&&document.activeElement.tagName!=='BUTTON'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='SELECT'){e.preventDefault();initAudio();commit();}
+if(e.code==='Space'&&_started&&document.activeElement.tagName!=='BUTTON'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='SELECT'){
+e.preventDefault();initAudio();
+if(S.miniActive&&S.mini==='ram'){ramLock();return;}
+commit();
+}
 if(e.code==='Escape'){closeHow();closeSettings();closeMini();closeConfirm();}
 });
 window.addEventListener('beforeunload',function(){if(_started)saveGame();});
@@ -2604,12 +3049,16 @@ var TRASH=[
 ];
 var pinIdx=0;
 cacheEls();
-EL['ach-grid']=document.getElementById('ach-grid');
-EL['cf-yes'].addEventListener('click',function(){var fn=_cfYes;closeConfirm();if(fn)fn();});
+EL['cf-yes'].addEventListener('click',function(){if(EL['cf-yes'].disabled)return;var fn=_cfYes;closeConfirm();if(fn)fn();});
 shineEl=document.createElement('span');
 shineEl.className='btn-shine';
 EL['commit-btn'].appendChild(shineEl);
 var loaded=loadGame();
+if(!S.miniUp)S.miniUp={prize:0,time:0,count:0};
+if(typeof S.ramLocks!=='number')S.ramLocks=0;
+if(typeof S.csKills!=='number')S.csKills=0;
+if(typeof S.cd.ram!=='number')S.cd.ram=0;
+if(typeof S.cd.cs!=='number')S.cd.cs=0;
 EL['ts-continue'].disabled=!hasSave();
 syncSoundBtn();
 setTab(S.tab||'click');
@@ -2618,8 +3067,8 @@ setMultTab(S.multTab||'fps');
 buildAch();buildUpgGrid();buildMultGrid();buildSab();
 preloadArt();preloadBugs();
 log(loaded?'💾 Сейв найден. Жми «Продолжить» в главном меню.':'Инициализация <b>rumine-chmo</b>... Графика: Пиздец. FPS: 1. VRAM 48 / RAM 80 ГБ.');
-log('🔊 Звук только из файлов. Нет .ogg — тишина, без подделок.');
-log('🩸 Bug Squisher: чубзики из bug1–3.png, кровь из blood.png. Дави их.');
+log('🎮 Пять мини-игр и 🛒 магазин улучшений к ним. Призы считаются в секундах твоей добычи.');
+log('🔒 Кнопки финала и ребейза держат паузу — быстрым тапом игру не прокликать.');
 render(false);
 renderBoard(score(),true);
 requestAnimationFrame(parallaxLoop);
