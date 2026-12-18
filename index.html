@@ -1219,6 +1219,23 @@ body.console .pp-tabs .pstab.active{background:linear-gradient(120deg,#107C10,#1
 .reveal{opacity:1;transform:none;transition:none}
 .col.active,.modal,.modal-overlay.show,.ts-logo,.ts-menu .hl-item{animation:none!important}
 }
+.lb-net{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.64rem;color:var(--dim);margin-bottom:9px;padding:7px 10px;border:1px dashed var(--border);border-radius:9px;background:rgba(255,255,255,.02)}
+.lb-net b{color:var(--text)}
+.lb-dot{width:8px;height:8px;border-radius:50%;background:var(--dim);flex:none}
+.lb-dot.on{background:var(--green);box-shadow:0 0 8px var(--green)}
+.lb-dot.off{background:var(--red);box-shadow:0 0 8px var(--red)}
+.lb-dot.wait{background:var(--yellow);animation:blink 1s infinite}
+.lb-hub{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.09)}
+.lb-hub input{flex:1;min-width:150px;background:#0a0a0f;border:1px solid var(--border);border-radius:8px;padding:7px 9px;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:.66rem;outline:none;-webkit-user-select:text;user-select:text}
+.lb-hub input:focus{border-color:var(--gold)}
+.lb-mini{border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--muted);border-radius:8px;padding:7px 11px;font-size:.66rem;font-weight:800;cursor:pointer;white-space:nowrap;transition:.16s}
+.lb-mini:hover{color:var(--text);border-color:var(--gold)}
+.lb-mini.gold{border-color:rgba(245,165,36,.5);color:var(--gold);background:rgba(245,165,36,.08)}
+.lb-busy{opacity:.55;pointer-events:none}
+body.console .lb-net{background:#fafafa;border-color:#dcdcdc;color:#7a7a7a}
+body.console .lb-hub input{background:#fff;border-color:#d6d6d6;color:#1b1b1b}
+body.console .lb-mini{background:#f4f4f4;border-color:#d6d6d6;color:#5a5a5a}
+body.zx .lb-net,body.zx .lb-hub input,body.zx .lb-mini{border-radius:0;background:#000;border:2px solid #005f5f;color:#00d7d7}
 </style>
 </head>
 <body>
@@ -2538,101 +2555,157 @@ try{var raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;return applySave
 }
 /* ================= CLOUD: ACCOUNTS + LEADERBOARD ================= */
 var ACC_KEY='rumine_acc_v1',LB_CACHE='rumine_lb_cache_v1',ONB_KEY='rumine_onboard_v1',NETCFG='rumine_net_v1';
-var NET={kv:'https://textdb.online',blob:'https://jsonblob.com/api/jsonBlob',lbKey:'pwvi_lb_v2',state:'idle',last:0,err:''};
-try{var _nc=JSON.parse(localStorage.getItem(NETCFG)||'{}');if(_nc&&_nc.kv)NET.kv=String(_nc.kv).replace(/\/+$/,'');if(_nc&&_nc.lbKey)NET.lbKey=String(_nc.lbKey);}catch(e){}
-var ACC=null;
-try{ACC=JSON.parse(localStorage.getItem(ACC_KEY)||'null');}catch(e){ACC=null;}
-if(ACC&&(!ACC.nick||!ACC.type))ACC=null;
+var HUB_KEY='rumine_hub_v3',BEACON='pwvi-hub-v4';
+var NET={state:'idle',last:0,err:'',store:'',beacon:'https://ntfy.sh'};
+try{var _nc=JSON.parse(localStorage.getItem(NETCFG)||'{}');if(_nc&&_nc.beacon)NET.beacon=String(_nc.beacon).replace(/\/+$/,'');}catch(e){}
+var ACC=null;try{ACC=JSON.parse(localStorage.getItem(ACC_KEY)||'null');}catch(e){ACC=null;}
+if(ACC&&(!ACC.nick||!ACC.t||!ACC.id))ACC=null;
 var LBDATA={entries:{},updated:0,remote:false};
 try{var _lc=JSON.parse(localStorage.getItem(LB_CACHE)||'null');if(_lc&&_lc.entries)LBDATA=_lc;}catch(e){}
+var HUB=null;try{HUB=JSON.parse(localStorage.getItem(HUB_KEY)||'null');}catch(e){HUB=null;}
+var _chan=null;try{_chan=new BroadcastChannel('pwvi_lb');}catch(e){}
 function accStore(){try{if(ACC)localStorage.setItem(ACC_KEY,JSON.stringify(ACC));else localStorage.removeItem(ACC_KEY);}catch(e){}}
 function lbStore(){try{localStorage.setItem(LB_CACHE,JSON.stringify(LBDATA));}catch(e){}}
+function hubStore(){try{if(HUB)localStorage.setItem(HUB_KEY,JSON.stringify(HUB));else localStorage.removeItem(HUB_KEY);}catch(e){}}
 function fnv(s){var h=2166136261>>>0;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h>>>0;}
 var B32='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-function randB32(n){
-var s='',a=new Uint8Array(n);
-try{crypto.getRandomValues(a);}catch(e){for(var i=0;i<n;i++)a[i]=(Math.random()*256)|0;}
-for(var i=0;i<n;i++)s+=B32[a[i]%32];
-return s;
-}
-function hasBigInt(){try{return typeof BigInt==='function';}catch(e){return false;}}
-function encId(id){
-var n=BigInt(id),s='';
-for(var i=0;i<13;i++){s=B32[Number(n%32n)]+s;n=n/32n;}
-return s;
-}
-function decId(s){
-try{
-var n=0n;
-for(var i=0;i<s.length;i++){var k=B32.indexOf(s[i]);if(k<0)return null;n=n*32n+BigInt(k);}
-return n.toString();
-}catch(e){return null;}
-}
-function passA(id){var core=encId(id);var chk=B32[fnv(core+'pwvi')%32]+B32[fnv('pwvi'+core)%32];return 'A'+core+chk;}
-function passB(secret){return 'B'+secret;}
-function fmtPass(p){return (p.match(/.{1,4}/g)||[]).join('-');}
+function randB32(n){var s='',a=new Uint8Array(n);try{crypto.getRandomValues(a);}catch(e){for(var i=0;i<n;i++)a[i]=(Math.random()*256)|0;}for(var i=0;i<n;i++)s+=B32[a[i]%32];return s;}
+function b32enc(n,len){var s='';for(var i=0;i<len;i++){s=B32[Number(n%32n)]+s;n=n/32n;}return s;}
+function b32dec(s){var n=0n;for(var i=0;i<s.length;i++){var k=B32.indexOf(s[i]);if(k<0)return null;n=n*32n+BigInt(k);}return n;}
+function fmtPass(p){return (String(p).match(/.{1,4}/g)||[]).join('-');}
 function cleanPass(p){return String(p||'').toUpperCase().replace(/[^A-Z0-9]/g,'');}
-  function parsePass(p){
+function mkPass(t,id){
+var core;
+if(t==='A')core=b32enc(BigInt(id),13);
+else core=b32enc(BigInt('0x'+String(id).replace(/-/g,'')),26);
+return t+core+B32[fnv(core+'pw')%32]+B32[fnv('pw'+core)%32];
+}
+function parsePass(p){
 var s=cleanPass(p);
-if(s.length!==16)return null;
-var t=s[0];
-if(t==='A'){
-var core=s.slice(1,14),chk=s.slice(14,16);
-if(B32[fnv(core+'pwvi')%32]+B32[fnv('pwvi'+core)%32]!==chk)return null;
-var id=decId(core);
-if(!id||id==='0')return null;
-return {type:'A',id:id};
+if(s.length!==16&&s.length!==29)return null;
+var t=s[0],len=(t==='A')?13:(t==='B')?26:0;
+if(!len||s.length!==len+3)return null;
+var core=s.slice(1,1+len),chk=s.slice(1+len);
+if(B32[fnv(core+'pw')%32]+B32[fnv('pw'+core)%32]!==chk)return null;
+var n=b32dec(core);if(n===null||n===0n)return null;
+if(t==='A')return {t:'A',id:n.toString()};
+var h=n.toString(16);while(h.length<32)h='0'+h;
+return {t:'B',id:h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20)};
 }
-if(t==='B')return {type:'B',secret:s.slice(1)};
-return null;
-}
-function accKeyB(nick,secret){
-var nl=String(nick).toLowerCase();
-return 'pwvi_u_'+fnv(nl+'|'+secret).toString(36)+fnv(secret+'|'+nl).toString(36);
-}
-function nickOK(n){
-n=String(n||'').trim();
-if(n.length<2||n.length>18)return false;
-return /^[A-Za-z0-9А-Яа-яЁё_\-.]+$/.test(n);
-}
+function nickOK(n){n=String(n||'').trim();return n.length>=2&&n.length<=18&&/^[A-Za-z0-9А-Яа-яЁё_\-.]+$/.test(n);}
 function fetchT(url,opt,ms){
 return new Promise(function(res,rej){
 var ctl=null,to=0;
-try{ctl=new AbortController();to=setTimeout(function(){try{ctl.abort();}catch(e){}},ms||9000);}catch(e){}
-var o=opt||{};
-if(ctl)o.signal=ctl.signal;
+try{ctl=new AbortController();to=setTimeout(function(){try{ctl.abort();}catch(e){}},ms||10000);}catch(e){}
+var o=opt||{};if(ctl)o.signal=ctl.signal;
 fetch(url,o).then(function(r){if(to)clearTimeout(to);res(r);},function(e){if(to)clearTimeout(to);rej(e);});
 });
 }
-function kvGet(key){
-return fetchT(NET.kv+'/'+encodeURIComponent(key),{method:'GET',cache:'no-store'},9000)
-.then(function(r){if(!r.ok)throw new Error('kv '+r.status);return r.text();});
+/* --- durable store: A=jsonblob, B=jsonstorage --- */
+function storeGet(t,id){
+var url=t==='A'?'https://jsonblob.com/api/jsonBlob/'+id:'https://api.jsonstorage.net/v1/json/'+id;
+return fetchT(url,{method:'GET',cache:'no-store',headers:{'Accept':'application/json'}},10000)
+.then(function(r){if(!r.ok)throw new Error('get '+r.status);return r.json();});
 }
-function kvSet(key,val){
-return fetchT(NET.kv+'/'+encodeURIComponent(key),{
-method:'POST',
-headers:{'Content-Type':'application/x-www-form-urlencoded'},
-body:'value='+encodeURIComponent(val)
-},11000).then(function(r){if(!r.ok)throw new Error('kv put '+r.status);return true;});
+function storePut(t,id,obj){
+var url=t==='A'?'https://jsonblob.com/api/jsonBlob/'+id:'https://api.jsonstorage.net/v1/json/'+id;
+return fetchT(url,{method:'PUT',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(obj)},12000)
+.then(function(r){if(!r.ok)throw new Error('put '+r.status);return true;});
 }
-function blobGet(id){
-return fetchT(NET.blob+'/'+id,{method:'GET',cache:'no-store',headers:{'Accept':'application/json'}},9000)
-.then(function(r){if(!r.ok)throw new Error('blob '+r.status);return r.json();});
-}
-function blobPut(id,rec){
-return fetchT(NET.blob+'/'+id,{method:'PUT',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(rec)},11000)
-.then(function(r){if(!r.ok)throw new Error('blob put '+r.status);return true;});
-}
-function blobCreate(rec){
-return fetchT(NET.blob,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(rec)},11000)
+function storeCreateA(obj){
+return fetchT('https://jsonblob.com/api/jsonBlob',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(obj)},12000)
 .then(function(r){
-if(!r.ok)throw new Error('blob new '+r.status);
+if(!r.ok)throw new Error('newA '+r.status);
 var loc=r.headers.get('Location')||r.headers.get('location')||'';
 var m=String(loc).match(/(\d{6,})\s*$/);
-if(!m)throw new Error('no location');
-return m[1];
+if(!m)throw new Error('no-location');
+return {t:'A',id:m[1]};
 });
 }
+function storeCreateB(obj){
+return fetchT('https://api.jsonstorage.net/v1/json',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(obj)},12000)
+.then(function(r){if(!r.ok)throw new Error('newB '+r.status);return r.json();})
+.then(function(j){
+var uri=String(j&&(j.uri||j.id)||'');
+var m=uri.match(/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i);
+if(!m)throw new Error('no-id');
+return {t:'B',id:m[1]};
+});
+}
+function storeCreate(obj){
+return storeCreateA(obj).then(function(d){
+return storeGet(d.t,d.id).then(function(){NET.store='jsonblob';return d;});
+}).catch(function(){
+return storeCreateB(obj).then(function(d){
+return storeGet(d.t,d.id).then(function(){NET.store='jsonstorage';return d;});
+});
+});
+}
+/* --- beacon: continuously refreshed pointer to the hub --- */
+function beaconPush(desc){
+return fetchT(NET.beacon+'/'+BEACON,{method:'POST',body:JSON.stringify(desc)},9000).then(function(r){return r.ok;}).catch(function(){return false;});
+}
+function beaconRead(){
+return fetchT(NET.beacon+'/'+BEACON+'/json?poll=1&since=all',{method:'GET',cache:'no-store'},10000)
+.then(function(r){if(!r.ok)throw new Error('beacon '+r.status);return r.text();})
+.then(function(txt){
+var out=[],lines=String(txt).split('\n');
+for(var i=lines.length-1;i>=0;i--){
+if(!lines[i].trim())continue;
+var j=null;try{j=JSON.parse(lines[i]);}catch(e){continue;}
+if(!j||!j.message)continue;
+var d=null;try{d=JSON.parse(j.message);}catch(e){continue;}
+if(d&&d.t&&d.id)out.push(d);
+}
+return out;
+});
+}
+/* --- hub lifecycle --- */
+var _hubP=null;
+function ensureHub(force){
+if(_hubP&&!force)return _hubP;
+_hubP=new Promise(function(resolve){
+var tried={};
+function attempt(d){
+if(!d||!d.t||!d.id)return Promise.reject();
+var k=d.t+':'+d.id;if(tried[k])return Promise.reject();tried[k]=1;
+return storeGet(d.t,d.id).then(function(j){
+if(!j||j.app!=='pwvi-hub')throw new Error('bad hub');
+HUB=d;hubStore();NET.state='on';NET.err='';
+return d;
+});
+}
+attempt(HUB).then(resolve,function(){
+beaconRead().then(function(list){
+var chain=Promise.reject();
+list.forEach(function(d){chain=chain.catch(function(){return attempt(d);});});
+return chain;
+}).catch(function(){throw new Error('no beacon');})
+.then(resolve,function(){
+storeCreate({app:'pwvi-hub',v:1,e:{},updated:Date.now()}).then(function(d){
+HUB=d;hubStore();beaconPush(d);
+NET.state='on';NET.err='';resolve(d);
+},function(e){NET.state='off';NET.err=String(e&&e.message||e);resolve(null);});
+});
+});
+});
+return _hubP;
+}
+function hubRead(){
+return ensureHub().then(function(d){
+if(!d)throw new Error('no hub');
+return storeGet(d.t,d.id);
+});
+}
+function hubWrite(entries){
+return ensureHub().then(function(d){
+if(!d)throw new Error('no hub');
+return storePut(d.t,d.id,{app:'pwvi-hub',v:1,e:entries,updated:Date.now()}).then(function(){
+beaconPush(d);return true;
+});
+});
+}
+/* --- payload --- */
 function savePayload(){
 return {v:5,S:S,rivals:RIVALS.map(function(r){return {n:r.n,s:r.s,t:r.t,stolen:!!r.stolen,lastDelta:r.lastDelta};})};
 }
@@ -2647,15 +2720,13 @@ ACHS.forEach(function(a){f.ach[a.k]=false;});
 for(var k in f){
 if(typeof d.S[k]==='undefined'||d.S[k]===null)continue;
 if(typeof f[k]==='object'&&!Array.isArray(f[k])){for(var kk in d.S[k]){if(kk in f[k])f[k][kk]=d.S[k][kk];}}
-else{f[k]=d.S[k];}
+else f[k]=d.S[k];
 }
-S=f;
-normalizeState();
+S=f;normalizeState();
 if(unlimited()){var m0=MEM0();if(!(S.vram>0))S.vram=m0.v;if(!(S.ram>0))S.ram=m0.r;}
 if(Array.isArray(d.rivals)){
 for(var i=0;i<RIVALS.length;i++){
-var sv=null;
-for(var j=0;j<d.rivals.length;j++){if(d.rivals[j].n===RIVALS[i].n)sv=d.rivals[j];}
+var sv=null;for(var j=0;j<d.rivals.length;j++){if(d.rivals[j].n===RIVALS[i].n)sv=d.rivals[j];}
 if(sv){RIVALS[i].s=clamp(sv.s,40,RIVALS[i].cap);RIVALS[i].t=sv.t;RIVALS[i].stolen=!!sv.stolen;RIVALS[i].lastDelta=sv.lastDelta;}
 }
 }
@@ -2669,42 +2740,92 @@ lps:S.lps||0,coins:Math.floor(S.coins),peak:Math.floor(S.coinPeak||0),
 stage:stageName(),prestiges:S.prestiges||0,coinMult:S.coinMult||1,
 updated:Date.now(),save:savePayload()};
 }
+function entryOf(rec){
+return {nick:rec.nick,lps:rec.lps||0,coins:Math.floor(rec.coins||0),peak:Math.floor(rec.peak||0),
+stage:rec.stage||'PC',prestiges:rec.prestiges||0,updated:rec.updated||Date.now()};
+}
 function cloudGet(nick,pass){
 var p=parsePass(pass);
 if(!p)return Promise.reject(new Error('bad-pass'));
 var nl=String(nick).trim().toLowerCase();
-if(p.type==='A'){
-return blobGet(p.id).then(function(rec){
+return storeGet(p.t,p.id).then(function(rec){
 if(!rec||rec.app!=='pwvi')throw new Error('bad-rec');
 if(String(rec.nickLow)!==nl)throw new Error('nick-mismatch');
-return {rec:rec,acc:{nick:rec.nick,type:'A',id:p.id,pass:cleanPass(pass)}};
-});
-}
-return kvGet(accKeyB(nl,p.secret)).then(function(txt){
-var rec=null;try{rec=JSON.parse(txt);}catch(e){}
-if(!rec||rec.app!=='pwvi')throw new Error('bad-rec');
-if(String(rec.nickLow)!==nl)throw new Error('nick-mismatch');
-return {rec:rec,acc:{nick:rec.nick,type:'B',secret:p.secret,pass:cleanPass(pass)}};
+return {rec:rec,acc:{nick:rec.nick,t:p.t,id:p.id,pass:cleanPass(pass)}};
 });
 }
 function cloudPut(rec){
 if(!ACC)return Promise.reject(new Error('no-acc'));
-if(ACC.type==='A')return blobPut(ACC.id,rec);
-return kvSet(accKeyB(ACC.nick,ACC.secret),JSON.stringify(rec));
+return storePut(ACC.t,ACC.id,rec);
 }
 function cloudRegister(nick){
-var rec=buildRec(nick);
-if(hasBigInt()){
-return blobCreate(rec).then(function(id){
-return {nick:nick,type:'A',id:id,pass:passA(id)};
-}).catch(function(){return registerB(nick);});
+var nl=String(nick).toLowerCase();
+return lbFetch().catch(function(){return false;}).then(function(){
+if(LBDATA.entries[nl])throw new Error('nick-taken');
+return storeCreate(buildRec(nick));
+}).then(function(d){
+return {nick:nick,t:d.t,id:d.id,pass:mkPass(d.t,d.id)};
+});
 }
-return registerB(nick);
+/* --- leaderboard sync --- */
+function lbMerge(rec){
+if(!rec||!rec.nickLow)return;
+var e=entryOf(rec),cur=LBDATA.entries[rec.nickLow];
+if(cur&&(cur.updated||0)>(e.updated||0))return;
+LBDATA.entries[rec.nickLow]=e;
 }
-function registerB(nick){
-var secret=randB32(15),rec=buildRec(nick);
-return kvSet(accKeyB(nick,secret),JSON.stringify(rec)).then(function(){
-return {nick:nick,type:'B',secret:secret,pass:passB(secret)};
+function lbTrim(){
+var arr=[];for(var k in LBDATA.entries)arr.push({k:k,e:LBDATA.entries[k]});
+arr.sort(function(a,b){return (b.e.lps-a.e.lps)||(b.e.peak-a.e.peak)||(b.e.updated-a.e.updated);});
+if(arr.length>400){var keep={};for(var i=0;i<400;i++)keep[arr[i].k]=arr[i].e;LBDATA.entries=keep;}
+}
+function lbBroadcast(){try{if(_chan)_chan.postMessage({t:'lb',entries:LBDATA.entries});}catch(e){}}
+if(_chan)_chan.onmessage=function(ev){
+if(!ev.data||ev.data.t!=='lb')return;
+for(var k in ev.data.entries){
+var e=ev.data.entries[k],cur=LBDATA.entries[k];
+if(!cur||(e.updated||0)>(cur.updated||0))LBDATA.entries[k]=e;
+}
+lbTrim();lbStore();renderLb();
+};
+function lbFetch(){
+return hubRead().then(function(h){
+var remote=(h&&h.e)||{};
+for(var k in remote){
+var e=remote[k];if(!e||!e.nick)continue;
+var cur=LBDATA.entries[k];
+if(!cur||(e.updated||0)>(cur.updated||0))LBDATA.entries[k]=e;
+}
+LBDATA.remote=true;LBDATA.updated=Date.now();
+lbTrim();lbStore();lbBroadcast();
+NET.state='on';NET.err='';
+return true;
+}).catch(function(e){
+LBDATA.remote=false;
+if(NET.state!=='wait')NET.state='off';
+NET.err=String(e&&e.message||e);
+return false;
+});
+}
+function lbPush(rec){
+var mine=entryOf(rec);
+return hubRead().catch(function(){return {e:{}};}).then(function(h){
+var out={},k;
+var remote=(h&&h.e)||{};
+for(k in remote)out[k]=remote[k];
+for(k in LBDATA.entries){
+if(!out[k]||(LBDATA.entries[k].updated||0)>(out[k].updated||0))out[k]=LBDATA.entries[k];
+}
+out[rec.nickLow]=mine;
+var arr=[];for(k in out)arr.push({k:k,e:out[k]});
+arr.sort(function(a,b){return (b.e.lps-a.e.lps)||(b.e.peak-a.e.peak)||(b.e.updated-a.e.updated);});
+if(arr.length>400){var keep={};for(var i=0;i<400;i++)keep[arr[i].k]=arr[i].e;out=keep;}
+return hubWrite(out).then(function(){
+for(k in out)LBDATA.entries[k]=out[k];
+LBDATA.remote=true;LBDATA.updated=Date.now();
+lbTrim();lbStore();lbBroadcast();
+return true;
+});
 });
 }
 var _syncT=0,_syncing=false;
@@ -2715,147 +2836,26 @@ _syncT=setTimeout(function(){_syncT=0;syncNow(true);},delay||2500);
 }
 function syncNow(silent){
 if(!ACC||_syncing)return Promise.resolve(false);
-_syncing=true;NET.state='wait';renderAccIfOpen();
+_syncing=true;NET.state='wait';renderAccIfOpen();renderLb();
 var rec=buildRec(ACC.nick);
+lbMerge(rec);lbStore();
 return cloudPut(rec).then(function(){
-NET.state='on';NET.last=Date.now();NET.err='';
-return lbPush(rec).catch(function(){});
+return lbPush(rec).catch(function(){return false;});
 }).then(function(){
-_syncing=false;renderAccIfOpen();
-if(!silent){showToast('☁ <b>Синхронизировано.</b> Прогресс и результат в топе обновлены.',2600);playSnd('coin',.6);}
-saveGame();
+_syncing=false;NET.state='on';NET.last=Date.now();NET.err='';
+renderAccIfOpen();renderLb();saveGame();
+if(!silent){showToast('☁ <b>Синхронизировано.</b> Ты в топе, запись проверена.',2600);playSnd('coin',.6);}
 return true;
 }).catch(function(e){
-_syncing=false;NET.state='off';NET.err=String(e&&e.message||e);renderAccIfOpen();
-if(!silent){showToast('☁ <b>Сеть недоступна.</b> Сейв остался локально, повторим позже.',3200);playSnd('fail',.5);}
+_syncing=false;NET.state='off';NET.err=String(e&&e.message||e);
+renderAccIfOpen();renderLb();
+if(!silent){showToast('☁ <b>Облако недоступно.</b> Сейв локально, повторим автоматически.',3200);playSnd('fail',.5);}
 return false;
 });
-}
-function lbMerge(rec){
-if(!rec||!rec.nickLow)return;
-var cur=LBDATA.entries[rec.nickLow];
-if(cur&&(cur.updated||0)>(rec.updated||0))return;
-LBDATA.entries[rec.nickLow]={nick:rec.nick,lps:rec.lps||0,coins:Math.floor(rec.coins||0),peak:Math.floor(rec.peak||0),stage:rec.stage||'PC',prestiges:rec.prestiges||0,updated:rec.updated||Date.now()};
-}
-function lbTrim(){
-var arr=[];for(var k in LBDATA.entries)arr.push({k:k,e:LBDATA.entries[k]});
-arr.sort(function(a,b){return (b.e.lps-a.e.lps)||(b.e.peak-a.e.peak)||(b.e.updated-a.e.updated);});
-if(arr.length>300){
-var keep={};for(var i=0;i<300;i++)keep[arr[i].k]=arr[i].e;
-LBDATA.entries=keep;
-}
-}
-function lbFetch(){
-return kvGet(NET.lbKey).then(function(txt){
-var d=null;try{d=JSON.parse(txt);}catch(e){}
-if(d&&d.entries){
-for(var k in d.entries){
-var e=d.entries[k];
-if(!e||!e.nick)continue;
-lbMerge({nick:e.nick,nickLow:k,lps:e.lps,coins:e.coins,peak:e.peak,stage:e.stage,prestiges:e.prestiges,updated:e.updated});
-}
-}
-LBDATA.remote=true;LBDATA.updated=Date.now();lbTrim();lbStore();
-NET.state='on';NET.err='';
-return true;
-}).catch(function(e){
-LBDATA.remote=false;NET.state=ACC?'off':NET.state;NET.err=String(e&&e.message||e);
-return false;
-});
-}
-function lbPush(rec){
-return kvGet(NET.lbKey).then(function(txt){
-var d=null;try{d=JSON.parse(txt);}catch(e){}
-return (d&&d.entries)?d:{v:1,entries:{}};
-}).catch(function(){return {v:1,entries:{}};})
-.then(function(d){
-for(var k in LBDATA.entries){
-var cur=d.entries[k];
-if(!cur||(LBDATA.entries[k].updated||0)>(cur.updated||0))d.entries[k]=LBDATA.entries[k];
-}
-d.entries[rec.nickLow]={nick:rec.nick,lps:rec.lps,coins:rec.coins,peak:rec.peak,stage:rec.stage,prestiges:rec.prestiges,updated:rec.updated};
-d.v=1;d.updated=Date.now();
-var arr=[];for(var k2 in d.entries)arr.push({k:k2,e:d.entries[k2]});
-arr.sort(function(a,b){return (b.e.lps-a.e.lps)||(b.e.peak-a.e.peak)||(b.e.updated-a.e.updated);});
-if(arr.length>300){var keep={};for(var i=0;i<300;i++)keep[arr[i].k]=arr[i].e;d.entries=keep;}
-for(var k3 in d.entries){
-var e=d.entries[k3];
-if(e&&e.nick)LBDATA.entries[k3]=e;
-}
-LBDATA.remote=true;LBDATA.updated=Date.now();lbTrim();lbStore();
-return kvSet(NET.lbKey,JSON.stringify(d));
-});
-}
-function lbReload(manual){
-var b=EL['lb-refresh'];
-if(b){b.disabled=true;b.textContent='⏳ Грузим…';}
-if(ACC)lbMerge(buildRec(ACC.nick));
-renderLb();
-lbFetch().then(function(ok){
-if(b){b.disabled=false;b.textContent='🔄 Обновить';}
-renderLb();
-if(manual){
-if(ok){showToast('🏅 <b>Топ обновлён.</b> Записей: '+Object.keys(LBDATA.entries).length,2400);playSnd('subtab');}
-else{showToast('🏅 <b>Офлайн-режим.</b> Показан локальный кэш топа.',3000);playSnd('fail',.5);}
-}
-});
-}
-function renderLb(){
-if(!EL['lb-list'])return;
-var q=String(EL['lb-q']&&EL['lb-q'].value||'').trim().toLowerCase();
-var arr=[];
-for(var k in LBDATA.entries){
-var e=LBDATA.entries[k];
-if(!e||!e.nick)continue;
-if(q&&String(e.nick).toLowerCase().indexOf(q)<0)continue;
-arr.push({k:k,e:e});
-}
-arr.sort(function(a,b){return (b.e.lps-a.e.lps)||(b.e.peak-a.e.peak)||(b.e.updated-a.e.updated);});
-var me=ACC?String(ACC.nick).toLowerCase():null;
-var myPos=0;
-if(me){for(var i=0;i<arr.length;i++){if(arr[i].k===me){myPos=i+1;break;}}}
-var total=Object.keys(LBDATA.entries).length;
-var meta='<span>записей: <b>'+total+'</b></span><span>источник: <b>'+(LBDATA.remote?'🌐 общий':'📱 локальный кэш')+'</b></span>';
-if(ACC)meta+='<span>ты: <b>'+(myPos?'#'+myPos:'не в топе')+'</b> · 🏅 '+(S.lps||0)+'</span>';
-else meta+='<span style="color:var(--gold)">войди, чтобы попасть в топ</span>';
-setHTML(EL['lb-meta'],meta);
-if(!arr.length){
-setHTML(EL['lb-list'],'<div class="lb-empty">'+(total?'Никого не найдено по запросу <b>'+esc(q)+'</b>.':'Топ пока пуст.<br><b>Стань первым:</b> создай аккаунт и добей пик коинов до <b>1 000</b> — получишь первое очко легенды.')+'</div>');
-return;
-}
-var h='';
-for(var j=0;j<arr.length&&j<200;j++){
-var e=arr[j].e,pos=j+1,isMe=(me&&arr[j].k===me);
-var cls='lb-row'+(isMe?' me':'')+(pos===1?' top1':pos===2?' top2':pos===3?' top3':'');
-var medal=pos===1?'🥇':pos===2?'🥈':pos===3?'🥉':String(pos);
-var ago=lbAgo(e.updated);
-h+='<div class="'+cls+'">'+
-'<div class="lb-pos">'+medal+'</div>'+
-'<div class="lb-av">'+esc(String(e.nick).slice(0,2).toUpperCase())+'</div>'+
-'<div class="lb-id"><div class="lb-nick">'+esc(e.nick)+(isMe?' · ты':'')+'</div>'+
-'<div class="lb-sub"><span>'+esc(e.stage||'PC')+'</span>'+(e.prestiges?'<span>🔁 '+e.prestiges+'</span>':'')+'<span>'+ago+'</span></div></div>'+
-'<div class="lb-coins"><div class="n">'+coinStr(e.coins||0)+'</div><div class="k">пик '+fmtBig(e.peak||0)+'</div></div>'+
-'<div class="lb-lps"><div class="n">'+(e.lps||0)+'</div><div class="k">legend</div></div></div>';
-}
-setHTML(EL['lb-list'],h);
-}
-function lbAgo(t){
-if(!t)return '—';
-var s=Math.max(0,Math.floor((Date.now()-t)/1000));
-if(s<60)return 'только что';
-if(s<3600)return Math.floor(s/60)+' мин назад';
-if(s<86400)return Math.floor(s/3600)+' ч назад';
-return Math.floor(s/86400)+' дн назад';
 }
 /* ================= AUTH UI ================= */
 var _auTab='login',_auBusy=false,_auPass='';
-function openAuth(tab){
-_auTab=tab||(ACC?'login':'register');
-_auPass='';
-EL['auth-modal'].classList.add('show');
-renderAuth();
-playSnd('settings',.6);
-}
+function openAuth(tab){_auTab=tab||(ACC?'login':'register');_auPass='';EL['auth-modal'].classList.add('show');renderAuth();playSnd('settings',.6);}
 function closeAuth(){EL['auth-modal'].classList.remove('show');_auBusy=false;}
 function authTab(t){_auTab=t;_auPass='';renderAuth();playSnd('subtab',.6);}
 function renderAuth(){
@@ -2867,91 +2867,68 @@ var tabs='<div class="au-tabs">'+
 '<button class="au-tab'+(_auTab==='login'?' active':'')+'" onclick="authTab(\'login\')">🔑 Вход</button></div>';
 var note,fields,btn;
 if(_auTab==='register'){
-note='<div class="au-note"><b>Никнейм + сгенерированный пароль.</b> Никакой почты и телефона. Пароль — это ключ доступа к твоему сейву и месту в топе; он покажется один раз, но его можно посмотреть снова в панели аккаунта.<br><br>Текущий прогресс'+(hasSave()?' (<b>'+stageName()+'</b>, '+coinStr(S.coins)+', 🏅 '+(S.lps||0)+')':' нового порта')+' будет привязан к аккаунту.</div>';
+note='<div class="au-note"><b>Никнейм + сгенерированный пароль.</b> Без почты. Ник должен быть свободен — проверка идёт по живому топу. Пароль открывает сейв с любого устройства.<br><br>Привяжется текущий прогресс: <b>'+stageName()+'</b>, '+coinStr(S.coins)+', 🏅 '+(S.lps||0)+'.</div>';
 fields='<div class="au-field"><label>Никнейм · 2–18 символов</label><input id="au-nick" maxlength="18" autocomplete="off" spellcheck="false" placeholder="rumine-chmo" value="'+esc(ACC?ACC.nick:'')+'"></div>';
 btn='<button class="mini-start" id="au-go" onclick="doRegister()">🆕 Создать аккаунт</button>';
 }else{
-note='<div class="au-note'+(hasSave()?' warn':'')+'"><b>Вход переносит прогресс оттуда.</b> Введи никнейм и пароль от другого устройства — сейв и результат в топе подтянутся сюда.'+(hasSave()?'<br><br><b>Текущий локальный прогресс будет заменён</b> облачным. Если он тебе нужен — сначала сделай «Код сохранения» в панели аккаунта.':'')+'</div>';
+note='<div class="au-note'+(hasSave()?' warn':'')+'"><b>Вход переносит прогресс оттуда.</b>'+(hasSave()?'<br><br><b>Текущий локальный сейв будет заменён.</b> Нужен — сначала «Код сохранения» в панели аккаунта.':'')+'</div>';
 fields='<div class="au-field"><label>Никнейм</label><input id="au-nick" maxlength="18" autocomplete="off" spellcheck="false" placeholder="rumine-chmo"></div>'+
-'<div class="au-field"><label>Пароль · XXXX-XXXX-XXXX-XXXX</label><input id="au-pass" class="mono" maxlength="24" autocomplete="off" spellcheck="false" placeholder="A7K2-9QWE-4RTY-8UOP"></div>';
+'<div class="au-field"><label>Пароль</label><input id="au-pass" class="mono" maxlength="40" autocomplete="off" spellcheck="false" placeholder="A7K2-9QWE-4RTY-8UOP"></div>';
 btn='<button class="mini-start" id="au-go" onclick="doLogin()">🔑 Войти и загрузить</button>';
 }
 setHTML(EL['au-body'],tabs+note+fields+'<div class="au-msg" id="au-msg"></div><div class="au-actions">'+btn+'<button class="cf-no" onclick="closeAuth()">Отмена</button></div>'+
-'<div class="au-note" style="margin-top:12px">Не хочешь аккаунт? <b>Игра полностью работает офлайн.</b> Лидерборд просто не будет тебя видеть. Перенести сейв без сети можно «Кодом сохранения».</div>');
-var ni=document.getElementById('au-nick');
-if(ni&&!ACC&&_auTab==='register'&&!ni.value){try{ni.focus();}catch(e){}}
-var pi=document.getElementById('au-pass');
+'<div class="au-note" style="margin-top:12px">Без аккаунта игра полностью работает офлайн — тебя просто не будет в топе.</div>');
+var ni=document.getElementById('au-nick'),pi=document.getElementById('au-pass');
+if(ni){ni.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();_auTab==='register'?doRegister():doLogin();}});if(_auTab==='register'&&!ni.value){try{ni.focus();}catch(e){}}}
 if(pi)pi.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();doLogin();}});
-if(ni)ni.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();_auTab==='register'?doRegister():doLogin();}});
 }
-function auMsg(txt,bad){
-var m=document.getElementById('au-msg');
-if(!m)return;
-m.className='au-msg'+(bad?' bad':' ok');
-m.innerHTML=txt;
-}
-function auBusy(on,label){
-_auBusy=on;
-var b=document.getElementById('au-go');
-if(b){b.disabled=on;if(label)b.textContent=label;}
-}
+function auMsg(t,bad){var m=document.getElementById('au-msg');if(!m)return;m.className='au-msg'+(bad?' bad':' ok');m.innerHTML=t;}
+function auBusy(on,label){_auBusy=on;var b=document.getElementById('au-go');if(b){b.disabled=on;if(label)b.textContent=label;}}
 function doRegister(){
 if(_auBusy)return;
-var ni=document.getElementById('au-nick');
-var nick=String(ni&&ni.value||'').trim();
-if(!nickOK(nick)){auMsg('⛔ Никнейм: 2–18 символов, буквы/цифры/дефис/точка/подчёркивание. Без пробелов.',true);playSnd('fail',.5);return;}
-auBusy(true,'⏳ Создаём…');
-auMsg('Пишем сейв в облако…');
+var ni=document.getElementById('au-nick'),nick=String(ni&&ni.value||'').trim();
+if(!nickOK(nick)){auMsg('⛔ 2–18 символов: буквы, цифры, дефис, точка, подчёркивание.',true);playSnd('fail',.5);return;}
+auBusy(true,'⏳ Проверяем ник…');auMsg('Читаем топ и пишем сейв в облако…');
 cloudRegister(nick).then(function(acc){
-ACC=acc;accStore();
-_auPass=acc.pass;
-touchPeak();
-lbMerge(buildRec(ACC.nick));lbStore();
-renderPassBox();
-syncNow(true);
-syncAccBtn();
-log('🔑 <b>Аккаунт создан:</b> '+esc(nick)+'. Прогресс привязан, ты в лидерборде.','net');
+ACC=acc;accStore();_auPass=acc.pass;
+touchPeak();lbMerge(buildRec(ACC.nick));lbStore();
+renderPassBox();syncNow(true);syncAccBtn();renderLb();
+log('🔑 <b>Аккаунт создан:</b> '+esc(nick)+'. Запись проверена чтением.','net');
 playSnd('ach');
 }).catch(function(e){
 auBusy(false,'🆕 Создать аккаунт');
-auMsg('⛔ Облако недоступно ('+esc(String(e&&e.message||e))+'). Попробуй ещё раз или играй офлайн — прогресс сохраняется локально.',true);
+var m=String(e&&e.message||e);
+if(m==='nick-taken')auMsg('⛔ Ник <b>'+esc(nick)+'</b> уже занят в топе. Выбери другой.',true);
+else auMsg('⛔ Облако не отвечает ('+esc(m)+'). Проверь сеть и попробуй снова — офлайн-прогресс никуда не делся.',true);
 playSnd('fail');
 });
 }
 function renderPassBox(){
+var p=_auPass,nl=String.fromCharCode(10);
 setHTML(EL['au-body'],
-'<div class="au-note"><b>Аккаунт готов.</b> Никнейм: <b>'+esc(ACC.nick)+'</b>.<br>Сохрани пароль — это единственный способ войти с другого устройства. Восстановить его без пароля нельзя.</div>'+
-'<div class="pass-box"><div class="lbl">🔑 твой пароль</div><div class="val" id="au-passval">'+fmtPass(_auPass)+'</div>'+
-'<div class="hint">Никнейм + этот пароль = доступ к сейву и месту в топе с любого устройства.</div></div>'+
-'<div class="au-actions"><button class="mini-start" onclick="copyText(\''+_auPass+'\',\'Пароль\')">📋 Скопировать</button>'+
-'<button class="cf-no" onclick="copyText(\''+esc(ACC.nick)+'\\n'+fmtPass(_auPass)+'\',\'Ник и пароль\')">📋 Ник + пароль</button></div>'+
+'<div class="au-note"><b>Аккаунт готов.</b> Ник: <b>'+esc(ACC.nick)+'</b>. Сохрани пароль — восстановить его нельзя.</div>'+
+'<div class="pass-box"><div class="lbl">🔑 твой пароль</div><div class="val">'+fmtPass(p)+'</div>'+
+'<div class="hint">Ник + пароль = доступ к сейву и месту в топе с любого устройства.</div></div>'+
+'<div class="au-actions"><button class="mini-start" id="cp-pass">📋 Скопировать пароль</button>'+
+'<button class="cf-no" id="cp-both">📋 Ник + пароль</button></div>'+
 '<div class="au-actions" style="margin-top:10px"><button class="cf-yes" onclick="finishAuth()">✅ Я сохранил, продолжить</button></div>'+
-'<div class="au-note warn" style="margin-top:12px">Пароль можно посмотреть снова: <b>👤 Аккаунт → Показать пароль</b>. Но лучше запиши сейчас.</div>');
+'<div class="au-note warn" style="margin-top:12px">Посмотреть снова: <b>👤 Аккаунт → Показать пароль</b>.</div>');
+var a=document.getElementById('cp-pass'),b=document.getElementById('cp-both');
+if(a)a.onclick=function(){copyText(fmtPass(p),'Пароль');};
+if(b)b.onclick=function(){copyText(ACC.nick+nl+fmtPass(p),'Ник и пароль');};
 }
-function finishAuth(){
-closeAuth();
-closeOnboard();
-syncAccBtn();
-render(false);
-showToast('🔑 <b>'+esc(ACC.nick)+'</b>, ты в топе. Legendary: 🏅 '+(S.lps||0),3200);
-}
+function finishAuth(){closeAuth();closeOnboard();syncAccBtn();render(false);renderLb();showToast('🔑 <b>'+esc(ACC.nick)+'</b>, ты в топе. 🏅 '+(S.lps||0),3200);}
 function doLogin(){
 if(_auBusy)return;
 var ni=document.getElementById('au-nick'),pi=document.getElementById('au-pass');
 var nick=String(ni&&ni.value||'').trim(),pass=String(pi&&pi.value||'');
 if(!nickOK(nick)){auMsg('⛔ Введи корректный никнейм.',true);playSnd('fail',.5);return;}
-if(!parsePass(pass)){auMsg('⛔ Пароль должен быть 16 символов (XXXX-XXXX-XXXX-XXXX), начинается с A или B.',true);playSnd('fail',.5);return;}
-auBusy(true,'⏳ Входим…');
-auMsg('Тянем сейв из облака…');
+if(!parsePass(pass)){auMsg('⛔ Пароль повреждён. Скопируй его целиком, вместе с дефисами.',true);playSnd('fail',.5);return;}
+auBusy(true,'⏳ Входим…');auMsg('Тянем сейв из облака…');
 cloudGet(nick,pass).then(function(r){
 ACC=r.acc;accStore();
-if(applySave(r.rec.save)){
-saveGame();
-}else{
-lbMerge(r.rec);
-}
-touchPeak();
-lbMerge(buildRec(ACC.nick));lbStore();
+if(applySave(r.rec.save))saveGame();else lbMerge(r.rec);
+touchPeak();lbMerge(buildRec(ACC.nick));lbStore();
 closeAuth();closeOnboard();
 _started=true;ensureLoops();
 EL['title-screen'].classList.add('hide');
@@ -2959,239 +2936,270 @@ EL['ts-continue'].disabled=!hasSave();
 applyMode();syncSoundBtn();syncAccBtn();
 setTab(S.tab||'click');setUpgCat(S.upgCat||'commits');setMultTab(S.multTab||'fps');
 buildAch();buildUpgGrid();buildMultGrid();
-render(false);renderBoard(score(),true);
-ambienceOn();
-log('🔑 <b>Вход выполнен:</b> '+esc(ACC.nick)+'. Сейв загружен из облака.','net');
+render(false);renderBoard(score(),true);ambienceOn();
+log('🔑 <b>Вход:</b> '+esc(ACC.nick)+'. Сейв загружен из облака.','net');
 showToast('🔑 <b>'+esc(ACC.nick)+'</b>, прогресс перенесён. 🏅 '+(S.lps||0),3400);
-playSnd('win',.7);
-lbReload(false);
+playSnd('win',.7);lbReload(false);
 }).catch(function(e){
 auBusy(false,'🔑 Войти и загрузить');
-var msg=String(e&&e.message||e);
-if(msg==='nick-mismatch')auMsg('⛔ Пароль существует, но никнейм не совпадает. Проверь написание.',true);
-else if(msg==='bad-rec'||msg.indexOf('404')>=0)auMsg('⛔ Такой аккаунт не найден. Проверь ник и пароль.',true);
-else auMsg('⛔ Не удалось войти: '+esc(msg)+'. Возможно, сеть недоступна.',true);
+var m=String(e&&e.message||e);
+if(m==='nick-mismatch')auMsg('⛔ Пароль верный, но ник не совпадает.',true);
+else if(m.indexOf('404')>=0||m==='bad-rec')auMsg('⛔ Аккаунт не найден. Проверь ник и пароль.',true);
+else auMsg('⛔ Не удалось войти: '+esc(m),true);
 playSnd('fail');
 });
 }
 function copyText(txt,label){
-var t=String(txt).replace(/\\n/g,'\n');
-function ok(){showToast('📋 <b>'+esc(label||'Скопировано')+'</b> в буфере обмена.',2200);playSnd('coin',.5);}
-function fail(){showToast('⛔ Не удалось скопировать. Выдели текст вручную.',2800);playSnd('fail',.5);}
-try{
-if(navigator.clipboard&&navigator.clipboard.writeText){
-navigator.clipboard.writeText(t).then(ok,function(){legacy();});
-return;
-}
-}catch(e){}
-legacy();
+var t=String(txt);
+function ok(){showToast('📋 <b>'+esc(label||'Скопировано')+'</b> в буфере.',2200);playSnd('coin',.5);}
+function fail(){showToast('⛔ Не скопировалось — выдели вручную.',2800);playSnd('fail',.5);}
 function legacy(){
 try{
-var ta=document.createElement('textarea');
-ta.value=t;ta.style.position='fixed';ta.style.left='-9999px';
+var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.left='-9999px';
 document.body.appendChild(ta);ta.select();
-var done=document.execCommand('copy');
-document.body.removeChild(ta);
-done?ok():fail();
+var d=document.execCommand('copy');document.body.removeChild(ta);d?ok():fail();
 }catch(e){fail();}
 }
+try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,legacy);return;}}catch(e){}
+legacy();
 }
 /* ================= ACCOUNT UI ================= */
 function syncAccBtn(){
-var n=ACC?ACC.nick:'Гость';
-setText(EL['acc-nick'],n);
+setText(EL['acc-nick'],ACC?ACC.nick:'Гость');
 var b=document.getElementById('hud-acc');
 if(b)b.title=ACC?('Аккаунт: '+ACC.nick+' · 🏅 '+(S.lps||0)):'Войти или создать аккаунт';
 }
 function netStatHTML(){
 var cls=NET.state==='on'?'on':NET.state==='wait'?'wait':NET.state==='off'?'off':'';
-var txt=NET.state==='on'?'облако на связи':NET.state==='wait'?'синхронизация…':NET.state==='off'?'офлайн — сейв локально':'сеть не проверялась';
-var last=NET.last?(' · посл. синк '+lbAgo(NET.last)):'';
-return '<div class="net-stat"><span class="net-dot '+cls+'"></span><span>'+txt+last+'</span>'+
+var txt=NET.state==='on'?'облако на связи'+(NET.store?' · '+NET.store:''):NET.state==='wait'?'синхронизация…':NET.state==='off'?'офлайн — сейв локально':'сеть не проверялась';
+return '<div class="net-stat"><span class="net-dot '+cls+'"></span><span>'+txt+(NET.last?' · синк '+lbAgo(NET.last):'')+'</span>'+
 (ACC?'<button class="lb-btn" style="margin-left:auto;padding:5px 10px;font-size:.68rem" onclick="accSync()">☁ Синхронизировать</button>':'')+'</div>';
 }
-function openAcc(){
-EL['acc-modal'].classList.add('show');
-renderAcc();
-playSnd('settings',.6);
-}
+function openAcc(){EL['acc-modal'].classList.add('show');renderAcc();playSnd('settings',.6);}
 function closeAcc(){EL['acc-modal'].classList.remove('show');}
 function renderAccIfOpen(){if(EL['acc-modal']&&EL['acc-modal'].classList.contains('show'))renderAcc();}
 function renderAcc(){
 if(!EL['acc-body'])return;
 touchPeak();
-var next=nextLpsTarget();
-var prev=(S.lps||0)>0?Math.pow(10,(S.lps||0)+2):0;
+var next=nextLpsTarget(),prev=(S.lps||0)>0?Math.pow(10,(S.lps||0)+2):0;
 var pct=clamp((S.coinPeak-prev)/(next-prev)*100,0,100);
 var h='';
 if(ACC){
 h+='<div class="acc-card"><div class="who"><div class="av">'+esc(String(ACC.nick).slice(0,2).toUpperCase())+'</div>'+
-'<div><div class="nm">'+esc(ACC.nick)+'</div><div class="sub">'+stageName()+' · 🔁 кругов: '+(S.prestiges||0)+' · ключ '+ACC.type+'</div></div></div>'+
+'<div><div class="nm">'+esc(ACC.nick)+'</div><div class="sub">'+stageName()+' · 🔁 '+(S.prestiges||0)+' · хранилище '+ACC.t+'</div></div></div>'+
 '<div class="acc-grid">'+
 '<div class="acc-cell gold"><div class="k">🏅 Legendary</div><div class="v">'+(S.lps||0)+'</div></div>'+
 '<div class="acc-cell green"><div class="k">💰 Коины</div><div class="v">'+coinStr(S.coins)+'</div></div>'+
 '<div class="acc-cell"><div class="k">Пик коинов</div><div class="v">'+fmtBig(S.coinPeak||0)+'</div></div>'+
-'<div class="acc-cell"><div class="k">Множитель коинов</div><div class="v">'+fmtMult(coinMultNow())+'</div></div>'+
+'<div class="acc-cell"><div class="k">Множитель</div><div class="v">'+fmtMult(coinMultNow())+'</div></div>'+
 '</div>'+netStatHTML()+'</div>'+
-'<div class="au-note">До следующего очка легенды: пик <b>'+fmtBig(next)+'</b> коинов (осталось <b>'+fmtBig(Math.max(0,next-(S.coinPeak||0)))+'</b>).'+
+'<div class="au-note">До следующего очка: пик <b>'+fmtBig(next)+'</b> (осталось <b>'+fmtBig(Math.max(0,next-(S.coinPeak||0)))+'</b>).'+
 '<div class="mini" style="height:6px;margin-top:7px"><div class="f" style="width:'+pct.toFixed(1)+'%;background:linear-gradient(90deg,var(--gold),var(--gold2))"></div></div></div>'+
-'<div class="au-actions">'+
-'<button class="mini-start" onclick="accShowPass()">🔑 Показать пароль</button>'+
-'<button class="cf-no" onclick="openLb()">🏅 Лидерборд</button>'+
-'</div>'+
-'<div class="au-actions" style="margin-top:8px">'+
-'<button class="cf-no" onclick="accExport()">📤 Код сохранения</button>'+
-'<button class="cf-no" onclick="accImport()">📥 Загрузить код</button>'+
-'</div>'+
-'<div class="au-actions" style="margin-top:8px">'+
-'<button class="cf-no" onclick="accSwitch()">🔄 Другой аккаунт</button>'+
-'<button class="cf-no" style="color:var(--red);border-color:rgba(248,113,113,.5)" onclick="accLogout()">🚪 Выйти (сейв останется)</button>'+
-'</div>';
+'<div class="au-actions"><button class="mini-start" onclick="accShowPass()">🔑 Показать пароль</button>'+
+'<button class="cf-no" onclick="openLb()">🏅 Лидерборд</button></div>'+
+'<div class="au-actions" style="margin-top:8px"><button class="cf-no" onclick="accExport()">📤 Код сохранения</button>'+
+'<button class="cf-no" onclick="accImport()">📥 Загрузить код</button></div>'+
+'<div class="au-actions" style="margin-top:8px"><button class="cf-no" onclick="accSwitch()">🔄 Другой аккаунт</button>'+
+'<button class="cf-no" style="color:var(--red);border-color:rgba(248,113,113,.5)" onclick="accLogout()">🚪 Выйти</button></div>';
 }else{
-h+='<div class="au-note warn"><b>Ты играешь как гость.</b> Прогресс сохраняется только в этом браузере, и в лидерборде тебя нет.<br><br>Создай аккаунт — получишь никнейм + пароль, перенос между устройствами и место в топе по <b>Legendary Porting Score</b>.</div>'+
+h+='<div class="au-note warn"><b>Ты гость.</b> Прогресс только в этом браузере, в топе тебя нет.</div>'+
 '<div class="acc-card"><div class="acc-grid">'+
 '<div class="acc-cell gold"><div class="k">🏅 Legendary</div><div class="v">'+(S.lps||0)+'</div></div>'+
 '<div class="acc-cell green"><div class="k">💰 Коины</div><div class="v">'+coinStr(S.coins)+'</div></div>'+
-'<div class="acc-cell"><div class="k">Пик коинов</div><div class="v">'+fmtBig(S.coinPeak||0)+'</div></div>'+
+'<div class="acc-cell"><div class="k">Пик</div><div class="v">'+fmtBig(S.coinPeak||0)+'</div></div>'+
 '<div class="acc-cell"><div class="k">Этап</div><div class="v" style="font-size:.8rem">'+stageName()+'</div></div>'+
 '</div>'+netStatHTML()+'</div>'+
-'<div class="au-note">До первого очка легенды нужен пик <b>'+fmtBig(next)+'</b> коинов. Очки не отнимаются, даже если потратишь всё.</div>'+
-'<div class="au-actions">'+
-'<button class="mini-start" onclick="closeAcc();openAuth(\'register\')">🆕 Создать аккаунт</button>'+
-'<button class="cf-no" onclick="closeAcc();openAuth(\'login\')">🔑 Войти</button>'+
-'</div>'+
-'<div class="au-actions" style="margin-top:8px">'+
-'<button class="cf-no" onclick="openLb()">🏅 Лидерборд</button>'+
+'<div class="au-actions"><button class="mini-start" onclick="closeAcc();openAuth(\'register\')">🆕 Создать аккаунт</button>'+
+'<button class="cf-no" onclick="closeAcc();openAuth(\'login\')">🔑 Войти</button></div>'+
+'<div class="au-actions" style="margin-top:8px"><button class="cf-no" onclick="openLb()">🏅 Лидерборд</button>'+
 '<button class="cf-no" onclick="accExport()">📤 Код сохранения</button>'+
-'<button class="cf-no" onclick="accImport()">📥 Загрузить код</button>'+
-'</div>';
+'<button class="cf-no" onclick="accImport()">📥 Загрузить код</button></div>';
 }
-h+='<div class="lb-legend">Сеть в этой игре — <b>best-effort</b>: если облако недоступно, всё продолжает работать офлайн, а синхронизация повторится автоматически. «Код сохранения» переносит прогресс вообще без сети.</div>';
 setHTML(EL['acc-body'],h);
 }
 function accSync(){syncNow(false);}
 function accShowPass(){
 if(!ACC)return;
-askConfirm({
-title:'🔑 Пароль аккаунта',
-body:'Никнейм: <b>'+esc(ACC.nick)+'</b><br><br><div class="pass-box" style="margin:10px 0"><div class="lbl">пароль</div><div class="val">'+fmtPass(ACC.pass)+'</div></div>Никому не показывай: это полный доступ к твоему сейву.',
+var nl=String.fromCharCode(10);
+askConfirm({title:'🔑 Пароль аккаунта',
+body:'Ник: <b>'+esc(ACC.nick)+'</b><div class="pass-box" style="margin:10px 0"><div class="lbl">пароль</div><div class="val">'+fmtPass(ACC.pass)+'</div></div>Это полный доступ к сейву.',
 yes:'📋 Скопировать',no:'Закрыть',
-onYes:function(){copyText(ACC.nick+'\n'+fmtPass(ACC.pass),'Ник и пароль');}
-});
+onYes:function(){copyText(ACC.nick+nl+fmtPass(ACC.pass),'Ник и пароль');}});
 }
 function accSwitch(){
-askConfirm({
-title:'🔄 Другой аккаунт',
-body:'Откроем форму входа. <b class="loss">Текущий локальный прогресс будет заменён</b> облачным того аккаунта, в который ты войдёшь.<br><br>Если текущий сейв нужен — сначала сделай «Код сохранения».',
-yes:'🔑 Открыть вход',no:'Отмена',lock:1.0,
-onYes:function(){closeAcc();openAuth('login');}
-});
+askConfirm({title:'🔄 Другой аккаунт',body:'<b class="loss">Текущий локальный сейв будет заменён</b> облачным того аккаунта.',
+yes:'🔑 Открыть вход',no:'Отмена',lock:1.0,onYes:function(){closeAcc();openAuth('login');}});
 }
 function accLogout(){
-askConfirm({
-title:'🚪 Выйти из аккаунта',
-body:'Сейв <b class="gain">останется на этом устройстве</b> и продолжит сохраняться локально. Но ты перестанешь обновлять результат в лидерборде, и синхронизация выключится.<br><br>Войти обратно можно никнеймом + паролем.',
+askConfirm({title:'🚪 Выйти',body:'Сейв <b class="gain">останется на устройстве</b>. Синхронизация и топ выключатся.',
 yes:'🚪 Выйти',no:'Отмена',danger:true,lock:1.0,
-onYes:function(){
-var nm=ACC?ACC.nick:'';
-ACC=null;accStore();NET.state='idle';
-syncAccBtn();renderAcc();renderLb();
-log('🚪 <b>Выход из аккаунта '+esc(nm)+'.</b> Сейв остался локально.','net');
-showToast('🚪 Вышел. Прогресс сохранён локально.',2600);
-playSnd('click');
+onYes:function(){var nm=ACC?ACC.nick:'';ACC=null;accStore();NET.state='idle';syncAccBtn();renderAcc();renderLb();
+log('🚪 <b>Выход из '+esc(nm)+'.</b> Сейв локально.','net');showToast('🚪 Вышел. Прогресс сохранён.',2600);playSnd('click');}});
 }
-});
-}
-function b64enc(str){
-var bytes=encodeURIComponent(str).replace(/%([0-9A-F]{2})/g,function(m,p){return String.fromCharCode(parseInt(p,16));});
-return btoa(bytes);
-}
-function b64dec(b){
-var raw=atob(String(b).replace(/\s+/g,''));
-return decodeURIComponent(raw.split('').map(function(c){return '%'+('00'+c.charCodeAt(0).toString(16)).slice(-2);}).join(''));
-}
+function b64enc(s){return btoa(encodeURIComponent(s).replace(/%([0-9A-F]{2})/g,function(m,p){return String.fromCharCode(parseInt(p,16));}));}
+function b64dec(b){var r=atob(String(b).replace(/\s+/g,''));return decodeURIComponent(r.split('').map(function(c){return '%'+('00'+c.charCodeAt(0).toString(16)).slice(-2);}).join(''));}
 function accExport(){
 saveGame();
 var code='';
-try{code='PWVI1.'+b64enc(JSON.stringify(savePayload()));}catch(e){showToast('⛔ Не удалось собрать код.',2600);playSnd('fail');return;}
-askConfirm({
-title:'📤 Код сохранения',
-body:'Работает <b>без сети</b>. Скопируй код и вставь на другом устройстве через «Загрузить код».<br><br><div class="au-field" style="margin:10px 0"><label>код</label><input id="exp-code" readonly value="'+esc(code)+'" style="font-size:.62rem;letter-spacing:0"></div>Этап: <b>'+stageName()+'</b> · '+coinStr(S.coins)+' · 🏅 '+(S.lps||0),
-yes:'📋 Скопировать код',no:'Закрыть',
-onYes:function(){copyText(code,'Код сохранения');}
-});
+try{code='PWVI1.'+b64enc(JSON.stringify(savePayload()));}catch(e){showToast('⛔ Не собрался код.',2600);playSnd('fail');return;}
+askConfirm({title:'📤 Код сохранения',
+body:'Работает <b>без сети</b>.<div class="au-field" style="margin:10px 0"><label>код</label><input id="exp-code" readonly value="'+esc(code)+'" style="font-size:.62rem;letter-spacing:0"></div>'+stageName()+' · '+coinStr(S.coins)+' · 🏅 '+(S.lps||0),
+yes:'📋 Скопировать',no:'Закрыть',onYes:function(){copyText(code,'Код сохранения');}});
 }
 function accImport(){
-askConfirm({
-title:'📥 Загрузить код',
-body:'<b class="loss">Текущий прогресс будет заменён</b> тем, что в коде. Аккаунт (если он есть) останется привязан, и результат обновится в топе.<br><br><div class="au-field" style="margin:10px 0"><label>вставь код</label><input id="imp-code" placeholder="PWVI1.…" spellcheck="false" autocomplete="off" style="font-size:.66rem;letter-spacing:0"></div>',
+askConfirm({title:'📥 Загрузить код',
+body:'<b class="loss">Текущий прогресс будет заменён.</b><div class="au-field" style="margin:10px 0"><label>код</label><input id="imp-code" placeholder="PWVI1.…" spellcheck="false" autocomplete="off" style="font-size:.66rem;letter-spacing:0"></div>',
 yes:'📥 Загрузить',no:'Отмена',danger:true,lock:1.0,
 onYes:function(){
-var el=document.getElementById('imp-code');
-var v=String(el&&el.value||'').trim();
+var el=document.getElementById('imp-code'),v=String(el&&el.value||'').trim();
 if(v.indexOf('PWVI1.')!==0){showToast('⛔ Код должен начинаться с PWVI1.',2800);playSnd('fail');return;}
-var d=null;
-try{d=JSON.parse(b64dec(v.slice(6)));}catch(e){}
-if(!d||!applySave(d)){showToast('⛔ Код повреждён или несовместим.',2800);playSnd('fail');return;}
+var d=null;try{d=JSON.parse(b64dec(v.slice(6)));}catch(e){}
+if(!d||!applySave(d)){showToast('⛔ Код повреждён.',2800);playSnd('fail');return;}
 saveGame();touchPeak();
 _started=true;ensureLoops();
-EL['title-screen'].classList.add('hide');
-EL['ts-continue'].disabled=!hasSave();
+EL['title-screen'].classList.add('hide');EL['ts-continue'].disabled=!hasSave();
 applyMode();syncAccBtn();
 setTab(S.tab||'click');setUpgCat(S.upgCat||'commits');setMultTab(S.multTab||'fps');
 buildAch();buildUpgGrid();buildMultGrid();
-render(false);renderBoard(score(),true);
-closeAcc();
-log('📥 <b>Код сохранения загружен.</b> Этап: '+stageName()+'.','net');
-showToast('📥 Прогресс загружен из кода.',2800);
-playSnd('win',.6);
+render(false);renderBoard(score(),true);closeAcc();
+log('📥 <b>Код загружен.</b> '+stageName(),'net');showToast('📥 Прогресс загружен.',2800);playSnd('win',.6);
 if(ACC)queueSync(800);
-}
-});
+}});
 setTimeout(function(){var el=document.getElementById('imp-code');if(el){try{el.focus();}catch(e){}}},80);
 }
 /* ================= LEADERBOARD UI ================= */
+function hubCode(){return HUB?HUB.t+':'+HUB.id:'';}
 function openLb(){
 EL['lb-modal'].classList.add('show');
 if(ACC)lbMerge(buildRec(ACC.nick));
-renderLb();
-lbReload(false);
-playSnd('settings',.6);
+renderLb();lbReload(false);playSnd('settings',.6);
 }
 function closeLb(){EL['lb-modal'].classList.remove('show');}
-/* ================= ONBOARDING ================= */
-function closeOnboard(){
-EL['onboard-modal'].classList.remove('show');
-try{localStorage.setItem(ONB_KEY,'1');}catch(e){}
+function lbReload(manual){
+var b=EL['lb-refresh'];
+if(b){b.disabled=true;b.textContent='⏳ Грузим…';}
+if(ACC)lbMerge(buildRec(ACC.nick));
+renderLb();
+var job=(ACC&&!manual)?syncNow(true):lbFetch();
+Promise.resolve(job).then(function(){
+if(b){b.disabled=false;b.textContent='🔄 Обновить';}
+renderLb();renderAccIfOpen();
+if(manual){
+if(LBDATA.remote){showToast('🏅 <b>Топ обновлён.</b> Записей: '+Object.keys(LBDATA.entries).length,2400);playSnd('subtab');}
+else{showToast('🏅 <b>Офлайн.</b> Показан локальный кэш.',3000);playSnd('fail',.5);}
 }
+});
+}
+function lbJoinHub(){
+var el=document.getElementById('lb-hub-in'),v=String(el&&el.value||'').trim();
+var m=v.match(/^([AB]):(.+)$/);
+if(!m){showToast('⛔ Формат кода: A:123456… или B:guid',3000);playSnd('fail',.5);return;}
+var d={t:m[1],id:m[2]};
+storeGet(d.t,d.id).then(function(j){
+if(!j||j.app!=='pwvi-hub')throw new Error('bad');
+HUB=d;hubStore();_hubP=null;beaconPush(d);
+showToast('🔗 <b>Хаб подключён.</b> Тянем топ…',2600);playSnd('coin',.6);
+lbReload(true);
+}).catch(function(){showToast('⛔ Хаб не найден или недоступен.',3000);playSnd('fail');});
+}
+function lbNewHub(){
+askConfirm({title:'🆕 Свой хаб',body:'Создаст <b>новый пустой топ</b> и переключит тебя на него. Старый хаб останется по своему коду — сохрани его, если хочешь вернуться.<br><br>Текущий код: <b>'+esc(hubCode()||'—')+'</b>',
+yes:'🆕 Создать хаб',no:'Отмена',lock:1.0,
+onYes:function(){
+storeCreate({app:'pwvi-hub',v:1,e:{},updated:Date.now()}).then(function(d){
+HUB=d;hubStore();_hubP=null;beaconPush(d);
+LBDATA.entries={};if(ACC)lbMerge(buildRec(ACC.nick));lbStore();
+showToast('🆕 <b>Новый хаб создан.</b> Код: '+esc(d.t+':'+d.id),4000);
+if(ACC)syncNow(true);else lbReload(true);
+}).catch(function(){showToast('⛔ Не удалось создать хаб.',3000);playSnd('fail');});
+}});
+}
+function renderLb(){
+if(!EL['lb-list'])return;
+var q=String(EL['lb-q']&&EL['lb-q'].value||'').trim().toLowerCase();
+var arr=[];
+for(var k in LBDATA.entries){
+var e=LBDATA.entries[k];if(!e||!e.nick)continue;
+if(q&&String(e.nick).toLowerCase().indexOf(q)<0)continue;
+arr.push({k:k,e:e});
+}
+arr.sort(function(a,b){return (b.e.lps-a.e.lps)||(b.e.peak-a.e.peak)||(b.e.updated-a.e.updated);});
+var me=ACC?String(ACC.nick).toLowerCase():null,myPos=0;
+if(me)for(var i=0;i<arr.length;i++){if(arr[i].k===me){myPos=i+1;break;}}
+var dot=NET.state==='on'?'on':NET.state==='wait'?'wait':NET.state==='off'?'off':'';
+var src=LBDATA.remote?'🌐 общий хаб':'📱 локальный кэш';
+var meta='<div class="lb-net"><span class="lb-dot '+dot+'"></span><span>'+src+'</span>'+
+'<span>записей: <b>'+Object.keys(LBDATA.entries).length+'</b></span>'+
+(NET.last?'<span>синк '+lbAgo(NET.last)+'</span>':'')+
+(NET.err&&!LBDATA.remote?'<span style="color:var(--red)">'+esc(NET.err)+'</span>':'')+
+(ACC?'':'<span style="color:var(--gold)">войди, чтобы попасть в топ</span>')+'</div>'+
+'<div class="lb-meta">'+(ACC?'<span>ты: <b>'+(myPos?'#'+myPos:'не в топе')+'</b> · 🏅 '+(S.lps||0)+'</span>':'')+
+'<span>хаб: <b>'+esc(hubCode()||'создаётся…')+'</b></span></div>';
+setHTML(EL['lb-meta'],meta);
+if(!arr.length){
+setHTML(EL['lb-list'],'<div class="lb-empty">'+(Object.keys(LBDATA.entries).length?'Никого по запросу <b>'+esc(q)+'</b>.':'Топ пуст.<br><b>Стань первым:</b> создай аккаунт и добей пик коинов до <b>1 000</b>.')+'</div>'+lbHubUI());
+bindHubUI();return;
+}
+var h='';
+for(var j=0;j<arr.length&&j<200;j++){
+var e2=arr[j].e,pos=j+1,isMe=(me&&arr[j].k===me);
+var cls='lb-row'+(isMe?' me':'')+(pos===1?' top1':pos===2?' top2':pos===3?' top3':'');
+var medal=pos===1?'🥇':pos===2?'🥈':pos===3?'🥉':String(pos);
+h+='<div class="'+cls+'"><div class="lb-pos">'+medal+'</div>'+
+'<div class="lb-av">'+esc(String(e2.nick).slice(0,2).toUpperCase())+'</div>'+
+'<div class="lb-id"><div class="lb-nick">'+esc(e2.nick)+(isMe?' · ты':'')+'</div>'+
+'<div class="lb-sub"><span>'+esc(e2.stage||'PC')+'</span>'+(e2.prestiges?'<span>🔁 '+e2.prestiges+'</span>':'')+'<span>'+lbAgo(e2.updated)+'</span></div></div>'+
+'<div class="lb-coins"><div class="n">'+coinStr(e2.coins||0)+'</div><div class="k">пик '+fmtBig(e2.peak||0)+'</div></div>'+
+'<div class="lb-lps"><div class="n">'+(e2.lps||0)+'</div><div class="k">legend</div></div></div>';
+}
+setHTML(EL['lb-list'],h+lbHubUI());
+bindHubUI();
+}
+function lbHubUI(){
+return '<div class="lb-hub"><input id="lb-hub-in" placeholder="код хаба — A:123456… или B:guid" spellcheck="false" autocomplete="off">'+
+'<button class="lb-mini" id="lb-hub-join">🔗 Подключить</button>'+
+'<button class="lb-mini" id="lb-hub-copy">📋 Код</button>'+
+'<button class="lb-mini gold" id="lb-hub-new">🆕 Свой хаб</button></div>';
+}
+function bindHubUI(){
+var j=document.getElementById('lb-hub-join'),c=document.getElementById('lb-hub-copy'),n=document.getElementById('lb-hub-new');
+if(j)j.onclick=lbJoinHub;
+if(c)c.onclick=function(){hubCode()?copyText(hubCode(),'Код хаба'):showToast('⛔ Хаб ещё не создан.',2400);};
+if(n)n.onclick=lbNewHub;
+}
+function lbAgo(t){
+if(!t)return '—';
+var s=Math.max(0,Math.floor((Date.now()-t)/1000));
+if(s<60)return 'только что';
+if(s<3600)return Math.floor(s/60)+' мин назад';
+if(s<86400)return Math.floor(s/3600)+' ч назад';
+return Math.floor(s/86400)+' дн назад';
+}
+/* ================= ONBOARDING ================= */
+function closeOnboard(){EL['onboard-modal'].classList.remove('show');try{localStorage.setItem(ONB_KEY,'1');}catch(e){}}
 function maybeOnboard(){
 if(ACC)return;
 try{if(localStorage.getItem(ONB_KEY))return;}catch(e){}
 var has=hasSave();
 setText(EL['onb-t'],has?'Перенести прогресс в легенду?':'Войти в легенду?');
 setHTML(EL['onb-s'],has
-?'У тебя уже есть порт: <b>'+stageName()+'</b>, '+coinStr(S.coins)+', 🏅 '+(S.lps||0)+'.<br>Привяжи его к аккаунту — и он будет доступен с любого устройства, а результат попадёт в топ.'
-:'Никнейм + сгенерированный пароль. Без почты.<br>Прогресс переносится между устройствами, а результат — в глобальный топ.');
-var opts='';
+?'У тебя есть порт: <b>'+stageName()+'</b>, '+coinStr(S.coins)+', 🏅 '+(S.lps||0)+'.<br>Привяжи к аккаунту — сейв станет доступен с любого устройства, а результат попадёт в топ.'
+:'Никнейм + сгенерированный пароль. Без почты.<br>Прогресс переносится между устройствами, результат — в общий топ.');
+var o='';
 if(has){
-opts+='<button class="onb-opt primary" onclick="onbPick(\'register\')"><span class="i">🆕</span><span><span class="n">Привязать этот прогресс</span><span class="d">Создать аккаунт и загрузить текущий сейв в облако</span></span></button>';
-opts+='<button class="onb-opt gold" onclick="onbPick(\'login\')"><span class="i">🔑</span><span><span class="n">Войти в другой аккаунт</span><span class="d">Подтянуть сейв оттуда — текущий будет заменён</span></span></button>';
+o+='<button class="onb-opt primary" onclick="onbPick(\'register\')"><span class="i">🆕</span><span><span class="n">Привязать этот прогресс</span><span class="d">Создать аккаунт и залить текущий сейв</span></span></button>';
+o+='<button class="onb-opt gold" onclick="onbPick(\'login\')"><span class="i">🔑</span><span><span class="n">Войти в другой аккаунт</span><span class="d">Подтянуть сейв оттуда — текущий заменится</span></span></button>';
 }else{
-opts+='<button class="onb-opt primary" onclick="onbPick(\'register\')"><span class="i">🆕</span><span><span class="n">Создать аккаунт</span><span class="d">Никнейм + пароль, перенос между устройствами, место в топе</span></span></button>';
-opts+='<button class="onb-opt gold" onclick="onbPick(\'login\')"><span class="i">🔑</span><span><span class="n">У меня уже есть аккаунт</span><span class="d">Войти никнеймом и паролем</span></span></button>';
+o+='<button class="onb-opt primary" onclick="onbPick(\'register\')"><span class="i">🆕</span><span><span class="n">Создать аккаунт</span><span class="d">Ник + пароль, перенос между устройствами, место в топе</span></span></button>';
+o+='<button class="onb-opt gold" onclick="onbPick(\'login\')"><span class="i">🔑</span><span><span class="n">У меня уже есть аккаунт</span><span class="d">Войти ником и паролем</span></span></button>';
 }
-opts+='<button class="onb-opt" onclick="openLb()"><span class="i">🏅</span><span><span class="n">Посмотреть лидерборд</span><span class="d">Legendary Porting Score · по очку за 1 000 / 10 000 / 100 000… пиковых коинов</span></span></button>';
-opts+='<button class="onb-opt ghost" onclick="onbPick(\'skip\')"><span class="i">🚶</span><span><span class="n">Играть без аккаунта</span><span class="d">Всё работает офлайн. В топе тебя не будет; решить можно позже через 👤</span></span></button>';
-setHTML(EL['onb-opts'],opts);
+o+='<button class="onb-opt" onclick="openLb()"><span class="i">🏅</span><span><span class="n">Посмотреть лидерборд</span><span class="d">Legendary Score · очко за 1 000 / 10 000 / 100 000… пиковых коинов</span></span></button>';
+o+='<button class="onb-opt ghost" onclick="onbPick(\'skip\')"><span class="i">🚶</span><span><span class="n">Играть без аккаунта</span><span class="d">Всё работает офлайн. Решить можно позже через 👤</span></span></button>';
+setHTML(EL['onb-opts'],o);
 EL['onboard-modal'].classList.add('show');
 }
 function onbPick(k){
-if(k==='skip'){
-closeOnboard();
-showToast('🚶 Играем без аккаунта. Прогресс сохраняется локально.',2800);
-playSnd('click');
-return;
-}
+if(k==='skip'){closeOnboard();showToast('🚶 Играем без аккаунта. Сейв локально.',2800);playSnd('click');return;}
 EL['onboard-modal'].classList.remove('show');
 openAuth(k);
 }
@@ -5713,8 +5721,12 @@ if(ACC)log('☁ Аккаунт <b>'+esc(ACC.nick)+'</b> · 🏅 '+(S.lps||0)+'. 
 render(false);
 renderBoard(score(),true);
 requestAnimationFrame(parallaxLoop);
+ensureHub().then(function(){
+if(ACC){lbMerge(buildRec(ACC.nick));lbStore();syncNow(true);}
+else lbFetch().then(function(){renderLb();renderAccIfOpen();});
+});
+setInterval(function(){if(HUB)beaconPush(HUB);},240000);
 if(!ACC)setTimeout(maybeOnboard,700);
-else setTimeout(function(){lbFetch().then(function(){renderLb();});},1200);
 </script>
 </body>
 </html>
