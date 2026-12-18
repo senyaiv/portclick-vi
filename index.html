@@ -1496,10 +1496,8 @@ if(t){t.innerHTML='💀 JS ERROR: '+(e.message||'parse error')+' (строка '
 <h2>❓ Как играть <button class="close" onclick="closeHow()">✕</button></h2>
 <div class="how-body">
 <p>Ты — <b>rumine-chmo</b>, худший неофициальный порт GTA VI на PC. Твоя цель: <span class="k">100% играбельности</span> и первое место в топе PortWatch.</p>
-<h4>💰 GitHub Coins — это не деньги, это МНОЖИТЕЛЬ</h4>
+<h4>GitHub Coins — это МНОЖИТЕЛЬ</h4>
 <ul>
-<li>Каждый коин даёт <b>+0.25×</b> ко <b>всему</b> доходу: клики, пассив, аналитика, призы мини-игр.</li>
-<li>Формула: <span class="k">×(1 + коины × 0.25 + бонусы)</span>. 100 коинов = ×26. 1000 коинов = ×251.</li>
 <li>Рядом с числом коинов в HUD всегда висит зелёная приписка <b>×N</b> — это твой текущий множитель от коинов.</li>
 <li><b class="k">Трата коинов снижает множитель.</b> Ангельский магазин предупреждает, если покупка съедает больше <b>50%</b> банка.</li>
 <li>Rebase обнуляет прогресс, но выдаёт коины — то есть конвертирует пройденный путь в постоянную силу.</li>
@@ -1512,9 +1510,7 @@ if(t){t.innerHTML='💀 JS ERROR: '+(e.message||'parse error')+' (строка '
 </ul>
 <h4>🔥 Комбо</h4>
 <ul>
-<li>Быстрые клики копят комбо. Потолок комбо = <b>2 + 0.2 × уровень Rubber Duck</b>.</li>
-<li>Качай Rubber Duck — потолок растёт, и последние уровни больше не бесполезны.</li>
-<li>На <b>ZX-Spectrum</b> и <b>своей консоли</b> потолка комбо <b>нет вообще</b>.</li>
+<li>Быстрые клики копят комбо.</li>
 </ul>
 <h4>Основной цикл</h4>
 <ul>
@@ -3208,13 +3204,12 @@ var cm=coinMultNow(),next=nextLpsTarget();
 var prev=(S.lps||0)>0?Math.pow(10,(S.lps||0)+2):0;
 var pct=clamp(((S.coinPeak||0)-prev)/(next-prev)*100,0,100);
 var earn=S.coinMult||1;
-var h='<div class="hd">💰 коины = множитель, а не деньги</div>'+
-'<b>'+coinStr(S.coins)+'</b> коинов дают <span class="g">'+fmtMult(cm)+'</span> ко <b>всему</b> доходу: клики, пассив, аналитика, призы мини-игр.'+
-'<br>Формула: <b>×(1 + коины × 0.25'+(meta('rebirthBonus')?' + '+ (meta('rebirthBonus')*0.1).toFixed(1):'')+')</b>. Каждый коин = <b>+0.25×</b>.'+
+var h='<div class="hd">коины = множитель</div>'+
+'<b>'+coinStr(S.coins)+'</b> коинов дают <span class="g">'+fmtMult(cm)+'</span> ко <b>всему</b> доходу.'+
 (earn>1?'<br>Каждый заработок коинов сейчас умножается на <b>×'+earn+'</b> (кругов: '+(S.prestiges||0)+').':'')+
 '<br><span class="g">🏅 Legendary '+(S.lps||0)+'</span> · пик <b>'+fmtBig(S.coinPeak||0)+'</b> → следующий порог <b>'+fmtBig(next)+'</b>'+
 '<div class="mini"><div class="f" style="width:'+pct.toFixed(1)+'%"></div></div>'+
-'<span style="color:var(--red)">Трата коинов снижает множитель.</span> Ангел-магазин предупредит, если покупка съест больше <b>50%</b> банка.';
+'<span style="color:var(--red)">Трата коинов снижает множитель.</span>';
 setHTML(el,h);
 }
 function angelLedgerHTML(){
@@ -3224,7 +3219,6 @@ return '<div class="angel-ledger" id="angel-ledger">'+
 '<div class="row"><span>Множитель от коинов</span><span class="g" id="al-mult">'+fmtMult(coinMultNow())+'</span></div>'+
 '<div class="row"><span>Пик коинов (не сгорает)</span><b id="al-peak">'+fmtBig(S.coinPeak||0)+'</b></div>'+
 '<div class="row"><span>🏅 Legendary / след. порог</span><b id="al-lps">'+(S.lps||0)+' → '+fmtBig(nextLpsTarget())+'</b></div>'+
-'<div style="margin-top:6px">Покупка <b>не снижает</b> Legendary Score — он считается по пику. Но множитель к доходу упадёт сразу. Красная карточка = цена больше <b>50%</b> банка.</div>'+
 '</div>';
 }
 function updateAngelLedger(){
@@ -3903,7 +3897,7 @@ code:{icon:'⌨',name:'Code Review',desc:'Найди баг в коде. Каж�
 bugs:{icon:'🩸',name:'Bug Squisher',desc:'Чубзики лезут из щелей. Дави их — на месте смерти остаётся кровь. Каждый труп = коммиты + аналитика. 10+ трупов = шанс на монету.',cd:60,sec:2.2},
 slots:{icon:'🎰',name:'Force Push',desc:'git push --force в прод. Три одинаковых = <b style="color:var(--green)">70 сек добычи</b> и монеты. Два — 25 сек. Мимо — 8 сек. Три 💀 = ты запушил в прод.',cd:90,sec:70},
 ram:{icon:'🧠',name:'RAM Overclock',desc:'Маркер бегает по частотной шкале. Жми <b>LOCK</b>, когда он в зелёной зоне. Каждый успешный лок поднимает частоту и сужает зону. Три промаха — контроллер сдался.',cd:45,sec:14},
-cs:{icon:'🔫',name:'CS:GO Shooter',desc:'Террористы прут слева направо к точке закладки. Тапай по полосе — трассер летит справа налево и валит первого, кого встретит. Трое прорвались — раунд окончен.',cd:60,sec:20},
+cs:{icon:'🔫',name:'CS:GO Shooter',desc:'Террористы прут слева направо по de_dust2 — быстро и толпой. Тап по полосе выпускает <b>пулю</b>: она летит справа налево и валит первого, кого встретит по пути. Стреляй с упреждением. Трое прорвались — раунд окончен.',cd:60,sec:20},
 shop:{icon:'🛒',name:'Магазин мини-игр',desc:'За 📊 аналитику. Улучшения работают сразу во всех мини-играх и переживают ребейз.',cd:0,sec:0}
 };
 function openMini(id){
@@ -3937,7 +3931,7 @@ var extra='';
 if(S.mini==='code')extra='Сниппетов в раунде: <b>'+mCount()+'</b> · время на каждый: <b>'+(5*mTime()).toFixed(1)+'с</b>';
 else if(S.mini==='bugs')extra='Длительность: <b>'+(8*mTime()).toFixed(1)+'с</b> · плотность целей: <b>×'+mCount()+'</b>';
 else if(S.mini==='ram')extra='Планок: <b>'+(2+mCount())+'</b> · время: <b>'+(11*mTime()).toFixed(1)+'с</b>';
-else if(S.mini==='cs')extra='Целей: <b>'+(7+2*mu('count'))+'</b> · время: <b>'+(13*mTime()).toFixed(1)+'с</b>';
+else if(S.mini==='cs')extra='Целей: <b>'+(16+3*mu('count'))+'</b> · время: <b>'+(16*mTime()).toFixed(1)+'с</b> · пули летят, упреждай';
 else extra='Барабанов: 3 · риск: твой';
 EL['mini-area'].innerHTML=
 '<div class="mini-reward" style="background:rgba(34,211,238,.07);border-color:rgba(34,211,238,.28)">Сейчас приз ≈ <b style="color:var(--cyan)">'+miniPreview(S.mini)+'</b><div class="prize-note">'+extra+'</div>'+prizeNote(m.sec)+'</div>'+
@@ -4248,7 +4242,7 @@ var btn=document.getElementById('ram-lock-btn');if(btn)btn.disabled=true;
 log('🧠 RAM Overclock: <b>'+RAM.done+'/'+RAM.need+'</b> планок, DDR5-'+RAM.freq+'.','good');
 render(false);queueSync(3000);
 }
-var CS={on:false,ents:[],lanes:3,W:300,H:200,need:7,kills:0,leak:0,time:0,dur:13,spawnT:0,gap:1.2,last:0,fireT:0,field:null,perSec:2.5,timers:[],fpoolImg:[],fpoolDiv:[]};
+var CS={on:false,ents:[],bullets:[],lanes:3,W:300,H:200,need:7,kills:0,leak:0,time:0,dur:13,spawnT:0,gap:1.2,last:0,fireT:0,field:null,perSec:2.5,timers:[],fpoolImg:[],fpoolDiv:[],bpool:[]};
 function csReleaseFoe(e){
 var idx=CS.ents.indexOf(e);if(idx>=0)CS.ents.splice(idx,1);
 if(e.el&&e.el.parentNode)e.el.parentNode.removeChild(e.el);
@@ -4257,6 +4251,23 @@ e.el.style.transform='translate3d(0,0,0)';
 if(e.el.tagName==='IMG'){if(CS.fpoolImg.length<14)CS.fpoolImg.push(e.el);}
 else if(CS.fpoolDiv.length<14)CS.fpoolDiv.push(e.el);
 }
+}
+function csReleaseBullet(i){
+if(i<0||i>=CS.bullets.length)return;
+var b=CS.bullets[i];
+CS.bullets.splice(i,1);
+if(b&&b.el){
+if(b.el.parentNode)b.el.parentNode.removeChild(b.el);
+if(CS.bpool.length<10)CS.bpool.push(b.el);
+}
+}
+function csCleanup(){
+CS.on=false;
+while(CS.ents.length)csReleaseFoe(CS.ents[0]);
+while(CS.bullets.length)csReleaseBullet(0);
+for(var j=0;j<CS.timers.length;j++)clearTimeout(CS.timers[j]);
+CS.timers=[];
+CS.field=null;
 }
 function csCleanup(){
 CS.on=false;
@@ -4267,17 +4278,17 @@ CS.field=null;
 }
 function startCs(){
 S.miniActive=true;
-CS.need=7+2*mu('count');
-CS.dur=13*mTime();
+CS.need=16+3*mu('count');
+CS.dur=16*mTime();
 CS.perSec=20*(1+0.15*mu('count'))/CS.need;
-CS.on=true;CS.ents=[];CS.kills=0;CS.leak=0;CS.time=CS.dur;CS.spawnT=0;CS.fireT=0;CS.last=pnow();
-CS.gap=Math.max(0.42,CS.dur/(CS.need+3));
+CS.on=true;CS.ents=[];CS.bullets=[];CS.kills=0;CS.leak=0;CS.time=CS.dur;CS.spawnT=0;CS.fireT=0;CS.last=pnow();
+CS.gap=Math.max(0.22,CS.dur/(CS.need+6));
 EL['mini-area'].innerHTML=
 '<div class="mini-head"><span>Уложено: <b id="cs-kills">0</b>/'+CS.need+'</span><span>Прорвались: <b class="bad" id="cs-leak">0</b>/3</span><span>Время: <b id="cs-time">'+CS.dur.toFixed(1)+'</b>с</span></div>'+
 '<div class="cs-field" id="cs-field" data-noclick="1">'+
 '<div class="cs-lane" style="top:18%"></div><div class="cs-lane" style="top:50%"></div><div class="cs-lane" style="top:82%"></div>'+
 '<div class="cs-goal" id="cs-goal"></div><div class="cs-you">SITE&nbsp;B</div></div>'+
-'<div class="cs-hint">Тап по полосе = трассер справа налево. Не дай трём дойти до точки.</div><div id="cs-result"></div>';
+'<div class="cs-hint">de_dust2. Тап по полосе = пуля летит справа налево. Упреждай. Не дай трём дойти до точки.</div><div id="cs-result"></div>';
 CS.field=document.getElementById('cs-field');
 var rc=CS.field.getBoundingClientRect();
 CS.W=rc.width||300;CS.H=rc.height||200;
@@ -4302,7 +4313,7 @@ var size=IS_MOBILE?40:46;
 el.style.top=(csLaneY(lane)-size/2)+'px';
 el.style.transform='translate3d(0,0,0)';
 CS.field.appendChild(el);
-CS.ents.push({el:el,lane:lane,x:0,sp:0.085+Math.random()*0.055,size:size});
+CS.ents.push({el:el,lane:lane,x:0,sp:0.16+Math.random()*0.12,size:size});
 }
 function csLoop(){
 if(!CS.on){_miniRaf=0;return;}
@@ -4310,7 +4321,7 @@ _miniRaf=requestAnimationFrame(csLoop);
 var now=pnow(),dt=Math.min(0.05,(now-CS.last)/1000);
 CS.last=now;
 CS.time-=dt;CS.spawnT+=dt;
-var maxEnts=(FXCFG.adaptive&&perfScale<0.5)?6:8;
+var maxEnts=(FXCFG.adaptive&&perfScale<0.5)?7:12;
 if(CS.spawnT>=CS.gap&&CS.ents.length<maxEnts){CS.spawnT=0;csSpawn();}
 var maxX=CS.W-30;
 for(var i=CS.ents.length-1;i>=0;i--){
@@ -4327,6 +4338,26 @@ playSnd('fail',.45);
 if(CS.leak>=3){endCs('leak');return;}
 }
 }
+for(var bi=CS.bullets.length-1;bi>=0;bi--){
+var b=CS.bullets[bi];
+if(!b)continue;
+b.x-=b.sp*dt;
+b.el.style.transform='translate3d('+b.x.toFixed(1)+'px,0,0)';
+var hit=null,hx=0;
+for(var ei=0;ei<CS.ents.length;ei++){
+var en=CS.ents[ei];
+if(en.lane!==b.lane)continue;
+var ex=en.x*(maxX-en.size);
+if(b.x<=ex+en.size&&b.x>=ex-8){hit=en;hx=ex;break;}
+}
+if(hit){
+csReleaseBullet(bi);
+csKill(hit,hx);
+if(!CS.on)return;
+continue;
+}
+if(b.x<-16){csReleaseBullet(bi);if(SND.miss)playSnd('miss',.6);}
+}
 var te=document.getElementById('cs-time');
 if(te)te.textContent=Math.max(0,CS.time).toFixed(1);
 if(CS.time<=0)endCs('time');
@@ -4334,31 +4365,27 @@ if(CS.time<=0)endCs('time');
 function csFire(ev){
 if(!CS.on||!S.miniActive||!CS.field)return;
 var now=pnow();
-if(now-CS.fireT<115)return;
+if(now-CS.fireT<125)return;
 CS.fireT=now;
 var rc=CS.field.getBoundingClientRect();
 CS.W=rc.width;CS.H=rc.height;
 var y=ev.clientY-rc.top;
 var lane=0,best=1e9;
 for(var l=0;l<CS.lanes;l++){var d=Math.abs(y-csLaneY(l));if(d<best){best=d;lane=l;}}
-var maxX=CS.W-30,target=null,tx=0;
-for(var i=0;i<CS.ents.length;i++){
-var e=CS.ents[i];
-if(e.lane!==lane)continue;
-var px=e.x*(maxX-e.size);
-if(px>tx){tx=px;target=e;}
-}
-var startX=target?tx+target.size*0.5:0;
-var tr=document.createElement('div');
-tr.className='cs-tracer';
-tr.style.top=(csLaneY(lane)-1)+'px';
-tr.style.left=startX+'px';
-tr.style.width=Math.max(6,(CS.W-26-startX))+'px';
-CS.field.appendChild(tr);
-CS.timers.push(setTimeout(function(){if(tr.parentNode)tr.parentNode.removeChild(tr);},220));
+var maxB=(FXCFG.adaptive&&perfScale<0.5)?4:7;
+if(CS.bullets.length>=maxB)return;
+var el=CS.bpool.pop();
+if(!el){el=document.createElement('div');el.className='cs-bullet';}
+var startX=CS.W-24;
+el.style.top=(csLaneY(lane)-1.5)+'px';
+el.style.transform='translate3d('+startX+'px,0,0)';
+CS.field.appendChild(el);
+CS.bullets.push({el:el,lane:lane,x:startX,sp:900});
 playSnd('shot');
-if(!target){if(SND.miss)playSnd('miss',.6);return;}
-var cx=tx+target.size*0.5,cy=csLaneY(lane);
+}
+function csKill(e,ex){
+if(!CS.on||!CS.field||!e)return;
+var cx=ex+e.size*0.5,cy=csLaneY(e.lane);
 var bl;
 if(window.__bloodOK!==false){
 bl=document.createElement('img');
@@ -4368,12 +4395,13 @@ bl.onerror=function(){if(this.parentNode)this.parentNode.removeChild(this);};
 bl.style.left=cx+'px';bl.style.top=cy+'px';
 CS.field.appendChild(bl);
 CS.timers.push(setTimeout(function(){if(bl.parentNode)bl.parentNode.removeChild(bl);},700));
-csReleaseFoe(target);
+csReleaseFoe(e);
 CS.kills++;S.csKills=(S.csKills||0)+1;
 var c=Math.floor(prizeCommits(CS.perSec,55));
 var d=Math.max(1,Math.floor(prizeData(1.1,3)));
 grantCommits(c);S.data+=d;
 var ke=document.getElementById('cs-kills');if(ke)ke.textContent=CS.kills;
+var rc=CS.field.getBoundingClientRect();
 floatNum(rc.left+cx,rc.top+cy-14,'+'+fmtBig(c),'blood');
 playSnd('bug');
 if(CS.kills>=CS.need)endCs('win');
@@ -4693,7 +4721,7 @@ setText(EL['mw-code'],fmtBig(prizeCommits(18,600)));
 setText(EL['mw-bug'],fmtBig(prizeCommits(2.2,65)));
 setText(EL['mw-jack'],fmtBig(prizeCommits(70,1500)));
 setText(EL['mw-ram'],fmtBig(prizeData(14,120)));
-setText(EL['mw-cs'],fmtBig(prizeCommits(20*(1+0.15*mu('count'))/(7+2*mu('count')),55)));
+setText(EL['mw-cs'],fmtBig(prizeCommits(20*(1+0.15*mu('count'))/(16+3*mu('count')),55)));
 setText(EL['mw-boost'],'×'+lifetimeBoost().toFixed(2));
 setText(EL['mw-shop'],'×'+mPrize().toFixed(2));
 }
